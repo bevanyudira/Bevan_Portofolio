@@ -3,45 +3,9 @@
     <div class="container">
       <h2 class="section-title">My Projects</h2>
       <p class="section-subtitle">Some of my recent work</p>
-
-      <div
-        v-for="(group, index) in groups"
-        :key="index"
-        :class="['projects-grid', group.className]"
-      >
-        <div
-          class="project-card"
-          v-for="project in group.items"
-          :key="project.id"
-          @click="openModal(project)"
-        >
-          <div class="project-image">
-            <img
-              :src="project.image"
-              :alt="project.title"
-              :style="{ objectPosition: project.imagePosition }"
-              loading="lazy"
-            />
-            <div class="project-overlay">
-              <span class="view-details">View Details</span>
-            </div>
-          </div>
-          <div class="project-content">
-            <h3>{{ project.title }}</h3>
-            <p>{{ project.description }}</p>
-            <div class="project-tags">
-              <span v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="projects-toggle">
-        <button ref="toggle" type="button" class="toggle-button" @click="toggleAll">
-          {{ showAll ? 'Show fewer' : `See all ${projects.length} projects` }}
-        </button>
-      </div>
     </div>
+
+    <ProjectCarousel :items="projects" :paused="!!selectedProject" @select="openModal" />
 
     <!-- Modal Detail -->
     <Teleport to="body">
@@ -117,7 +81,8 @@
 </template>
 
 <script setup>
-import { computed, nextTick, ref } from 'vue'
+import { ref } from 'vue'
+import ProjectCarousel from './ProjectCarousel.vue'
 
 const selectedProject = ref(null)
 
@@ -399,25 +364,6 @@ const projects = ref([
   },
 ])
 
-const FEATURED = 4
-const showAll = ref(false)
-const toggle = ref(null)
-
-const groups = computed(() => {
-  const featured = { className: 'featured', items: projects.value.slice(0, FEATURED) }
-  const others = { className: 'others', items: projects.value.slice(FEATURED) }
-  return showAll.value ? [featured, others] : [featured]
-})
-
-const toggleAll = async () => {
-  showAll.value = !showAll.value
-  // Collapsing removes content above the button, so keep it on screen.
-  if (!showAll.value) {
-    await nextTick()
-    toggle.value.scrollIntoView({ block: 'center' })
-  }
-}
-
 const openModal = (project) => {
   selectedProject.value = project
   document.body.style.overflow = 'hidden'
@@ -433,6 +379,11 @@ const closeModal = () => {
 .projects {
   padding: 6rem 2rem;
   background: rgba(15, 15, 20, 0.5);
+}
+
+/* The carousel runs edge to edge. */
+.projects > .carousel {
+  margin: 0 -2rem;
 }
 
 .container {
@@ -468,129 +419,7 @@ const closeModal = () => {
   text-align: center;
   color: rgba(255, 255, 255, 0.6);
   font-size: 1.1rem;
-  margin-bottom: 4rem;
-}
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: 2.5rem;
-  margin-top: 3rem;
-}
-
-.projects-grid.featured {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.projects-grid.others {
-  margin-top: 2.5rem;
-}
-
-.projects-toggle {
-  display: flex;
-  justify-content: center;
-  margin-top: 3rem;
-}
-
-.toggle-button {
-  padding: 1rem 2.5rem;
-  border-radius: 50px;
-  background: transparent;
-  color: #00ffff;
-  border: 2px solid #00ffff;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.toggle-button:hover {
-  background: rgba(0, 255, 255, 0.1);
-  transform: translateY(-3px);
-}
-
-.project-card {
-  background: rgba(20, 20, 30, 0.6);
-  border-radius: 15px;
-  overflow: hidden;
-  border: 1px solid rgba(0, 255, 255, 0.1);
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-
-.project-card:hover {
-  transform: translateY(-10px);
-  border-color: rgba(0, 255, 255, 0.4);
-  box-shadow: 0 20px 50px rgba(0, 255, 255, 0.2);
-}
-
-.project-image {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 2.1 / 1;
-  overflow: hidden;
-}
-
-.project-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.project-card:hover .project-image img {
-  transform: scale(1.1);
-}
-
-.project-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 255, 255, 0.9);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.project-card:hover .project-overlay {
-  opacity: 1;
-}
-
-.view-details {
-  color: #0a0a0f;
-  font-weight: 700;
-  font-size: 1.1rem;
-  padding: 1rem 2rem;
-  background: #fff;
-  border-radius: 50px;
-}
-
-.project-content {
-  padding: 2rem;
-}
-
-.project-content h3 {
-  color: #fff;
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  font-weight: 700;
-}
-
-.project-content p {
-  color: rgba(255, 255, 255, 0.7);
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-  font-size: 0.95rem;
-}
-
-.project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  margin-bottom: 2.5rem;
 }
 
 .tag {
@@ -603,13 +432,6 @@ const closeModal = () => {
   font-weight: 500;
 }
 
-@media (max-width: 768px) {
-  .projects-grid,
-  .projects-grid.featured {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 640px) {
   .projects {
     padding: 4rem 1.5rem;
@@ -619,12 +441,8 @@ const closeModal = () => {
     font-size: 2.5rem;
   }
 
-  .project-content {
-    padding: 1.5rem;
-  }
-
-  .project-content h3 {
-    font-size: 1.3rem;
+  .projects > .carousel {
+    margin: 0 -1.5rem;
   }
 }
 
