@@ -7,7 +7,6 @@
         <article class="work-card" v-for="job in jobs" :key="job.company">
           <span class="badge">
             <img :src="`${assetBase}logos/${job.logo}`" :alt="`Logo ${job.company}`" />
-            <span v-if="job.logoCaption" class="badge-caption">{{ job.logoCaption }}</span>
           </span>
           <div class="work-info">
             <h3>{{ job.role }}</h3>
@@ -37,8 +36,7 @@ const jobs = [
     role: 'Data Analyst Intern',
     company: 'PT Pertamina EP Cepu',
     period: 'Sep 2026 - Present',
-    logo: 'pertamina.svg',
-    logoCaption: 'EP CEPU',
+    logo: 'pertamina-ep-cepu.webp',
     current: true,
   },
   {
@@ -126,11 +124,9 @@ const organizations = [
 
 .badge {
   flex-shrink: 0;
-  flex-direction: column;
-  gap: 0.35rem;
-  width: 120px;
-  height: 76px;
-  padding: 0.75rem;
+  width: 170px;
+  height: 96px;
+  padding: 0.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -138,17 +134,9 @@ const organizations = [
   background: #fff;
 }
 
-.badge-caption {
-  color: #16377a;
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  line-height: 1;
-}
-
 .badge img {
   width: 100%;
-  flex: 1;
+  height: 100%;
   min-height: 0;
   object-fit: contain;
 }
@@ -251,13 +239,9 @@ const organizations = [
   }
 
   .badge {
-    width: 76px;
-    height: 56px;
-    padding: 0.5rem;
-  }
-
-  .badge-caption {
-    font-size: 0.6rem;
+    width: 108px;
+    height: 72px;
+    padding: 0.35rem;
   }
 
   .org-grid {
