@@ -5,7 +5,9 @@
 
       <div class="work-grid">
         <article class="work-card" v-for="job in jobs" :key="job.company">
-          <span class="badge" aria-hidden="true">{{ job.icon }}</span>
+          <span class="badge">
+            <img :src="`${assetBase}logos/${job.logo}`" :alt="`Logo ${job.company}`" />
+          </span>
           <div class="work-info">
             <h3>{{ job.role }}</h3>
             <p class="company">{{ job.company }}</p>
@@ -27,19 +29,21 @@
 </template>
 
 <script setup>
+const assetBase = import.meta.env.BASE_URL
+
 const jobs = [
   {
     role: 'Data Analyst Intern',
     company: 'PT Pertamina EP Cepu',
     period: 'Sep 2026 - Present',
-    icon: '📊',
+    logo: 'pertamina.svg',
     current: true,
   },
   {
     role: 'Web Developer Intern',
     company: 'PT Tiga Serangkai Pustaka Mandiri',
     period: 'Feb 2026 - Jun 2026',
-    icon: '💻',
+    logo: 'tiga-serangkai.png',
   },
 ]
 
@@ -120,14 +124,20 @@ const organizations = [
 
 .badge {
   flex-shrink: 0;
-  width: 64px;
-  height: 64px;
+  width: 120px;
+  height: 76px;
+  padding: 0.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 16px;
-  background: linear-gradient(135deg, rgba(0, 255, 255, 0.15), rgba(0, 255, 136, 0.15));
-  font-size: 1.8rem;
+  background: #fff;
+}
+
+.badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .work-info h3 {
@@ -228,9 +238,9 @@ const organizations = [
   }
 
   .badge {
-    width: 48px;
-    height: 48px;
-    font-size: 1.4rem;
+    width: 76px;
+    height: 56px;
+    padding: 0.5rem;
   }
 
   .org-grid {

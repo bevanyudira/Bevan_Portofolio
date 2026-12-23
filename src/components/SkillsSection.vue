@@ -34,13 +34,7 @@
         <Transition name="fade" mode="out-in">
           <ul class="tile-list" :key="activeIndex">
             <li class="tile" v-for="skill in skillGroups[activeIndex].items" :key="skill.name">
-              <img
-                v-if="skill.icon"
-                :src="devicon(skill.icon)"
-                alt=""
-                :class="{ invert: skill.invert }"
-              />
-              <span v-else class="monogram" aria-hidden="true">{{ initials(skill.name) }}</span>
+              <img :src="iconUrl(skill.icon)" alt="" :class="{ invert: skill.invert }" />
               <span class="tile-name">{{ skill.name }}</span>
             </li>
           </ul>
@@ -60,7 +54,11 @@
 <script setup>
 import { ref } from 'vue'
 
-const devicon = (path) => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${path}.svg`
+// "folder/name" comes from devicon, a file name with an extension comes from public/logos
+const iconUrl = (icon) =>
+  icon.includes('.')
+    ? `${import.meta.env.BASE_URL}logos/${icon}`
+    : `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${icon}.svg`
 
 const skill = (name, icon, invert = false) => ({ name, icon, invert })
 
@@ -84,7 +82,7 @@ const skillGroups = [
       skill('FastAPI', 'fastapi/fastapi-original'),
       skill('Flask', 'flask/flask-original', true),
       skill('Sequelize', 'sequelize/sequelize-original'),
-      skill('SQLModel'),
+      skill('SQLModel', 'sqlmodel.svg'),
     ],
   },
   {
@@ -121,7 +119,12 @@ const skillGroups = [
   },
   {
     title: 'Data & BI',
-    items: [skill('Power BI'), skill('Power Query'), skill('Data Modeling'), skill('ETL')],
+    items: [
+      skill('Power BI', 'powerbi.svg'),
+      skill('Power Query', 'power-query.svg'),
+      skill('Data Modeling', 'data-modeling.svg'),
+      skill('ETL', 'etl.svg'),
+    ],
   },
 ]
 
@@ -139,14 +142,6 @@ const moveTab = (step) => {
   activeIndex.value = (activeIndex.value + step + skillGroups.length) % skillGroups.length
   tabButtons.value[activeIndex.value].focus()
 }
-
-const initials = (name) =>
-  name.includes(' ')
-    ? name
-        .split(' ')
-        .map((word) => word[0])
-        .join('')
-    : name.slice(0, 3).toUpperCase()
 </script>
 
 <style scoped>
@@ -285,8 +280,7 @@ const initials = (name) =>
   box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
 }
 
-.tile img,
-.monogram {
+.tile img {
   width: 52px;
   height: 52px;
 }
@@ -297,17 +291,6 @@ const initials = (name) =>
 
 .tile img.invert {
   filter: brightness(0) invert(1);
-}
-
-.monogram {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 14px;
-  background: rgba(0, 255, 136, 0.12);
-  color: #00ff88;
-  font-weight: 800;
-  font-size: 1rem;
 }
 
 .tile-name {
@@ -398,8 +381,7 @@ const initials = (name) =>
     padding: 1.1rem 0.5rem;
   }
 
-  .tile img,
-  .monogram {
+  .tile img {
     width: 42px;
     height: 42px;
   }
