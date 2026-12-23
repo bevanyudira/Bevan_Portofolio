@@ -1,7 +1,9 @@
 // Menambah sertifikat ke src/data/certificates.json dari link publiknya.
 // Pakai: npm run sertif -- <link> [<link> ...]
+// Judul, tanggal, dan gambar sertifikatnya diambil otomatis.
 import { readFileSync, writeFileSync } from 'node:fs'
 import process from 'node:process'
+import { openCamera } from './capture-certificate.mjs'
 
 const FILE = new URL('../src/data/certificates.json', import.meta.url)
 
@@ -57,6 +59,30 @@ if (!links.length) {
   process.exit(1)
 }
 
+const slug = (title) =>
+  title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+
+let camera
+const addPreview = async (certificate) => {
+  const path = `certificates/preview/${slug(`${certificate.issuer} ${certificate.title}`)}.webp`
+  try {
+    camera ??= await openCamera()
+    await camera.capture(
+      certificate.issuer,
+      certificate.url,
+      new URL(`../public/${path}`, import.meta.url),
+    )
+    certificate.preview = path
+    console.log(`  gambar: public/${path}`)
+  } catch (error) {
+    console.error(`  gambar gagal diambil: ${error.message}`)
+    process.exitCode = 1
+  }
+}
+
 const certificates = JSON.parse(readFileSync(FILE, 'utf8'))
 for (const link of links) {
   try {
@@ -66,13 +92,16 @@ for (const link of links) {
       Object.assign(old, { url: found.url, date: old.date || found.date })
       delete old.profileUrl
       console.log(`Diperbarui: ${old.title} (${old.issuer})`)
+      await addPreview(old)
     } else {
       certificates.push(found)
       console.log(`Ditambahkan: ${found.title} (${found.issuer})`)
+      await addPreview(found)
     }
   } catch (error) {
     console.error(error.message)
     process.exitCode = 1
   }
 }
+await camera?.close()
 writeFileSync(FILE, JSON.stringify(certificates, null, 2) + '\n')

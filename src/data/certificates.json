@@ -32,70 +32,80 @@
     "issuer": "Dicoding",
     "date": "2025-08-05",
     "url": "https://www.dicoding.com/certificates/JLX151NENZ72",
-    "image": "certificates/belajar-penggunaan-generative-ai.webp"
+    "image": "certificates/belajar-penggunaan-generative-ai.webp",
+    "preview": "certificates/preview/dicoding-belajar-penggunaan-generative-ai.webp"
   },
   {
     "title": "AI Praktis untuk Produktivitas",
     "issuer": "Dicoding",
     "date": "2025-08-03",
     "url": "https://www.dicoding.com/certificates/81P251E5YPOY",
-    "image": "certificates/ai-praktis-untuk-produktivitas.webp"
+    "image": "certificates/ai-praktis-untuk-produktivitas.webp",
+    "preview": "certificates/preview/dicoding-ai-praktis-untuk-produktivitas.webp"
   },
   {
     "title": "Belajar Dasar HTML",
     "issuer": "Codepolitan",
     "date": "2025-05-10",
     "url": "https://www.codepolitan.com/c/XTQGQMU/",
-    "image": "certificates/codepolitan.webp"
+    "image": "certificates/codepolitan.webp",
+    "preview": "certificates/preview/codepolitan-belajar-dasar-html.webp"
   },
   {
     "title": "Belajar Dasar Cloud dan Gen AI di AWS",
     "issuer": "Dicoding",
     "date": "2025-05-08",
     "url": "https://www.dicoding.com/certificates/53XEDR7JKPRN",
-    "image": "certificates/belajar-dasar-cloud-dan-gen-ai-di-aws.webp"
+    "image": "certificates/belajar-dasar-cloud-dan-gen-ai-di-aws.webp",
+    "preview": "certificates/preview/dicoding-belajar-dasar-cloud-dan-gen-ai-di-aws.webp"
   },
   {
     "title": "Belajar Strategi Pengembangan Diri",
     "issuer": "Dicoding",
     "date": "2024-10-05",
     "url": "https://www.dicoding.com/certificates/L4PQ569R2ZO1",
-    "image": "certificates/belajar-strategi-pengembangan-diri.webp"
+    "image": "certificates/belajar-strategi-pengembangan-diri.webp",
+    "preview": "certificates/preview/dicoding-belajar-strategi-pengembangan-diri.webp"
   },
   {
     "title": "Belajar Dasar Structured Query Language (SQL)",
     "issuer": "Dicoding",
     "date": "2024-10-04",
     "url": "https://www.dicoding.com/certificates/1OP8451OVZQK",
-    "image": "certificates/belajar-dasar-structured-query-language-sql.webp"
+    "image": "certificates/belajar-dasar-structured-query-language-sql.webp",
+    "preview": "certificates/preview/dicoding-belajar-dasar-structured-query-language-sql.webp"
   },
   {
     "title": "Belajar Dasar Data Science",
     "issuer": "Dicoding",
     "date": "2024-09-19",
     "url": "https://www.dicoding.com/certificates/MRZME2693PYQ",
-    "image": "certificates/belajar-dasar-data-science.webp"
+    "image": "certificates/belajar-dasar-data-science.webp",
+    "preview": "certificates/preview/dicoding-belajar-dasar-data-science.webp"
   },
   {
     "title": "Belajar Dasar AI",
     "issuer": "Dicoding",
     "date": "2024-09-05",
     "url": "https://www.dicoding.com/certificates/53XEO751VZRN",
-    "image": "certificates/belajar-dasar-ai.webp"
+    "image": "certificates/belajar-dasar-ai.webp",
+    "preview": "certificates/preview/dicoding-belajar-dasar-ai.webp"
   },
   {
     "title": "Belajar Dasar Manajemen Proyek",
     "issuer": "Dicoding",
     "date": "2024-08-20",
     "url": "https://www.dicoding.com/certificates/EYX4V5QKRZDL",
-    "image": "certificates/belajar-dasar-manajemen-proyek.webp"
+    "image": "certificates/belajar-dasar-manajemen-proyek.webp",
+    "preview": "certificates/preview/dicoding-belajar-dasar-manajemen-proyek.webp"
   },
   {
     "title": "Alibaba Cloud Certified Developer",
     "issuer": "Alibaba Cloud",
     "date": "2024-08-09",
     "url": "",
-    "image": "certificates/alibaba-cloud-certified-developer.webp"
+    "image": "certificates/alibaba-cloud-certified-developer.webp",
+    "preview": "certificates/alibaba-cloud-certified-developer.webp"
   },
   {
     "title": "Belajar Fundamental Deep Learning",

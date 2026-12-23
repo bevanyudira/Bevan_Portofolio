@@ -27,16 +27,20 @@
           :class="{ clickable: tagFor(cert) !== 'div' }"
           v-bind="attrsFor(cert)"
         >
-          <span class="thumb">
-            <img v-if="cert.image" :src="asset(cert.image)" alt="" loading="lazy" />
-            <span v-else class="thumb-letter">{{ cert.issuer[0] }}</span>
+          <span class="certificate-image">
+            <img v-if="cert.preview" :src="asset(cert.preview)" :alt="cert.title" loading="lazy" />
+            <span v-else class="badge">
+              <img v-if="cert.image" :src="asset(cert.image)" alt="" loading="lazy" />
+              <span v-else class="badge-letter">{{ cert.issuer[0] }}</span>
+            </span>
+            <span v-if="tagFor(cert) !== 'div'" class="certificate-overlay">
+              {{ cert.preview ? '🔍' : '↗' }}
+            </span>
           </span>
           <span class="certificate-info">
             <span class="title">{{ cert.title }}</span>
-            <span class="meta">
-              {{ cert.issuer }}<template v-if="cert.date"> · {{ monthYear(cert.date) }}</template>
-            </span>
-            <span v-if="actionFor(cert)" class="action">{{ actionFor(cert) }}</span>
+            <span class="issuer">{{ cert.issuer }}</span>
+            <span v-if="cert.date" class="year">{{ monthYear(cert.date) }}</span>
           </span>
         </component>
       </div>
@@ -71,28 +75,17 @@
               </p>
 
               <div class="cert-viewer">
-                <iframe
-                  v-if="canEmbed(selected)"
-                  :src="selected.url"
-                  :title="selected.title"
-                  class="page-viewer"
-                ></iframe>
-                <img
-                  v-else
-                  :src="asset(selected.image)"
-                  :alt="selected.title"
-                  class="image-viewer"
-                />
+                <img :src="asset(selected.preview)" :alt="selected.title" class="image-viewer" />
               </div>
 
               <div class="cert-actions">
                 <a
-                  :href="canEmbed(selected) ? selected.url : asset(selected.image)"
+                  :href="selected.url || asset(selected.preview)"
                   target="_blank"
                   rel="noopener"
                   class="btn-open"
                 >
-                  Open in New Tab ↗
+                  {{ selected.url ? `Verify on ${selected.issuer}` : 'Open Image' }} ↗
                 </a>
               </div>
             </div>
@@ -109,8 +102,10 @@ import data from '../data/certificates.json'
 
 // Untuk menambah sertifikat: npm run sertif -- <link>
 const LIMIT = 9
-// Terbaru di atas; yang tanpa tanggal di akhir.
-const certificates = [...data].sort((a, b) => b.date.localeCompare(a.date))
+// Yang punya gambar sertifikat di atas, lalu urut dari yang terbaru.
+const certificates = [...data].sort(
+  (a, b) => Boolean(b.preview) - Boolean(a.preview) || b.date.localeCompare(a.date),
+)
 const issuers = ['All', ...new Set(certificates.map((c) => c.issuer))]
 
 const activeIssuer = ref('All')
@@ -132,23 +127,13 @@ const asset = (path) => (path.startsWith('http') ? path : import.meta.env.BASE_U
 const monthYear = (date) =>
   new Date(date).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
 
-// Hanya Codepolitan yang mengizinkan halamannya ditampilkan di dalam situs lain.
-// Dicoding menolak (X-Frame-Options), jadi dibuka di tab baru.
-const canEmbed = (cert) => cert.url.includes('codepolitan.com/')
-const opensModal = (cert) =>
-  canEmbed(cert) || (!cert.url && !cert.profileUrl && cert.issuer === 'Alibaba Cloud')
-const linkFor = (cert) => (opensModal(cert) ? '' : cert.url || cert.profileUrl || '')
-
-const tagFor = (cert) => (opensModal(cert) ? 'button' : linkFor(cert) ? 'a' : 'div')
+// Kartu bergambar membuka pratinjau. Sisanya menuju halaman resminya kalau sudah ada link.
+const linkFor = (cert) => (cert.preview ? '' : cert.url || cert.profileUrl || '')
+const tagFor = (cert) => (cert.preview ? 'button' : linkFor(cert) ? 'a' : 'div')
 const attrsFor = (cert) => {
-  if (opensModal(cert)) return { type: 'button', onClick: () => open(cert) }
+  if (cert.preview) return { type: 'button', onClick: () => open(cert) }
   const href = linkFor(cert)
   return href ? { href, target: '_blank', rel: 'noopener' } : {}
-}
-const actionFor = (cert) => {
-  if (opensModal(cert)) return 'View certificate'
-  if (cert.url) return 'Verify on Dicoding ↗'
-  return cert.profileUrl ? 'See on Dicoding profile ↗' : ''
 }
 
 const onKeydown = (event) => {
@@ -252,22 +237,22 @@ onUnmounted(close)
 
 .certificates-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
   margin-top: 2.5rem;
 }
 
 .certificate-card {
   display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.1rem;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
   background: rgba(20, 20, 30, 0.6);
   border-radius: 15px;
   border: 1px solid rgba(0, 255, 136, 0.1);
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: center;
   text-decoration: none;
   transition: all 0.3s ease;
 }
@@ -277,16 +262,34 @@ onUnmounted(close)
 }
 
 .certificate-card.clickable:hover {
-  transform: translateY(-4px);
+  transform: translateY(-8px);
   border-color: rgba(0, 255, 136, 0.5);
-  box-shadow: 0 12px 30px rgba(0, 255, 136, 0.15);
+  box-shadow: 0 20px 50px rgba(0, 255, 136, 0.2);
 }
 
-.thumb {
-  flex-shrink: 0;
-  width: 72px;
-  height: 72px;
-  border-radius: 14px;
+.certificate-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1.43;
+  overflow: hidden;
+  background: rgba(30, 30, 40, 0.8);
+}
+
+.certificate-image > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge {
+  width: 120px;
+  height: 120px;
+  border-radius: 24px;
   background: #fff;
   overflow: hidden;
   display: flex;
@@ -294,37 +297,64 @@ onUnmounted(close)
   justify-content: center;
 }
 
-.thumb img {
+.badge img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.thumb-letter {
+.badge-letter {
   color: #16377a;
-  font-size: 1.8rem;
+  font-size: 3rem;
   font-weight: 800;
+}
+
+.certificate-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 255, 136, 0.8);
+  color: #0a0a0f;
+  font-size: 2.5rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.certificate-card:hover .certificate-overlay,
+.certificate-card:focus-visible .certificate-overlay {
+  opacity: 1;
 }
 
 .certificate-info {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 0.3rem;
-  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem;
 }
 
 .title {
   color: #fff;
+  font-size: 1.1rem;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
-.meta {
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 0.85rem;
+.issuer {
+  color: #00ff88;
+  font-size: 0.95rem;
+  font-weight: 500;
 }
 
-.action {
+.year {
+  margin-top: auto;
+  padding: 0.3rem 1rem;
+  border-radius: 15px;
+  border: 1px solid rgba(0, 255, 136, 0.3);
+  background: rgba(0, 255, 136, 0.2);
   color: #00ff88;
   font-size: 0.85rem;
   font-weight: 600;
@@ -341,11 +371,6 @@ onUnmounted(close)
 
   .certificates-grid {
     grid-template-columns: 1fr;
-  }
-
-  .thumb {
-    width: 60px;
-    height: 60px;
   }
 }
 
@@ -431,19 +456,11 @@ onUnmounted(close)
   border: 1px solid rgba(0, 255, 136, 0.2);
 }
 
-.page-viewer {
-  display: block;
-  width: 100%;
-  height: 60vh;
-  border: none;
-  background: #fff;
-}
-
 .image-viewer {
   width: 100%;
   height: auto;
   display: block;
-  max-height: 600px;
+  max-height: 62vh;
   object-fit: contain;
 }
 
