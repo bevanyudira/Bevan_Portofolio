@@ -4,7 +4,7 @@
       <div class="footer-content">
         <div class="footer-brand">
           <h3>Aurelius Bevan</h3>
-          <p>Backend Developer</p>
+          <p>Software Engineer</p>
         </div>
 
         <div class="footer-links">
@@ -12,8 +12,10 @@
           <ul>
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#certificates">Certificates</a></li>
           </ul>
         </div>
 
@@ -33,13 +35,13 @@
               />
               <span>LinkedIn</span>
             </a>
-            <a href="mailto:aureliusbevanyudirapalevi@mail.ugm.ac.id" class="social-icon">
+            <a href="mailto:bevanpahlevi@gmail.com" class="social-icon">
               <img
                 src="https://cdn-icons-png.flaticon.com/512/561/561127.png"
                 alt="Email"
                 class="logo-email"
               />
-              <span>aureliusbevanyudirapalevi@mail.ugm.ac.id</span>
+              <span>bevanpahlevi@gmail.com</span>
             </a>
             <a
               href="https://github.com/bevanyudira"
@@ -59,7 +61,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2025 Bevan. All rights reserved.</p>
+        <p>&copy; 2026 Bevan. All rights reserved.</p>
       </div>
     </div>
   </footer>

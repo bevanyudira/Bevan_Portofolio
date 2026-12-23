@@ -4,99 +4,106 @@
       <h2 class="section-title">Skills & Technologies</h2>
       <p class="section-subtitle">Tools and frameworks I work with</p>
 
-      <div class="skills-grid">
-        <div class="skill-card" v-for="skill in skills" :key="skill.name">
-          <div class="skill-icon">
-            <img :src="skill.logo" :alt="skill.name" />
-          </div>
-          <h3>{{ skill.name }}</h3>
-          <p>{{ skill.category }}</p>
+      <div class="group-grid">
+        <div class="group-card" v-for="group in skillGroups" :key="group.title">
+          <h3>{{ group.title }}</h3>
+          <ul class="chip-list">
+            <li class="chip" v-for="skill in group.items" :key="skill.name">
+              <img
+                v-if="skill.icon"
+                :src="devicon(skill.icon)"
+                alt=""
+                :class="{ invert: skill.invert }"
+                loading="lazy"
+              />
+              <span>{{ skill.name }}</span>
+            </li>
+          </ul>
         </div>
+      </div>
+
+      <div class="core-skills">
+        <h3>Core Skills</h3>
+        <ul class="chip-list centered">
+          <li class="chip core" v-for="skill in coreSkills" :key="skill">{{ skill }}</li>
+        </ul>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+const devicon = (path) => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${path}.svg`
 
-const skills = ref([
+const skill = (name, icon, invert = false) => ({ name, icon, invert })
+
+const skillGroups = [
   {
-    name: 'HTML5',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg',
-    category: 'Markup',
+    title: 'Languages',
+    items: [
+      skill('JavaScript', 'javascript/javascript-original'),
+      skill('TypeScript', 'typescript/typescript-original'),
+      skill('PHP', 'php/php-original'),
+      skill('Python', 'python/python-original'),
+      skill('SQL', 'azuresqldatabase/azuresqldatabase-original'),
+    ],
   },
   {
-    name: 'CSS3',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg',
-    category: 'Styling',
+    title: 'Backend',
+    items: [
+      skill('Node.js', 'nodejs/nodejs-original'),
+      skill('Express.js', 'express/express-original', true),
+      skill('Laravel', 'laravel/laravel-original'),
+      skill('FastAPI', 'fastapi/fastapi-original'),
+      skill('Flask', 'flask/flask-original', true),
+      skill('Sequelize', 'sequelize/sequelize-original'),
+      skill('SQLModel'),
+    ],
   },
   {
-    name: 'JavaScript',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
-    category: 'Language',
+    title: 'Frontend',
+    items: [
+      skill('Vue.js', 'vuejs/vuejs-original'),
+      skill('Next.js', 'nextjs/nextjs-original'),
+      skill('Tailwind CSS', 'tailwindcss/tailwindcss-original'),
+      skill('Bootstrap', 'bootstrap/bootstrap-original'),
+      skill('HTML5', 'html5/html5-original'),
+      skill('CSS3', 'css3/css3-original'),
+    ],
   },
   {
-    name: 'PHP',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg',
-    category: 'Language',
+    title: 'Database',
+    items: [
+      skill('MySQL', 'mysql/mysql-original'),
+      skill('PostgreSQL', 'postgresql/postgresql-original'),
+      skill('SQL Server', 'microsoftsqlserver/microsoftsqlserver-original'),
+      skill('SQLite', 'sqlite/sqlite-original'),
+    ],
   },
   {
-    name: 'Python',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
-    category: 'Language',
+    title: 'DevOps & Tools',
+    items: [
+      skill('Docker', 'docker/docker-original'),
+      skill('Portainer', 'portainer/portainer-original'),
+      skill('Git', 'git/git-original'),
+      skill('GitHub', 'github/github-original', true),
+      skill('GitLab CI', 'gitlab/gitlab-original'),
+      skill('Postman', 'postman/postman-original'),
+      skill('Swagger', 'swagger/swagger-original'),
+    ],
   },
   {
-    name: 'Vue.js',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg',
-    category: 'Framework',
+    title: 'Data & BI',
+    items: [skill('Power BI'), skill('Power Query'), skill('Data Modeling'), skill('ETL')],
   },
-  {
-    name: 'Tailwind CSS',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
-    category: 'CSS Framework',
-  },
-  {
-    name: 'Laravel',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg',
-    category: 'Framework',
-  },
-  {
-    name: 'FastAPI',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg',
-    category: 'Framework',
-  },
-  {
-    name: 'MySQL',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg',
-    category: 'Database',
-  },
-  {
-    name: 'PostgreSQL',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg',
-    category: 'Database',
-  },
-  {
-    name: 'MongoDB',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg',
-    category: 'Database',
-  },
-  {
-    name: 'Docker',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg',
-    category: 'DevOps',
-  },
-  {
-    name: 'Git',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
-    category: 'Version Control',
-  },
-  {
-    name: 'REST API',
-    logo: 'https://cdn-icons-png.flaticon.com/512/2164/2164832.png',
-    category: 'Architecture',
-  },
-])
+]
+
+const coreSkills = [
+  'REST API Development',
+  'Database Design',
+  'Authentication & Authorization',
+  'Role-Based Access Control',
+]
 </script>
 
 <style scoped>
@@ -155,95 +162,84 @@ const skills = ref([
   margin-bottom: 4rem;
 }
 
-.skills-grid {
+.group-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
   margin-top: 3rem;
 }
 
-.skill-card {
+.group-card {
   background: rgba(20, 20, 30, 0.6);
-  padding: 2rem;
+  padding: 1.75rem;
   border-radius: 15px;
-  text-align: center;
-  border: 1px solid rgba(0, 255, 255, 0.1);
+  border: 1px solid rgba(0, 255, 255, 0.15);
   transition: all 0.3s ease;
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
 }
 
-.skill-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
-  transition: left 0.5s ease;
-}
-
-.skill-card:hover::before {
-  left: 100%;
-}
-
-.skill-card:hover {
-  transform: translateY(-10px);
+.group-card:hover {
+  transform: translateY(-5px);
   border-color: rgba(0, 255, 255, 0.5);
-  box-shadow: 0 15px 40px rgba(0, 255, 255, 0.2);
-  background: rgba(20, 20, 30, 0.8);
+  box-shadow: 0 10px 30px rgba(0, 255, 255, 0.15);
 }
 
-.skill-icon {
-  width: 80px;
-  height: 80px;
-  margin: 0 auto 1rem;
+.group-card h3,
+.core-skills h3 {
+  color: #00ff88;
+  font-size: 1.25rem;
+  margin-bottom: 1.25rem;
+  font-weight: 700;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chip-list.centered {
+  justify-content: center;
+}
+
+.chip {
   display: flex;
   align-items: center;
-  justify-content: center;
-  animation: float 3s ease-in-out infinite;
-}
-
-.skill-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.3));
-  transition: all 0.3s ease;
-}
-
-.skill-card:hover .skill-icon img {
-  filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.6));
-  transform: scale(1.1);
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-.skill-card:nth-child(even) .skill-icon {
-  animation-delay: 1s;
-}
-
-.skill-card h3 {
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 50px;
+  background: rgba(0, 255, 255, 0.08);
+  border: 1px solid rgba(0, 255, 255, 0.25);
   color: #fff;
-  font-size: 1.3rem;
-  margin-bottom: 0.5rem;
-  font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: 500;
 }
 
-.skill-card p {
+.chip img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.chip img.invert {
+  filter: brightness(0) invert(1);
+}
+
+.chip.core {
   color: #00ffff;
-  font-size: 0.9rem;
-  font-weight: 500;
+}
+
+.core-skills {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+@media (max-width: 968px) {
+  .group-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 640px) {
@@ -255,22 +251,8 @@ const skills = ref([
     font-size: 2.5rem;
   }
 
-  .skills-grid {
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .skill-card {
-    padding: 1.5rem;
-  }
-
-  .skill-icon {
-    width: 60px;
-    height: 60px;
-  }
-
-  .skill-card h3 {
-    font-size: 1.1rem;
+  .group-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>

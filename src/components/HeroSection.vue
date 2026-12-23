@@ -4,8 +4,10 @@
       <div class="text-content">
         <p class="greeting">Hi, I'm</p>
         <h1 class="name">Aurelius Bevan</h1>
-        <h2 class="role">Backend Developer</h2>
-        <p class="tagline">Building robust and scalable server-side solutions</p>
+        <h2 class="role">Software Engineer</h2>
+        <p class="tagline">
+          Building reliable backend systems, business applications, and BI dashboards
+        </p>
         <div class="cta-buttons">
           <a href="#projects" class="btn btn-primary">View My Work</a>
           <a href="#about" class="btn btn-secondary">About Me</a>
@@ -21,7 +23,7 @@
           <div class="code-content">
             <code>
               <span class="keyword">class</span>
-              <span class="class-name">BackendDeveloper</span> {<br />
+              <span class="class-name">SoftwareEngineer</span> {<br />
               &nbsp;&nbsp;<span class="keyword">constructor</span>() {<br />
               &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">this</span>.name =
               <span class="string">"Bevan"</span>;<br />
@@ -31,7 +33,7 @@
               <br />
               &nbsp;&nbsp;<span class="function">build</span>() {<br />
               &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span>
-              <span class="string">"Model View Controller"</span>;<br />
+              <span class="string">"APIs & Dashboards"</span>;<br />
               &nbsp;&nbsp;}<br />
               }
             </code>

@@ -5,27 +5,25 @@
       <div class="about-content">
         <div class="about-text">
           <p class="description">
-            Saya adalah seorang Backend Developer yang berfokus pada pengembangan aplikasi
-            menggunakan Laravel. Saya berpengalaman dalam membangun sistem backend yang stabil,
-            aman, dan scalable, mulai dari perancangan arsitektur, pengolahan data, hingga integrasi
-            API. Dalam pengembangan aplikasi, saya biasa menggunakan MySQL sebagai database utama,
-            mengelola relasi data dengan efektif, dan memastikan performa query tetap optimal.
-            Selain itu, saya juga terbiasa mengimplementasikan autentikasi, middleware, REST API,
-            serta pengelolaan deployment dengan baik.
+            Saya mahasiswa Teknologi Rekayasa Perangkat Lunak di Universitas Gadjah Mada yang
+            berpengalaman membangun aplikasi web, sistem bisnis, dan dashboard BI. Fokus saya di
+            backend: REST API dengan Node.js, Express, Laravel, dan FastAPI, perancangan database
+            relasional, autentikasi dan hak akses, serta deployment dengan Docker. Saya juga
+            mengolah data dan membuat dashboard dengan Power BI dan Power Query.
           </p>
 
           <div class="info-grid">
             <div class="info-card">
               <div class="icon">📧</div>
               <h3>Contact</h3>
-              <p>aureliusbevanyudirapalevi@mail.ugm.ac.id</p>
+              <p class="email">bevanpahlevi@gmail.com</p>
               <p>+62 896-4918-5614</p>
             </div>
 
             <div class="info-card">
               <div class="icon">📍</div>
               <h3>Location</h3>
-              <p>Jawa Tengah, Indonesia</p>
+              <p>Karanganyar, Indonesia</p>
               <p>Undergraduate Student</p>
             </div>
           </div>
@@ -40,10 +38,14 @@
             <div class="timeline-item">
               <div class="timeline-dot"></div>
               <div class="timeline-content">
-                <h4>Software Engineering Technology</h4>
+                <h4>D4 Software Engineering Technology</h4>
                 <p class="institution">Universitas Gadjah Mada</p>
-                <p class="year">2023 - Present</p>
-                <p class="description-edu">Focus on Software Engineering and Database Systems.</p>
+                <p class="year">2023 - Present · GPA 3.69 / 4.00</p>
+                <p class="description-edu">
+                  Relevant coursework: Software Engineering, Systems Analysis &amp; Design, Software
+                  Testing, Project Management, Database Systems, Data Structures, Object-Oriented
+                  Programming, Cloud Computing.
+                </p>
               </div>
             </div>
 
@@ -144,6 +146,10 @@
   color: #00ffff;
   margin-bottom: 1rem;
   font-size: 1.2rem;
+}
+
+.info-card p.email {
+  overflow-wrap: anywhere;
 }
 
 .info-card p {

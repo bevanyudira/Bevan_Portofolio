@@ -7,6 +7,7 @@
       <ul class="nav-menu" :class="{ active: isMenuOpen }">
         <li><a href="#home" @click="closeMenu">Home</a></li>
         <li><a href="#about" @click="closeMenu">About Me</a></li>
+        <li><a href="#experience" @click="closeMenu">Experience</a></li>
         <li><a href="#skills" @click="closeMenu">Skills</a></li>
         <li><a href="#projects" @click="closeMenu">Projects</a></li>
         <li><a href="#certificates" @click="closeMenu">Certificates</a></li>
@@ -162,7 +163,7 @@ onUnmounted(() => {
   transform: rotate(-45deg) translate(7px, -7px);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 968px) {
   .hamburger {
     display: flex;
   }
