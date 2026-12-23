@@ -1,16 +1,10 @@
 <template>
-  <div
-    class="carousel"
-    @pointerenter="onPointerEnter"
-    @pointerleave="hovering = false"
-    @focusin="onFocusIn"
-    @focusout="focused = false"
-  >
+  <div class="carousel" @focusin="onFocusIn" @focusout="focused = false">
     <div
       ref="track"
       :class="['track', { dragging }]"
       @scroll.passive="wrap"
-      @wheel.passive="hold"
+      @wheel.passive="onWheel"
       @pointerdown="onPointerDown"
       @pointermove="onPointerMove"
       @pointerup="endDrag"
@@ -79,7 +73,6 @@ const track = ref(null)
 const dragging = ref(false)
 // Visitors who ask for less motion move it themselves.
 const stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-const hovering = ref(false)
 const focused = ref(false)
 const touching = ref(false)
 
@@ -121,7 +114,6 @@ const tick = (time) => {
     inView &&
     !stopped &&
     !props.paused &&
-    !hovering.value &&
     !focused.value &&
     !touching.value &&
     !drag &&
@@ -149,8 +141,9 @@ const step = (direction) => {
   track.value.scrollBy({ left: distance, behavior: 'smooth' })
 }
 
-const onPointerEnter = (event) => {
-  if (event.pointerType === 'mouse') hovering.value = true
+// Only sideways scrolling takes over; scrolling the page past it must not stop it.
+const onWheel = (event) => {
+  if (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) hold()
 }
 
 // Only keyboard focus pauses; a mouse click would otherwise leave it paused.
