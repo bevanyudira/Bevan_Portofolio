@@ -54,23 +54,12 @@
       </template>
     </div>
 
-    <div class="controls">
-      <button type="button" class="control" aria-label="Previous project" @click="step(-1)">
-        ‹
-      </button>
-      <button
-        type="button"
-        class="control"
-        :aria-label="stopped ? 'Play slideshow' : 'Pause slideshow'"
-        @click="stopped = !stopped"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path v-if="stopped" d="M8 5v14l11-7z" />
-          <path v-else d="M7 5h4v14H7zM13 5h4v14h-4z" />
-        </svg>
-      </button>
-      <button type="button" class="control" aria-label="Next project" @click="step(1)">›</button>
-    </div>
+    <button type="button" class="arrow previous" aria-label="Previous project" @click="step(-1)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+    <button type="button" class="arrow next" aria-label="Next project" @click="step(1)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+    </button>
   </div>
 </template>
 
@@ -88,7 +77,8 @@ const RESUME_AFTER = 2500 // ms to wait after the visitor moves it by hand
 
 const track = ref(null)
 const dragging = ref(false)
-const stopped = ref(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+// Visitors who ask for less motion move it themselves.
+const stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const hovering = ref(false)
 const focused = ref(false)
 const touching = ref(false)
@@ -129,7 +119,7 @@ const tick = (time) => {
   lastTime = time
   const running =
     inView &&
-    !stopped.value &&
+    !stopped &&
     !props.paused &&
     !hovering.value &&
     !focused.value &&
@@ -224,6 +214,11 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+.carousel {
+  --card-width: clamp(270px, 82vw, 370px);
+  position: relative;
+}
+
 .track {
   display: flex;
   gap: 1.5rem;
@@ -245,7 +240,7 @@ onBeforeUnmount(() => {
 }
 
 .project-card {
-  flex: 0 0 clamp(270px, 82vw, 370px);
+  flex: 0 0 var(--card-width);
   display: flex;
   flex-direction: column;
   background: rgba(20, 20, 30, 0.6);
@@ -359,36 +354,47 @@ onBeforeUnmount(() => {
   font-weight: 500;
 }
 
-.controls {
-  display: flex;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-
-.control {
-  width: 46px;
-  height: 46px;
+/* Float over both edges, level with the middle of the screenshots. */
+.arrow {
+  position: absolute;
+  top: calc(0.75rem + var(--card-width) / 4.2);
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: transparent;
-  color: #00ffff;
-  border: 1px solid rgba(0, 255, 255, 0.4);
-  font-size: 1.5rem;
-  line-height: 1;
+  background: rgba(10, 10, 15, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  color: #fff;
   cursor: pointer;
-  transition: background 0.3s ease;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
 }
 
-.control:hover {
-  background: rgba(0, 255, 255, 0.12);
+.arrow:hover {
+  background: rgba(10, 10, 15, 0.8);
+  color: #00ffff;
 }
 
-.control svg {
-  width: 18px;
-  height: 18px;
-  fill: currentColor;
+.arrow svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.previous {
+  left: 1rem;
+}
+
+.next {
+  right: 1rem;
 }
 </style>
