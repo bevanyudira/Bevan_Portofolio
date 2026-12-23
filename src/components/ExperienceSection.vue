@@ -3,18 +3,14 @@
     <div class="container">
       <h2 class="section-title">Experience</h2>
 
-      <div class="work-list">
+      <div class="work-grid">
         <article class="work-card" v-for="job in jobs" :key="job.company">
-          <div class="work-header">
-            <div>
-              <h3>{{ job.role }}</h3>
-              <p class="company">{{ job.company }}</p>
-            </div>
-            <span class="period">{{ job.period }}</span>
+          <span class="badge" aria-hidden="true">{{ job.icon }}</span>
+          <div class="work-info">
+            <h3>{{ job.role }}</h3>
+            <p class="company">{{ job.company }}</p>
+            <p class="period" :class="{ current: job.current }">{{ job.period }}</p>
           </div>
-          <ul>
-            <li v-for="point in job.points" :key="point">{{ point }}</li>
-          </ul>
         </article>
       </div>
 
@@ -23,8 +19,7 @@
         <article class="org-card" v-for="org in organizations" :key="org.name">
           <h4>{{ org.name }}</h4>
           <p class="org-role">{{ org.role }}</p>
-          <p class="period">{{ org.period }}</p>
-          <p class="org-desc">{{ org.description }}</p>
+          <p class="org-period">{{ org.period }}</p>
         </article>
       </div>
     </div>
@@ -36,55 +31,26 @@ const jobs = [
   {
     role: 'Data Analyst Intern',
     company: 'PT Pertamina EP Cepu',
-    period: 'September 2026 - Present',
-    points: [
-      'Menggabungkan dan membersihkan 1.200+ data produksi minyak dan gas per jam dari 50+ sheet Excel dengan Power Query',
-      'Merancang model data star schema di Power BI yang menghubungkan tabel fakta produksi dengan dimensi tanggal dan waktu',
-      'Membangun dashboard Power BI interaktif untuk KPI Gas, Condensate, H2O, dan H2S dengan grafik tren per jam',
-      'Mengintegrasikan sumber data SQL Server ke Power BI untuk otomatisasi pemantauan dan pelaporan produksi harian',
-    ],
+    period: 'Sep 2026 - Present',
+    icon: '📊',
+    current: true,
   },
   {
     role: 'Web Developer Intern',
     company: 'PT Tiga Serangkai Pustaka Mandiri',
-    period: 'February 2026 - June 2026',
-    points: [
-      'Mengembangkan backend sistem internal berdasarkan kebutuhan bisnis',
-      'Membuat dan mendokumentasikan 90+ endpoint REST API pada dua sistem enterprise',
-      'Merancang database relasional di PostgreSQL, SQLite, dan MS SQL Server untuk hak akses, transaksi, dan operasional',
-      'Merilis dua sistem produksi: portal BITS (TSSO) untuk 100+ karyawan dan sistem POS terpusat',
-    ],
+    period: 'Feb 2026 - Jun 2026',
+    icon: '💻',
   },
 ]
 
 const organizations = [
-  {
-    name: 'BEM KM UGM',
-    role: 'Community Social Staff',
-    period: 'May 2024 - January 2025',
-    description:
-      'Berkolaborasi lintas divisi menjalankan program pengabdian tingkat universitas dan mengoordinasikan kegiatannya.',
-  },
-  {
-    name: 'ASSETS',
-    role: 'Staff Interests and Talents',
-    period: 'February 2024 - January 2025',
-    description:
-      'Mengoordinasikan program pengembangan bakat mahasiswa, termasuk logistik acara dan keterlibatan peserta.',
-  },
-  {
-    name: 'KMTEDI',
-    role: 'Community Social Staff',
-    period: 'February 2024 - January 2025',
-    description:
-      'Mengoordinasikan program pengabdian masyarakat dan komunikasi tim untuk acara departemen.',
-  },
+  { name: 'BEM KM UGM', role: 'Community Social Staff', period: 'May 2024 - Jan 2025' },
+  { name: 'ASSETS', role: 'Staff Interests and Talents', period: 'Feb 2024 - Jan 2025' },
+  { name: 'KMTEDI', role: 'Community Social Staff', period: 'Feb 2024 - Jan 2025' },
   {
     name: 'MISA Kampus UGM',
     role: 'Staff Human Resource Development',
-    period: 'September 2023 - December 2024',
-    description:
-      'Mengelola administrasi anggota dan mendukung program pengembangan internal organisasi.',
+    period: 'Sep 2023 - Dec 2024',
   },
 ]
 </script>
@@ -124,9 +90,10 @@ const organizations = [
   border-radius: 2px;
 }
 
-.work-list {
+.work-grid {
   display: grid;
-  gap: 2rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
 }
 
 .work-card,
@@ -138,46 +105,62 @@ const organizations = [
 }
 
 .work-card {
-  padding: 2rem;
-  border-left: 3px solid #00ffff;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.75rem;
 }
 
 .work-card:hover,
 .org-card:hover {
+  transform: translateY(-5px);
   border-color: rgba(0, 255, 255, 0.5);
   box-shadow: 0 10px 30px rgba(0, 255, 255, 0.15);
 }
 
-.work-header {
+.badge {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(0, 255, 255, 0.15), rgba(0, 255, 136, 0.15));
+  font-size: 1.8rem;
 }
 
-.work-header h3 {
+.work-info h3 {
   color: #00ff88;
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   margin: 0 0 0.25rem;
 }
 
 .company {
   color: #fff;
   font-weight: 600;
+  margin-bottom: 0.75rem;
 }
 
 .period {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.85rem;
+  border-radius: 50px;
+  background: rgba(0, 255, 255, 0.08);
   color: #00ffff;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
-.work-card ul {
-  margin: 0;
-  padding-left: 1.2rem;
-  color: rgba(255, 255, 255, 0.75);
-  line-height: 1.8;
+.period.current::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00ff88;
+  box-shadow: 0 0 8px #00ff88;
 }
 
 .subsection-title {
@@ -194,30 +177,37 @@ const organizations = [
 }
 
 .org-card {
-  padding: 1.5rem;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-top: 3px solid #00ffff;
 }
 
 .org-card h4 {
   color: #00ff88;
   font-size: 1.15rem;
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.4rem;
 }
 
 .org-role {
   color: #fff;
-  font-weight: 600;
   font-size: 0.95rem;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.75rem;
 }
 
-.org-desc {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 0.9rem;
-  line-height: 1.6;
-  margin-top: 0.75rem;
+.org-period {
+  color: #00ffff;
+  font-size: 0.85rem;
+  margin-top: auto;
 }
 
 @media (max-width: 968px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+
   .org-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -233,7 +223,14 @@ const organizations = [
   }
 
   .work-card {
-    padding: 1.5rem;
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+
+  .badge {
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
   }
 
   .org-grid {
