@@ -146,9 +146,10 @@
   {
     "title": "Introduction to Financial Literacy",
     "issuer": "Dicoding",
-    "date": "",
-    "url": "",
-    "image": ""
+    "date": "2026-09-10",
+    "url": "https://www.dicoding.com/certificates/07Z6Q70DRZQR",
+    "image": "",
+    "preview": "certificates/preview/dicoding-introduction-to-financial-literacy.webp"
   },
   {
     "title": "Implementasi Error Handler di Express.js dan Mongoose",
