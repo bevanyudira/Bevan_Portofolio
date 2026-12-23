@@ -3,15 +3,11 @@
     <div
       ref="track"
       :class="['track', { dragging }]"
-      @scroll.passive="wrap"
-      @wheel.passive="onWheel"
+      @wheel="onWheel"
       @pointerdown="onPointerDown"
       @pointermove="onPointerMove"
       @pointerup="endDrag"
       @pointercancel="endDrag"
-      @touchstart.passive="touching = true"
-      @touchend.passive="onTouchEnd"
-      @touchcancel.passive="onTouchEnd"
     >
       <!-- Three copies make the loop seamless; only the middle one is read out and tabbable. -->
       <template v-for="copy in 3" :key="copy">
@@ -67,17 +63,17 @@ const props = defineProps({
 const emit = defineEmits(['select'])
 
 const SPEED = 40 // pixels per second
-const RESUME_AFTER = 2500 // ms to wait after the visitor moves it by hand
 
 const track = ref(null)
 const dragging = ref(false)
 // Visitors who ask for less motion move it themselves.
 const stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const focused = ref(false)
-const touching = ref(false)
 
+// Every kind of movement goes through `position`, so none of them interrupts the others.
 let position = 0
-let holdUntil = 0
+let glide = 0 // distance still to travel after an arrow press
+let velocity = 0 // momentum left over from a swipe or drag
 let lastTime = 0
 let frame = 0
 let inView = false
@@ -89,98 +85,86 @@ let moved = false
 const loopWidth = () =>
   track.value.children[props.items.length].offsetLeft - track.value.children[0].offsetLeft
 
-const shift = (distance) => {
-  track.value.scrollLeft += distance
-  position += distance
-  if (drag) drag.left += distance
-}
-
-// Jump one copy back or forth before an end is reached. The cards look identical there.
-// The limits are wider than the ones in step(), so that this never undoes its jump.
-const wrap = () => {
+const render = () => {
+  // Jump one copy back or forth before an end is reached. The cards look identical there.
   const width = loopWidth()
-  if (track.value.scrollLeft < width * 0.25) shift(width)
-  else if (track.value.scrollLeft > width * 1.75) shift(-width)
-}
-
-const hold = () => {
-  holdUntil = performance.now() + RESUME_AFTER
+  if (position < width * 0.5) position += width
+  else if (position > width * 1.5) position -= width
+  track.value.scrollLeft = position
 }
 
 const tick = (time) => {
   const seconds = Math.min(time - lastTime, 100) / 1000
   lastTime = time
-  const running =
-    inView &&
-    !stopped &&
-    !props.paused &&
-    !focused.value &&
-    !touching.value &&
-    !drag &&
-    time > holdUntil
 
-  if (running) {
-    // Kept separately because scrollLeft rounds away steps smaller than a pixel.
-    position += SPEED * seconds
-    track.value.scrollLeft = position
-  } else {
-    position = track.value.scrollLeft
+  // While a card has keyboard focus, the browser decides what is in view.
+  if (focused.value) position = track.value.scrollLeft
+
+  if (!drag) {
+    if (inView && !stopped && !props.paused && !focused.value) position += SPEED * seconds
+
+    velocity = Math.abs(velocity) < 5 ? 0 : velocity * Math.exp(-4 * seconds)
+    const part = glide * Math.min(1, seconds * 8)
+    glide -= part
+    position += velocity * seconds + part
+    render()
   }
   frame = requestAnimationFrame(tick)
 }
 
 const step = (direction) => {
   const [first, second] = track.value.children
-  const distance = direction * (second.offsetLeft - first.offsetLeft)
-  const width = loopWidth()
-  const target = track.value.scrollLeft + distance
-  // Wrap first, so the smooth scroll is not cut off halfway.
-  if (target > width * 1.5) shift(-width)
-  else if (target < width * 0.5) shift(width)
-  hold()
-  track.value.scrollBy({ left: distance, behavior: 'smooth' })
+  velocity = 0
+  glide += direction * (second.offsetLeft - first.offsetLeft)
 }
 
-// Only sideways scrolling takes over; scrolling the page past it must not stop it.
+// Sideways scrolling moves the cards; up and down still scrolls the page.
 const onWheel = (event) => {
-  if (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) hold()
+  const sideways = event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)
+  if (!sideways) return
+  event.preventDefault()
+  const distance = event.deltaX || event.deltaY
+  position += event.deltaMode === 1 ? distance * 16 : distance
+  render()
 }
 
-// Only keyboard focus pauses; a mouse click would otherwise leave it paused.
+// Only keyboard focus on a card pauses; a mouse click would otherwise leave it paused.
 const onFocusIn = (event) => {
-  focused.value = event.target.matches(':focus-visible')
+  focused.value = event.target.matches('.project-card:focus-visible')
 }
 
-// Touch screens scroll natively; dragging is only needed for the mouse.
 const onPointerDown = (event) => {
   moved = false
-  if (event.pointerType !== 'mouse' || event.button !== 0) return
-  drag = { x: event.clientX, left: track.value.scrollLeft }
+  if (event.button !== 0) return
+  velocity = 0
+  glide = 0
+  drag = { startX: event.clientX, x: event.clientX, time: event.timeStamp }
 }
 
 const onPointerMove = (event) => {
   if (!drag) return
-  if (event.buttons === 0) return endDrag()
-  const distance = event.clientX - drag.x
+  if (event.pointerType === 'mouse' && event.buttons === 0) return endDrag()
   if (!moved) {
-    if (Math.abs(distance) < 6) return
+    if (Math.abs(event.clientX - drag.startX) < 6) return
     moved = true
     dragging.value = true
     track.value.setPointerCapture(event.pointerId)
   }
-  track.value.scrollLeft = drag.left - distance
+  const distance = drag.x - event.clientX
+  const seconds = Math.max(event.timeStamp - drag.time, 1) / 1000
+  velocity = Math.max(-2500, Math.min(2500, distance / seconds))
+  drag.x = event.clientX
+  drag.time = event.timeStamp
+  position += distance
+  render()
 }
 
-const endDrag = () => {
+const endDrag = (event) => {
   if (!drag) return
+  // No momentum if the pointer rested before letting go, or the page took over the gesture.
+  if (!event || event.type === 'pointercancel' || event.timeStamp - drag.time > 80) velocity = 0
   drag = null
   dragging.value = false
-  if (moved) hold()
-}
-
-const onTouchEnd = () => {
-  touching.value = false
-  hold()
 }
 
 const onCardClick = (project) => {
@@ -214,16 +198,12 @@ onBeforeUnmount(() => {
 .track {
   display: flex;
   gap: 1.5rem;
-  overflow-x: auto;
+  overflow: hidden;
   padding: 0.75rem 0 1.5rem;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
+  /* Sideways swipes are handled above; vertical ones still scroll the page. */
+  touch-action: pan-y;
   cursor: grab;
   mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-}
-
-.track::-webkit-scrollbar {
-  display: none;
 }
 
 .track.dragging,
