@@ -109,11 +109,10 @@ const projects = ref([
     id: 1,
     title: 'BITS Web Portal',
     description:
-      'BITS (BI Tiga Serangkai) adalah portal web yang mengumpulkan dashboard Business Intelligence dari berbagai platform dalam satu tempat, dengan hak akses berdasarkan jabatan. Dikerjakan dalam tim berisi 4 orang; saya berperan sebagai Backend Developer.',
+      'BITS (BI Tiga Serangkai) adalah portal web yang mengumpulkan dashboard Business Intelligence dari berbagai platform dalam satu tempat, dengan hak akses berdasarkan jabatan.',
     image: `${assetBase}projects/bits-portal.svg`,
     tags: ['Node.js', 'Express', 'Vue.js', 'PostgreSQL', 'ASP.NET Core', 'Docker'],
     details: [
-      'Peran saya: skema database, autentikasi dan otorisasi, API pengguna dan profil, sinkronisasi dashboard DevExpress, serta setup Docker',
       'Monorepo berisi REST API, portal pengguna, panel admin, dan server dashboard .NET',
       'Backend menggunakan Express 5 dan Sequelize di atas PostgreSQL, dengan migrasi dan seeder',
       'Autentikasi JWT, hashing password bcrypt, dan middleware peran admin/user',
@@ -139,11 +138,10 @@ const projects = ref([
     id: 2,
     title: 'POS Tiga Serangkai',
     description:
-      'Aplikasi kasir (Point of Sale) untuk operasional toko ritel. Transaksi disimpan di database lokal SQLite, sedangkan data master ditarik dari SQL Server pusat. Dikerjakan dalam tim berisi 4 orang; saya membangun fondasi backend pada fase awal.',
+      'Aplikasi kasir (Point of Sale) untuk operasional toko ritel. Transaksi disimpan di database lokal SQLite, sedangkan data master ditarik dari SQL Server pusat.',
     image: `${assetBase}projects/pos-tigaserangkai.svg`,
     tags: ['Express', 'Vue.js', 'SQLite', 'SQL Server', 'Sequelize'],
     details: [
-      'Peran saya: model data awal, sinkronisasi data master, logika checkout multi-pembayaran, dan pengelolaan sesi kasir',
       'Backend REST API Node.js dan Express 5 yang dipisah menjadi routes, controllers, middleware, helpers, dan models',
       'Frontend SPA Vue 3, Vite, Pinia, Tailwind CSS 4, dan Naive UI',
       'Database lokal SQLite dengan Sequelize, lengkap dengan migration dan seeder',
@@ -151,7 +149,7 @@ const projects = ref([
       'Autentikasi JWT dan hashing password bcrypt',
       'Sesi satu akun per mesin dengan session token dan heartbeat',
       'Proses checkout dan shift dibungkus transaksi database agar data konsisten',
-      'Tim kemudian menyatukan UI dan API dalam versi Nuxt 4',
+      'Versi lanjutan menyatukan UI dan API dengan Nuxt 4',
     ],
     features: [
       'Buka shift dengan modal awal dan tutup shift dengan perhitungan selisih kas',
@@ -169,11 +167,10 @@ const projects = ref([
     id: 3,
     title: 'Sistem Informasi Masyarakat',
     description:
-      'Sistem Informasi Masyarakat (SIMAS) adalah aplikasi administrasi RT/RW untuk mengelola data warga, iuran, keuangan, program kerja, serta kritik dan saran. Dikembangkan secara tim; kontribusi utama saya adalah membangun ulang backend menjadi REST API.',
+      'Sistem Informasi Masyarakat (SIMAS) adalah aplikasi administrasi RT/RW untuk mengelola data warga, iuran, keuangan, program kerja, serta kritik dan saran.',
     image: 'https://res.cloudinary.com/dbhluqpi3/image/upload/v1766824775/sirtrw_iioqnu.png',
     tags: ['Laravel', 'MySQL', 'Sanctum', 'Swagger', 'Bootstrap', 'Chart.js'],
     details: [
-      'Peran saya: membangun ulang backend menjadi REST API',
       'REST API menggunakan Laravel 10 (PHP 8.1+) dengan API resource controller',
       'Autentikasi berbasis Bearer token menggunakan Laravel Sanctum',
       'Database MySQL dengan struktur berjenjang RW, RT, warga, dan akun pengguna',
@@ -201,11 +198,10 @@ const projects = ref([
     id: 4,
     title: 'Sistem Informasi Pajak Bumi dan Bangunan',
     description:
-      'Platform web full-stack untuk pengelolaan data PBB: wajib pajak memverifikasi kepemilikan lewat NOP lalu melihat tagihan dan SPPT miliknya, sementara admin memantau realisasi dan tunggakan. Dibangun secara tim; saya mengerjakan modul SPOP, peta GIS, serta penyempurnaan Docker dan Google OAuth.',
+      'Platform web full-stack untuk pengelolaan data PBB: wajib pajak memverifikasi kepemilikan lewat NOP lalu melihat tagihan dan SPPT miliknya, sementara admin memantau realisasi dan tunggakan.',
     image: 'https://res.cloudinary.com/dbhluqpi3/image/upload/v1766818997/ipbb_dp1wmm.png',
     tags: ['Next.js', 'FastAPI', 'TypeScript', 'MySQL', 'Leaflet', 'Docker'],
     details: [
-      'Peran saya: modul SPOP, peta GIS, serta penyempurnaan Docker dan Google OAuth',
       'Frontend Next.js 15 dengan React 19 dan TypeScript',
       'Backend REST API FastAPI (Python 3.12) dengan SQLModel/SQLAlchemy async dan validasi Pydantic',
       'Database MySQL 8.0 dengan migrasi Alembic',
