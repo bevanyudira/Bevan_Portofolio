@@ -3,8 +3,9 @@
     "title": "Belajar Konsep Auth dan Implementasi di Express.js",
     "issuer": "Codepolitan",
     "date": "2026-03-09",
-    "url": "",
-    "image": "certificates/codepolitan.webp"
+    "url": "https://www.codepolitan.com/c/UAJSXT6/",
+    "image": "certificates/codepolitan.webp",
+    "preview": "certificates/preview/codepolitan-belajar-konsep-auth-dan-implementasi-di-express-js.webp"
   },
   {
     "title": "Implementasi Middleware pada Express.js",
@@ -18,15 +19,17 @@
     "title": "Belajar Dasar Express.js",
     "issuer": "Codepolitan",
     "date": "2026-02-27",
-    "url": "",
-    "image": "certificates/codepolitan.webp"
+    "url": "https://www.codepolitan.com/c/PHGSXBU/",
+    "image": "certificates/codepolitan.webp",
+    "preview": "certificates/preview/codepolitan-belajar-dasar-express-js.webp"
   },
   {
     "title": "Belajar Dasar Node.js dan NPM",
     "issuer": "Codepolitan",
     "date": "2026-02-27",
-    "url": "",
-    "image": "certificates/codepolitan.webp"
+    "url": "https://www.codepolitan.com/c/YVNUZ8X/",
+    "image": "certificates/codepolitan.webp",
+    "preview": "certificates/preview/codepolitan-belajar-dasar-node-js-dan-npm.webp"
   },
   {
     "title": "Belajar Penggunaan Generative AI",
@@ -47,7 +50,7 @@
   {
     "title": "Belajar Dasar HTML",
     "issuer": "Codepolitan",
-    "date": "2025-05-10",
+    "date": "2025-05-11",
     "url": "https://www.codepolitan.com/c/XTQGQMU/",
     "image": "certificates/codepolitan.webp",
     "preview": "certificates/preview/codepolitan-belajar-dasar-html.webp"
@@ -135,10 +138,10 @@
   {
     "title": "Prompt Engineering untuk Software Developer",
     "issuer": "Dicoding",
-    "date": "",
-    "url": "",
+    "date": "2026-09-15",
+    "url": "https://www.dicoding.com/certificates/0LZ0J9E1QX65",
     "image": "certificates/prompt-engineering-untuk-software-developer.webp",
-    "profileUrl": "https://www.dicoding.com/users/bevanyudira/academies"
+    "preview": "certificates/preview/dicoding-prompt-engineering-untuk-software-developer.webp"
   },
   {
     "title": "Introduction to Financial Literacy",
@@ -146,5 +149,21 @@
     "date": "",
     "url": "",
     "image": ""
+  },
+  {
+    "title": "Implementasi Error Handler di Express.js dan Mongoose",
+    "issuer": "Codepolitan",
+    "date": "2026-03-09",
+    "url": "https://www.codepolitan.com/c/ECD2NJ5/",
+    "image": "certificates/codepolitan.webp",
+    "preview": "certificates/preview/codepolitan-implementasi-error-handler-di-express-js-dan-mongoose.webp"
+  },
+  {
+    "title": "Belajar RESTful dengan Express.js",
+    "issuer": "Codepolitan",
+    "date": "2026-03-09",
+    "url": "https://www.codepolitan.com/c/JBFF6XZ/",
+    "image": "certificates/codepolitan.webp",
+    "preview": "certificates/preview/codepolitan-belajar-restful-dengan-express-js.webp"
   }
 ]

@@ -1,6 +1,6 @@
 // Memotret gambar sertifikat dari halaman resminya memakai Edge/Chrome tanpa jendela.
 import { spawn } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Buffer } from 'node:buffer'
@@ -41,7 +41,10 @@ export async function openCamera() {
   if (!exe) throw new Error('Edge/Chrome tidak ditemukan (bisa diatur lewat BROWSER_PATH)')
   if (!globalThis.WebSocket) throw new Error('Butuh Node 22 atau lebih baru')
 
-  const profile = mkdtempSync(join(tmpdir(), 'sertif-'))
+  // Satu folder profil yang dipakai ulang, supaya tidak menumpuk di folder sementara.
+  const profile = join(tmpdir(), 'sertif-browser')
+  const portFile = join(profile, 'DevToolsActivePort')
+  rmSync(portFile, { force: true })
   const browser = spawn(exe, [
     '--headless=new',
     '--no-first-run',
@@ -50,7 +53,6 @@ export async function openCamera() {
     `--user-data-dir=${profile}`,
     'about:blank',
   ])
-  const portFile = join(profile, 'DevToolsActivePort')
   const port = await waitFor(
     async () => readFileSync(portFile, 'utf8').split('\n')[0],
     'Browser tidak merespons',
@@ -119,12 +121,6 @@ export async function openCamera() {
       await Promise.race([exited, sleep(5000)])
       socket.close()
       browser.kill()
-      // Windows kadang masih mengunci folder profil; biarkan saja, itu folder sementara.
-      try {
-        rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 })
-      } catch {
-        console.log(`  folder sementara belum bisa dihapus: ${profile}`)
-      }
     },
   }
 }
