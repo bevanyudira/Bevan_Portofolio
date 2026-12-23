@@ -4,21 +4,7 @@
       <h2 class="section-title">Certificates & Achievements</h2>
       <p class="section-subtitle">Professional certifications and accomplishments</p>
 
-      <div class="filters">
-        <button
-          v-for="name in issuers"
-          :key="name"
-          type="button"
-          class="filter"
-          :class="{ active: name === activeIssuer }"
-          :aria-pressed="name === activeIssuer"
-          @click="selectIssuer(name)"
-        >
-          {{ name }} <span class="count">{{ countFor(name) }}</span>
-        </button>
-      </div>
-
-      <div class="certificates-grid">
+      <div ref="grid" class="certificates-grid">
         <component
           :is="tagFor(cert)"
           v-for="cert in visible"
@@ -45,11 +31,37 @@
         </component>
       </div>
 
-      <div v-if="filtered.length > LIMIT" class="more">
-        <button type="button" class="filter" @click="showAll = !showAll">
-          {{ showAll ? 'Show less' : `Show all (${filtered.length})` }}
+      <nav v-if="pageCount > 1" class="pagination" aria-label="Certificate pages">
+        <button
+          type="button"
+          class="page-button"
+          aria-label="Previous page"
+          :disabled="page === 1"
+          @click="goTo(page - 1)"
+        >
+          ‹
         </button>
-      </div>
+        <button
+          v-for="number in pageCount"
+          :key="number"
+          type="button"
+          class="page-button"
+          :class="{ active: number === page }"
+          :aria-current="number === page ? 'page' : undefined"
+          @click="goTo(number)"
+        >
+          {{ number }}
+        </button>
+        <button
+          type="button"
+          class="page-button"
+          aria-label="Next page"
+          :disabled="page === pageCount"
+          @click="goTo(page + 1)"
+        >
+          ›
+        </button>
+      </nav>
     </div>
 
     <!-- Modal for Certificate Preview -->
@@ -101,26 +113,25 @@ import { computed, onUnmounted, ref } from 'vue'
 import data from '../data/certificates.json'
 
 // Untuk menambah sertifikat: npm run sertif -- <link>
-const LIMIT = 9
+const PER_PAGE = 6
 // Yang punya gambar sertifikat di atas, lalu urut dari yang terbaru.
 const certificates = [...data].sort(
   (a, b) => Boolean(b.preview) - Boolean(a.preview) || b.date.localeCompare(a.date),
 )
-const issuers = ['All', ...new Set(certificates.map((c) => c.issuer))]
+const pageCount = Math.ceil(certificates.length / PER_PAGE)
 
-const activeIssuer = ref('All')
-const showAll = ref(false)
+const page = ref(1)
+const grid = ref(null)
 const selected = ref(null)
 
-const byIssuer = (name) =>
-  name === 'All' ? certificates : certificates.filter((c) => c.issuer === name)
-const countFor = (name) => byIssuer(name).length
-const filtered = computed(() => byIssuer(activeIssuer.value))
-const visible = computed(() => (showAll.value ? filtered.value : filtered.value.slice(0, LIMIT)))
+const visible = computed(() =>
+  certificates.slice((page.value - 1) * PER_PAGE, page.value * PER_PAGE),
+)
 
-const selectIssuer = (name) => {
-  activeIssuer.value = name
-  showAll.value = false
+const goTo = (number) => {
+  page.value = number
+  // Di layar kecil tombolnya ada di bawah, jadi kembalikan pandangan ke awal daftar.
+  if (grid.value.getBoundingClientRect().top < 0) grid.value.scrollIntoView({ behavior: 'smooth' })
 }
 
 const asset = (path) => (path.startsWith('http') ? path : import.meta.env.BASE_URL + path)
@@ -194,45 +205,43 @@ onUnmounted(close)
   margin: 0 0 2.5rem;
 }
 
-.filters,
-.more {
+.pagination {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
+  margin-top: 2.5rem;
 }
 
-.more {
-  margin-top: 2rem;
-}
-
-.filter {
-  padding: 0.65rem 1.4rem;
-  border-radius: 999px;
+.page-button {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 0.75rem;
+  border-radius: 12px;
   border: 1px solid rgba(0, 255, 255, 0.2);
   background: rgba(20, 20, 30, 0.6);
   color: rgba(255, 255, 255, 0.75);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
-.filter:hover {
+.page-button:hover:not(:disabled) {
   border-color: rgba(0, 255, 136, 0.6);
   color: #fff;
 }
 
-.filter.active {
+.page-button.active,
+.page-button.active:hover {
   background: linear-gradient(135deg, #00ffff, #00ff88);
   border-color: transparent;
   color: #0a0a0f;
 }
 
-.count {
-  margin-left: 0.25rem;
-  opacity: 0.65;
-  font-size: 0.85em;
+.page-button:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .certificates-grid {
@@ -240,6 +249,7 @@ onUnmounted(close)
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 2rem;
   margin-top: 2.5rem;
+  scroll-margin-top: 110px;
 }
 
 .certificate-card {
