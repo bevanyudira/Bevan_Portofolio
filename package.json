@@ -10,6 +10,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "sertif": "node scripts/add-certificate.mjs",
     "lint": "eslint . --fix --cache",
     "format": "prettier --write --experimental-cli src/"
   },

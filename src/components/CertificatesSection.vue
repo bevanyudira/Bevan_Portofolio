@@ -4,75 +4,95 @@
       <h2 class="section-title">Certificates & Achievements</h2>
       <p class="section-subtitle">Professional certifications and accomplishments</p>
 
-      <div class="certificates-grid">
-        <div
-          class="certificate-card"
-          v-for="cert in certificates"
-          :key="cert.id"
-          @click="openCertificate(cert)"
+      <div class="filters">
+        <button
+          v-for="name in issuers"
+          :key="name"
+          type="button"
+          class="filter"
+          :class="{ active: name === activeIssuer }"
+          :aria-pressed="name === activeIssuer"
+          @click="selectIssuer(name)"
         >
-          <div
-            class="certificate-image"
-            :class="{ 'pdf-placeholder': cert.type === 'pdf' && !cert.thumbnail }"
-          >
-            <!-- Jika ada thumbnail (untuk gambar atau PDF dengan screenshot) -->
-            <img v-if="cert.thumbnail" :src="cert.thumbnail" :alt="cert.title" />
+          {{ name }} <span class="count">{{ countFor(name) }}</span>
+        </button>
+      </div>
 
-            <!-- Jika PDF tanpa thumbnail, tampilkan iframe preview (bisa lambat) -->
-            <iframe
-              v-else-if="cert.type === 'pdf'"
-              :src="cert.file + '#toolbar=0&navpanes=0&scrollbar=0'"
-              class="pdf-preview"
-              scrolling="no"
-            ></iframe>
+      <div class="certificates-grid">
+        <component
+          :is="tagFor(cert)"
+          v-for="cert in visible"
+          :key="cert.issuer + cert.title"
+          class="certificate-card"
+          :class="{ clickable: tagFor(cert) !== 'div' }"
+          v-bind="attrsFor(cert)"
+        >
+          <span class="thumb">
+            <img v-if="cert.image" :src="asset(cert.image)" alt="" loading="lazy" />
+            <span v-else class="thumb-letter">{{ cert.issuer[0] }}</span>
+          </span>
+          <span class="certificate-info">
+            <span class="title">{{ cert.title }}</span>
+            <span class="meta">
+              {{ cert.issuer }}<template v-if="cert.date"> · {{ monthYear(cert.date) }}</template>
+            </span>
+            <span v-if="actionFor(cert)" class="action">{{ actionFor(cert) }}</span>
+          </span>
+        </component>
+      </div>
 
-            <div class="certificate-overlay">
-              <span class="zoom-icon">🔍</span>
-            </div>
-          </div>
-          <div class="certificate-info">
-            <h4>{{ cert.title }}</h4>
-            <p>{{ cert.issuer }}</p>
-            <span class="year">{{ cert.year }}</span>
-          </div>
-        </div>
+      <div v-if="filtered.length > LIMIT" class="more">
+        <button type="button" class="filter" @click="showAll = !showAll">
+          {{ showAll ? 'Show less' : `Show all (${filtered.length})` }}
+        </button>
       </div>
     </div>
 
     <!-- Modal for Certificate Preview -->
     <Teleport to="body">
       <Transition name="modal">
-        <div v-if="selectedCertificate" class="cert-modal-overlay" @click="closeCertificate">
-          <div class="cert-modal-container" @click.stop>
-            <button class="cert-modal-close" @click="closeCertificate">✕</button>
+        <div v-if="selected" class="cert-modal-overlay" @click="close">
+          <div
+            class="cert-modal-container"
+            role="dialog"
+            aria-modal="true"
+            :aria-label="selected.title"
+            @click.stop
+          >
+            <button type="button" class="cert-modal-close" aria-label="Close" @click="close">
+              ✕
+            </button>
 
             <div class="cert-modal-content">
-              <h3>{{ selectedCertificate.title }}</h3>
+              <h3>{{ selected.title }}</h3>
               <p class="cert-issuer">
-                {{ selectedCertificate.issuer }} • {{ selectedCertificate.year }}
+                {{ selected.issuer
+                }}<template v-if="selected.date"> • {{ monthYear(selected.date) }}</template>
               </p>
 
               <div class="cert-viewer">
-                <!-- PDF Viewer -->
                 <iframe
-                  v-if="selectedCertificate.type === 'pdf'"
-                  :src="selectedCertificate.file"
-                  class="pdf-viewer"
-                  frameborder="0"
+                  v-if="canEmbed(selected)"
+                  :src="selected.url"
+                  :title="selected.title"
+                  class="page-viewer"
                 ></iframe>
-
-                <!-- Image Viewer -->
                 <img
                   v-else
-                  :src="selectedCertificate.file"
-                  :alt="selectedCertificate.title"
+                  :src="asset(selected.image)"
+                  :alt="selected.title"
                   class="image-viewer"
                 />
               </div>
 
               <div class="cert-actions">
-                <a :href="selectedCertificate.file" target="_blank" class="btn-download">
-                  📥 Download / Open in New Tab
+                <a
+                  :href="canEmbed(selected) ? selected.url : asset(selected.image)"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn-open"
+                >
+                  Open in New Tab ↗
                 </a>
               </div>
             </div>
@@ -84,157 +104,67 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { computed, onUnmounted, ref } from 'vue'
+import data from '../data/certificates.json'
 
-const selectedCertificate = ref(null)
-const certificates = ref([])
+// Untuk menambah sertifikat: npm run sertif -- <link>
+const LIMIT = 9
+// Terbaru di atas; yang tanpa tanggal di akhir.
+const certificates = [...data].sort((a, b) => b.date.localeCompare(a.date))
+const issuers = ['All', ...new Set(certificates.map((c) => c.issuer))]
 
-// Fungsi untuk parse filename dan extract metadata
-const parseFileName = (filename) => {
-  // Remove extension
-  const nameWithoutExt = filename.replace(/\.(pdf|jpg|jpeg|png|gif|webp)$/i, '')
+const activeIssuer = ref('All')
+const showAll = ref(false)
+const selected = ref(null)
 
-  // Split by dash or underscore
-  const parts = nameWithoutExt.split(/[-_]/)
+const byIssuer = (name) =>
+  name === 'All' ? certificates : certificates.filter((c) => c.issuer === name)
+const countFor = (name) => byIssuer(name).length
+const filtered = computed(() => byIssuer(activeIssuer.value))
+const visible = computed(() => (showAll.value ? filtered.value : filtered.value.slice(0, LIMIT)))
 
-  // Extract year (4 digit number)
-  const yearMatch = parts.find((part) => /^\d{4}$/.test(part))
-  const year = yearMatch || new Date().getFullYear().toString()
-
-  // Remove year from parts
-  const partsWithoutYear = parts.filter((part) => part !== yearMatch)
-
-  // Last part (or last 2 parts joined) adalah issuer
-  // First parts adalah title
-  let title = ''
-  let issuer = ''
-
-  if (partsWithoutYear.length >= 2) {
-    // Ambil 2 bagian terakhir sebagai issuer (atau 1 jika hanya ada 2 parts)
-    const issuerParts = partsWithoutYear.length > 3 ? 2 : 1
-    issuer = partsWithoutYear.slice(-issuerParts).join(' ')
-    title = partsWithoutYear.slice(0, -issuerParts).join(' ')
-  } else {
-    title = partsWithoutYear.join(' ')
-    issuer = 'Certificate'
-  }
-
-  return {
-    title: title || 'Certificate',
-    issuer: issuer || 'Unknown',
-    year,
-  }
+const selectIssuer = (name) => {
+  activeIssuer.value = name
+  showAll.value = false
 }
 
-// Fungsi untuk load certificates dari folder
-const loadCertificates = () => {
-  // Data sertifikat dengan metadata manual untuk akurasi
-  // Untuk PDF: tambahkan thumbnailUrl dengan path ke screenshot/thumbnail image
-  const certificateData = [
-    {
-      filename: 'Certificate Detail - CODEPOLITAN.pdf',
-      title: 'Belajar Dasar HTML',
-      issuer: 'Codepolitan',
-      year: '2025',
-      thumbnailUrl: null, // Tambahkan path ke thumbnail jika ada, contoh: '/sertif/thumbnails/cert1.jpg'
-    },
-    {
-      filename: 'img_d63fed3f4400d34e75b5539f7a842a90.png',
-      title: 'Certified Developer',
-      issuer: 'Alibaba Cloud',
-      year: '2024',
-    },
-    {
-      filename: 'sertifikat_course_251_3786683_080525220554.pdf',
-      title: 'Belajar Dasar Cloud dan Gen AI di AWS',
-      issuer: 'Dicoding',
-      year: '2025',
-      thumbnailUrl: null,
-    },
-    {
-      filename: 'sertifikat_course_600_3786683_041024123545.pdf',
-      title: 'Belajar Dasar Structured Query Language (SQL)',
-      issuer: 'Dicoding',
-      year: '2024',
-      thumbnailUrl: null,
-    },
-    {
-      filename: 'sertifikat_course_615_3786683_190924192348.pdf',
-      title: 'Belajar Dasar Data Science',
-      issuer: 'Dicoding',
-      year: '2024',
-      thumbnailUrl: null,
-    },
-    {
-      filename: 'sertifikat_course_653_3786683_050924223047.pdf',
-      title: 'Belajar Dasar AI',
-      issuer: 'Dicoding',
-      year: '2024',
-      thumbnailUrl: null,
-    },
-    {
-      filename: 'sertifikat_course_697_3786683_051024002340.pdf',
-      title: 'Belajar Strategi Pengembangan Diri',
-      issuer: 'Dicoding',
-      year: '2024',
-      thumbnailUrl: null,
-    },
-    {
-      filename: 'sertifikat_course_862_3786683_030825213538.pdf',
-      title: 'AI Praktis untuk Produktivitas',
-      issuer: 'Dicoding',
-      year: '2025',
-      thumbnailUrl: null,
-    },
-    {
-      filename: 'sertifikat_course_867_3786683_050825124403.pdf',
-      title: 'Belajar Penggunaan Generative AI',
-      issuer: 'Dicoding',
-      year: '2025',
-      thumbnailUrl: null,
-    },
-    {
-      filename: 'sertifikat_course_570_3786683_200824213738.pdf',
-      title: 'Belajar Dasar Manajemen Proyek',
-      issuer: 'Dicoding',
-      year: '2024',
-      thumbnailUrl: null,
-    },
-  ]
+const asset = (path) => (path.startsWith('http') ? path : import.meta.env.BASE_URL + path)
+const monthYear = (date) =>
+  new Date(date).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
 
-  certificates.value = certificateData.map((cert, index) => {
-    const extension = cert.filename.split('.').pop().toLowerCase()
-    const type = extension === 'pdf' ? 'pdf' : 'image'
-    // Use import.meta.env.BASE_URL to get the correct base path for GitHub Pages
-    const basePath = import.meta.env.BASE_URL || '/'
-    const filePath = `${basePath}sertif/${cert.filename}`
+// Hanya Codepolitan yang mengizinkan halamannya ditampilkan di dalam situs lain.
+// Dicoding menolak (X-Frame-Options), jadi dibuka di tab baru.
+const canEmbed = (cert) => cert.url.includes('codepolitan.com/')
+const opensModal = (cert) =>
+  canEmbed(cert) || (!cert.url && !cert.profileUrl && cert.issuer === 'Alibaba Cloud')
+const linkFor = (cert) => (opensModal(cert) ? '' : cert.url || cert.profileUrl || '')
 
-    return {
-      id: index + 1,
-      title: cert.title,
-      issuer: cert.issuer,
-      year: cert.year,
-      type,
-      file: filePath,
-      thumbnail: type === 'image' ? filePath : cert.thumbnailUrl || null,
-    }
-  })
+const tagFor = (cert) => (opensModal(cert) ? 'button' : linkFor(cert) ? 'a' : 'div')
+const attrsFor = (cert) => {
+  if (opensModal(cert)) return { type: 'button', onClick: () => open(cert) }
+  const href = linkFor(cert)
+  return href ? { href, target: '_blank', rel: 'noopener' } : {}
+}
+const actionFor = (cert) => {
+  if (opensModal(cert)) return 'View certificate'
+  if (cert.url) return 'Verify on Dicoding ↗'
+  return cert.profileUrl ? 'See on Dicoding profile ↗' : ''
 }
 
-const openCertificate = (cert) => {
-  selectedCertificate.value = cert
+const onKeydown = (event) => {
+  if (event.key === 'Escape') close()
+}
+const open = (cert) => {
+  selected.value = cert
   document.body.style.overflow = 'hidden'
+  window.addEventListener('keydown', onKeydown)
 }
-
-const closeCertificate = () => {
-  selectedCertificate.value = null
-  document.body.style.overflow = 'auto'
+const close = () => {
+  selected.value = null
+  document.body.style.overflow = ''
+  window.removeEventListener('keydown', onKeydown)
 }
-
-// Load certificates saat component mounted
-onMounted(() => {
-  loadCertificates()
-})
+onUnmounted(close)
 </script>
 
 <style scoped>
@@ -276,140 +206,128 @@ onMounted(() => {
   text-align: center;
   color: rgba(255, 255, 255, 0.6);
   font-size: 1.1rem;
-  margin-bottom: 4rem;
+  margin: 0 0 2.5rem;
+}
+
+.filters,
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.more {
+  margin-top: 2rem;
+}
+
+.filter {
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  background: rgba(20, 20, 30, 0.6);
+  color: rgba(255, 255, 255, 0.75);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filter:hover {
+  border-color: rgba(0, 255, 136, 0.6);
+  color: #fff;
+}
+
+.filter.active {
+  background: linear-gradient(135deg, #00ffff, #00ff88);
+  border-color: transparent;
+  color: #0a0a0f;
+}
+
+.count {
+  margin-left: 0.25rem;
+  opacity: 0.65;
+  font-size: 0.85em;
 }
 
 .certificates-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2.5rem;
-  margin-top: 3rem;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
 }
 
 .certificate-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem;
   background: rgba(20, 20, 30, 0.6);
   border-radius: 15px;
-  overflow: hidden;
   border: 1px solid rgba(0, 255, 136, 0.1);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
   transition: all 0.3s ease;
+}
+
+.certificate-card.clickable {
   cursor: pointer;
 }
 
-.certificate-card:hover {
-  transform: translateY(-10px) scale(1.02);
+.certificate-card.clickable:hover {
+  transform: translateY(-4px);
   border-color: rgba(0, 255, 136, 0.5);
-  box-shadow: 0 20px 50px rgba(0, 255, 136, 0.2);
+  box-shadow: 0 12px 30px rgba(0, 255, 136, 0.15);
 }
 
-.certificate-image {
-  position: relative;
-  width: 100%;
-  height: 220px;
+.thumb {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  background: #fff;
   overflow: hidden;
-  background: rgba(30, 30, 40, 0.8);
-}
-
-.certificate-image.pdf-placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(30, 30, 40, 0.9);
 }
 
-.pdf-preview {
+.thumb img {
   width: 100%;
   height: 100%;
-  border: none;
-  pointer-events: none;
-  transform: scale(1.2);
-  transform-origin: top center;
+  object-fit: contain;
 }
 
-.certificate-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-  opacity: 0.9;
-}
-
-.certificate-card:hover .certificate-image img {
-  transform: scale(1.1);
-  opacity: 1;
-}
-
-.certificate-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 255, 136, 0.85);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.certificate-card:hover .certificate-overlay {
-  opacity: 1;
-}
-
-.zoom-icon {
-  font-size: 3rem;
-  animation: zoom-pulse 1s infinite;
-}
-
-@keyframes zoom-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.2);
-  }
+.thumb-letter {
+  color: #16377a;
+  font-size: 1.8rem;
+  font-weight: 800;
 }
 
 .certificate-info {
-  padding: 1.5rem;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
 }
 
-.certificate-info h4 {
+.title {
   color: #fff;
-  font-size: 1.2rem;
-  margin-bottom: 0.5rem;
   font-weight: 700;
+  line-height: 1.35;
 }
 
-.certificate-info p {
-  color: #00ff88;
-  font-size: 0.95rem;
-  margin-bottom: 0.5rem;
-  font-weight: 500;
+.meta {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
 }
 
-.certificate-info .year {
-  display: inline-block;
-  background: rgba(0, 255, 136, 0.2);
+.action {
   color: #00ff88;
-  padding: 0.3rem 1rem;
-  border-radius: 15px;
   font-size: 0.85rem;
   font-weight: 600;
-  border: 1px solid rgba(0, 255, 136, 0.3);
-}
-
-@media (max-width: 768px) {
-  .certificates-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .certificate-image {
-    height: 200px;
-  }
 }
 
 @media (max-width: 640px) {
@@ -421,16 +339,13 @@ onMounted(() => {
     font-size: 2.5rem;
   }
 
-  .certificate-image {
-    height: 180px;
+  .certificates-grid {
+    grid-template-columns: 1fr;
   }
 
-  .certificate-info {
-    padding: 1.2rem;
-  }
-
-  .certificate-info h4 {
-    font-size: 1.1rem;
+  .thumb {
+    width: 60px;
+    height: 60px;
   }
 }
 
@@ -516,10 +431,12 @@ onMounted(() => {
   border: 1px solid rgba(0, 255, 136, 0.2);
 }
 
-.pdf-viewer {
+.page-viewer {
+  display: block;
   width: 100%;
-  height: 600px;
+  height: 60vh;
   border: none;
+  background: #fff;
 }
 
 .image-viewer {
@@ -536,7 +453,7 @@ onMounted(() => {
   justify-content: center;
 }
 
-.btn-download {
+.btn-open {
   display: inline-block;
   padding: 0.8rem 2rem;
   background: linear-gradient(135deg, #00ffff, #00ff88);
@@ -549,7 +466,7 @@ onMounted(() => {
   cursor: pointer;
 }
 
-.btn-download:hover {
+.btn-open:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
 }
@@ -583,11 +500,6 @@ onMounted(() => {
 
   .cert-modal-content h3 {
     font-size: 1.4rem;
-  }
-
-  .pdf-viewer,
-  .image-viewer {
-    height: 400px;
   }
 
   .cert-modal-close {
