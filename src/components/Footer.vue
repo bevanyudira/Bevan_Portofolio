@@ -1,5 +1,5 @@
 <template>
-  <footer class="footer">
+  <footer id="contact" class="footer">
     <div class="container">
       <div class="footer-content">
         <div class="footer-brand">

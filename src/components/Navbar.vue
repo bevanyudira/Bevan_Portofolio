@@ -2,7 +2,7 @@
   <nav class="navbar" :class="{ scrolled: isScrolled }">
     <div class="container">
       <div class="nav-brand">
-        <h2>Bevan Portofolio</h2>
+        <h2>Bevan Portfolio</h2>
       </div>
       <ul class="nav-menu" :class="{ active: isMenuOpen }">
         <li><a href="#home" @click="closeMenu">Home</a></li>

@@ -10,7 +10,10 @@
         </p>
         <div class="cta-buttons">
           <a href="#projects" class="btn btn-primary">View My Work</a>
-          <a href="#about" class="btn btn-secondary">About Me</a>
+          <a href="#contact" class="btn btn-secondary">Contact Me</a>
+          <a v-if="cvUrl" :href="cvUrl" download="Aurelius-Bevan-CV.pdf" class="btn btn-secondary">
+            Download CV
+          </a>
         </div>
       </div>
       <div class="hero-visual">
@@ -22,8 +25,10 @@
           </div>
           <div class="code-content">
             <code>
-              <span class="keyword">class</span>
-              <span class="class-name">SoftwareEngineer</span> {<br />
+              <span class="keyword">class</span>&nbsp;<span class="class-name"
+                >SoftwareEngineer</span
+              >
+              {<br />
               &nbsp;&nbsp;<span class="keyword">constructor</span>() {<br />
               &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">this</span>.name =
               <span class="string">"Bevan"</span>;<br />
@@ -32,8 +37,9 @@
               &nbsp;&nbsp;}<br />
               <br />
               &nbsp;&nbsp;<span class="function">build</span>() {<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span>
-              <span class="string">"APIs & Dashboards"</span>;<br />
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span>&nbsp;<span class="string"
+                >"APIs & Dashboards"</span
+              >;<br />
               &nbsp;&nbsp;}<br />
               }
             </code>
@@ -50,7 +56,12 @@
   </section>
 </template>
 
-<script setup></script>
+<script setup>
+// The "Download CV" button appears once src/assets/cv.pdf exists.
+const cvUrl = Object.values(
+  import.meta.glob('../assets/cv.pdf', { eager: true, query: '?url', import: 'default' }),
+)[0]
+</script>
 
 <style scoped>
 .hero {
@@ -146,7 +157,8 @@
 
 .cta-buttons {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 .btn {
@@ -323,13 +335,16 @@
     font-size: 2rem;
   }
 
-  .hero-visual {
-    order: -1;
-  }
-
   .code-block {
     max-width: 500px;
     margin: 0 auto;
+  }
+}
+
+/* The hint would sit on top of the content when the hero is taller than the screen. */
+@media (max-width: 968px), (max-height: 700px) {
+  .scroll-indicator {
+    display: none;
   }
 }
 

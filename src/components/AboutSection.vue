@@ -5,11 +5,11 @@
       <div class="about-content">
         <div class="about-text">
           <p class="description">
-            Saya mahasiswa Teknologi Rekayasa Perangkat Lunak di Universitas Gadjah Mada yang
-            berpengalaman membangun aplikasi web, sistem bisnis, dan dashboard BI. Fokus saya di
-            backend: REST API dengan Node.js, Express, Laravel, dan FastAPI, perancangan database
-            relasional, autentikasi dan hak akses, serta deployment dengan Docker. Saya juga
-            mengolah data dan membuat dashboard dengan Power BI dan Power Query.
+            I am a Software Engineering Technology student at Universitas Gadjah Mada with
+            experience building web applications, business systems, and BI dashboards. My focus is
+            the backend: REST APIs with Node.js, Express, Laravel, and FastAPI, relational database
+            design, authentication and access control, and deployment with Docker. I also prepare
+            data and build dashboards with Power BI and Power Query.
           </p>
 
           <div class="info-grid">

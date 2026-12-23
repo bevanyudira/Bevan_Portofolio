@@ -4,10 +4,14 @@
       <h2 class="section-title">My Projects</h2>
       <p class="section-subtitle">Some of my recent work</p>
 
-      <div class="projects-grid">
+      <div
+        v-for="(group, index) in groups"
+        :key="index"
+        :class="['projects-grid', group.className]"
+      >
         <div
           class="project-card"
-          v-for="project in projects"
+          v-for="project in group.items"
           :key="project.id"
           @click="openModal(project)"
         >
@@ -16,6 +20,7 @@
               :src="project.image"
               :alt="project.title"
               :style="{ objectPosition: project.imagePosition }"
+              loading="lazy"
             />
             <div class="project-overlay">
               <span class="view-details">View Details</span>
@@ -29,6 +34,12 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="projects-toggle">
+        <button ref="toggle" type="button" class="toggle-button" @click="toggleAll">
+          {{ showAll ? 'Show fewer' : `See all ${projects.length} projects` }}
+        </button>
       </div>
     </div>
 
@@ -106,7 +117,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 
 const selectedProject = ref(null)
 
@@ -117,148 +128,148 @@ const projects = ref([
     id: 1,
     title: 'BITS Web Portal',
     description:
-      'BITS (BI Tiga Serangkai) adalah portal web yang mengumpulkan dashboard Business Intelligence dari berbagai platform dalam satu tempat, dengan hak akses berdasarkan jabatan.',
+      'BITS (BI Tiga Serangkai) is a web portal that brings Business Intelligence dashboards from several platforms into one place, with access rights based on job position.',
     image: `${assetBase}projects/bits-portal.webp`,
     imagePosition: 'left top',
     tags: ['Node.js', 'Express', 'Vue.js', 'PostgreSQL', 'ASP.NET Core', 'Docker'],
     details: [
-      'Monorepo berisi REST API, portal pengguna, panel admin, dan server dashboard .NET',
-      'Backend menggunakan Express 5 dan Sequelize di atas PostgreSQL, dengan migrasi dan seeder',
-      'Autentikasi JWT, hashing password bcrypt, dan middleware peran admin/user',
-      'Konfigurasi embed tiap dashboard dienkripsi dengan AES-256-GCM sebelum disimpan',
-      'Server dashboard ASP.NET Core 8 dengan DevExpress Dashboard, diakses lewat proxy backend yang memeriksa hak akses',
-      'Sinkronisasi definisi dashboard dari SQL Server ke PostgreSQL',
-      'Frontend Vue 3, Vite, Pinia, CoreUI, dan PrimeVue, dengan proyek Android berbasis Capacitor',
-      'Docker multi-stage dan Docker Compose untuk deployment',
+      'Monorepo containing the REST API, user portal, admin panel, and a .NET dashboard server',
+      'Backend built with Express 5 and Sequelize on PostgreSQL, with migrations and seeders',
+      'JWT authentication, bcrypt password hashing, and admin/user role middleware',
+      "Each dashboard's embed configuration is encrypted with AES-256-GCM before it is stored",
+      'ASP.NET Core 8 dashboard server with DevExpress Dashboard, reached through a backend proxy that checks access rights',
+      'Dashboard definitions are synchronized from SQL Server to PostgreSQL',
+      'Vue 3, Vite, Pinia, CoreUI, and PrimeVue frontend, with a Capacitor-based Android project',
+      'Multi-stage Docker builds and Docker Compose for deployment',
     ],
     features: [
-      'Satu portal untuk dashboard Power BI, Looker, Looker Studio, Metabase, Tableau, dan DevExpress',
-      'Hak akses dashboard berdasarkan jabatan dan struktur organisasi',
-      'Sidebar menu mengikuti hierarki organisasi dan akses pengguna',
-      'Slideshow dashboard mode manual atau otomatis dengan layar penuh',
-      'Preset slideshow per pengguna dengan pengurutan drag-and-drop',
-      'Bagan organisasi interaktif dengan drag-and-drop dan ekspor ke PNG',
-      'Manajemen perusahaan, departemen, jabatan, pengguna, dan menu dashboard',
-      'Ekspor daftar pengguna ke Excel dan PDF',
-      'Log aktivitas perubahan data oleh admin',
+      'A single portal for Power BI, Looker, Looker Studio, Metabase, Tableau, and DevExpress dashboards',
+      'Dashboard access based on job position and organization structure',
+      "Sidebar menu that follows the organization hierarchy and the user's access",
+      'Manual or automatic full-screen dashboard slideshow',
+      'Per-user slideshow presets with drag-and-drop ordering',
+      'Interactive organization chart with drag-and-drop and PNG export',
+      'Management of companies, departments, positions, users, and dashboard menus',
+      'Export of the user list to Excel and PDF',
+      'Activity log of data changes made by admins',
     ],
   },
   {
     id: 2,
     title: 'POS Tiga Serangkai',
     description:
-      'Aplikasi kasir (Point of Sale) untuk operasional toko ritel. Transaksi disimpan di database lokal SQLite, sedangkan data master ditarik dari SQL Server pusat.',
+      'A Point of Sale application for retail store operations. Transactions are stored in a local SQLite database, while master data is pulled from a central SQL Server.',
     image: `${assetBase}projects/pos-tigaserangkai.webp`,
     imagePosition: 'left top',
     tags: ['Express', 'Vue.js', 'SQLite', 'SQL Server', 'Sequelize'],
     details: [
-      'Backend REST API Node.js dan Express 5 yang dipisah menjadi routes, controllers, middleware, helpers, dan models',
-      'Frontend SPA Vue 3, Vite, Pinia, Tailwind CSS 4, dan Naive UI',
-      'Database lokal SQLite dengan Sequelize, lengkap dengan migration dan seeder',
-      'Sinkronisasi satu arah data master dari Microsoft SQL Server ke database lokal',
-      'Autentikasi JWT dan hashing password bcrypt',
-      'Sesi satu akun per mesin dengan session token dan heartbeat',
-      'Proses checkout dan shift dibungkus transaksi database agar data konsisten',
-      'Versi lanjutan menyatukan UI dan API dengan Nuxt 4',
+      'Node.js and Express 5 REST API split into routes, controllers, middleware, helpers, and models',
+      'Vue 3 single-page frontend with Vite, Pinia, Tailwind CSS 4, and Naive UI',
+      'Local SQLite database with Sequelize, including migrations and seeders',
+      'One-way synchronization of master data from Microsoft SQL Server to the local database',
+      'JWT authentication and bcrypt password hashing',
+      'One account per machine, enforced with a session token and heartbeat',
+      'Checkout and shift processes wrapped in database transactions to keep data consistent',
+      'A later version combines the UI and API with Nuxt 4',
     ],
     features: [
-      'Buka shift dengan modal awal dan tutup shift dengan perhitungan selisih kas',
-      'Pencarian dan scan barang lewat kode, nama, barcode timbangan, atau kamera',
-      'Pembayaran gabungan tunai, kartu, dan voucher dalam satu transaksi',
-      'Perhitungan PPN dan diskon promo',
-      'Member: scan kartu, penambahan poin, dan nomor kupon undian',
-      'Tunda transaksi untuk melayani antrean berikutnya, lalu lanjutkan kembali',
-      'Otorisasi supervisor untuk tindakan sensitif seperti hapus barang dan cetak ulang nota',
-      'Cetak struk 80 mm lewat fitur cetak browser',
-      'Laporan transaksi dengan filter dan ekspor CSV, serta dashboard harian',
+      'Open a shift with starting cash and close it with a cash difference calculation',
+      'Find and scan items by code, name, weighing-scale barcode, or camera',
+      'Split payment with cash, card, and voucher in one transaction',
+      'VAT and promotional discount calculation',
+      'Members: card scanning, point accrual, and raffle coupon numbers',
+      'Hold a transaction to serve the next customer, then resume it',
+      'Supervisor authorization for sensitive actions such as removing items and reprinting receipts',
+      '80 mm receipt printing through the browser',
+      'Transaction reports with filters and CSV export, plus a daily dashboard',
     ],
   },
   {
     id: 3,
-    title: 'Sistem Informasi Masyarakat',
+    title: 'Community Information System',
     description:
-      'Sistem Informasi Masyarakat (SIMAS) adalah aplikasi administrasi RT/RW untuk mengelola data warga, iuran, keuangan, program kerja, serta kritik dan saran.',
+      'SIMAS is an administration app for Indonesian neighborhood units (RT/RW) that manages resident data, dues, finances, work programs, and feedback.',
     image: 'https://res.cloudinary.com/dbhluqpi3/image/upload/v1766824775/sirtrw_iioqnu.png',
     tags: ['Laravel', 'MySQL', 'Sanctum', 'Swagger', 'Bootstrap', 'Chart.js'],
     details: [
-      'REST API menggunakan Laravel 10 (PHP 8.1+) dengan API resource controller',
-      'Autentikasi berbasis Bearer token menggunakan Laravel Sanctum',
-      'Database MySQL dengan struktur berjenjang RW, RT, warga, dan akun pengguna',
-      'Dokumentasi API interaktif dengan Swagger (L5-Swagger)',
-      'Format respons API yang seragam melalui helper khusus',
-      'Factory dan Seeder untuk data development',
-      'Antarmuka web Blade dan Bootstrap 5 yang mengonsumsi API dengan Axios',
-      'Visualisasi dashboard dengan Chart.js',
+      'REST API built with Laravel 10 (PHP 8.1+) using API resource controllers',
+      'Bearer token authentication with Laravel Sanctum',
+      'MySQL database structured by level: RW, RT, residents, and user accounts',
+      'Interactive API documentation with Swagger (L5-Swagger)',
+      'Consistent API response format through a dedicated helper',
+      'Factories and seeders for development data',
+      'Blade and Bootstrap 5 web interface that consumes the API with Axios',
+      'Dashboard charts with Chart.js',
     ],
     features: [
-      'Login dan logout berbasis token, dengan aktivasi akun',
-      'Pengajuan akun berdasarkan NIK warga yang sudah terdaftar',
-      'Enam peran pengguna: Super Admin, Admin RW, Admin RT, Ketua RW, Ketua RT, dan Warga',
-      'Pengelolaan data warga, RT, dan RW',
-      'Manajemen iuran bulanan dan tambahan tingkat RT/RW',
-      'Pembayaran iuran dari saldo dompet atau dengan unggah bukti transfer',
-      'Dompet digital warga dengan top up (simulasi) dan riwayat transaksi',
-      'Pencatatan dan cetak laporan pemasukan serta pengeluaran kas',
-      'Program kerja RT/RW dengan gambar dan status pelaksanaan',
-      'Kritik dan saran dengan pelacakan status',
+      'Token-based login and logout, with account activation',
+      'Account requests based on the national ID number of a registered resident',
+      'Six user roles: Super Admin, RW Admin, RT Admin, RW Head, RT Head, and Resident',
+      'Management of resident, RT, and RW data',
+      'Monthly and additional dues at RT/RW level',
+      'Pay dues from a wallet balance or by uploading proof of transfer',
+      'Resident digital wallet with top-up (simulated) and transaction history',
+      'Recording and printing of cash income and expense reports',
+      'RT/RW work programs with images and progress status',
+      'Feedback submissions with status tracking',
     ],
     github: 'https://github.com/bevanyudira/SI_RTRW',
   },
   {
     id: 4,
-    title: 'Sistem Informasi Pajak Bumi dan Bangunan',
+    title: 'Property Tax Information System',
     description:
-      'Platform web full-stack untuk pengelolaan data PBB: wajib pajak memverifikasi kepemilikan lewat NOP lalu melihat tagihan dan SPPT miliknya, sementara admin memantau realisasi dan tunggakan.',
+      'A full-stack web platform for managing Indonesian land and building tax (PBB) data: taxpayers verify ownership with their tax object number (NOP) to see their bills and tax notices, while admins monitor collections and arrears.',
     image: 'https://res.cloudinary.com/dbhluqpi3/image/upload/v1766818997/ipbb_dp1wmm.png',
     tags: ['Next.js', 'FastAPI', 'TypeScript', 'MySQL', 'Leaflet', 'Docker'],
     details: [
-      'Frontend Next.js 15 dengan React 19 dan TypeScript',
-      'Backend REST API FastAPI (Python 3.12) dengan SQLModel/SQLAlchemy async dan validasi Pydantic',
-      'Database MySQL 8.0 dengan migrasi Alembic',
-      'Autentikasi JWT (access dan refresh token) serta login Google OAuth 2.0',
-      'UI dengan Tailwind CSS 4, komponen Radix UI, dan grafik Recharts',
-      'Shapefile diolah dengan GeoPandas, disimpan di MySQL, dan disajikan sebagai GeoJSON ke peta Leaflet',
-      'Docker Compose untuk MySQL, backend, frontend, dan phpMyAdmin',
+      'Next.js 15 frontend with React 19 and TypeScript',
+      'FastAPI (Python 3.12) REST API with async SQLModel/SQLAlchemy and Pydantic validation',
+      'MySQL 8.0 database with Alembic migrations',
+      'JWT authentication (access and refresh tokens) and Google OAuth 2.0 login',
+      'UI with Tailwind CSS 4, Radix UI components, and Recharts',
+      'Shapefiles processed with GeoPandas, stored in MySQL, and served as GeoJSON to a Leaflet map',
+      'Docker Compose for MySQL, backend, frontend, and phpMyAdmin',
     ],
     features: [
-      'Registrasi dan login dengan email atau akun Google',
-      'Verifikasi wajib pajak berdasarkan NOP dan nama',
-      'Detail SPPT per tahun pajak beserta NJOP, PBB terutang, dan riwayat pembayaran',
-      'Perhitungan denda keterlambatan',
-      'Cetak ringkasan tagihan dan SPPT dari browser',
-      'Pendaftaran dan pembaruan data objek pajak (SPOP) dengan pilihan wilayah berjenjang',
-      'Peta bidang objek pajak berdasarkan NOP',
-      'Dashboard admin: ketetapan, realisasi, dan tunggakan dengan filter tahun dan kecamatan',
-      'Manajemen pengguna oleh admin',
+      'Register and log in with email or a Google account',
+      'Taxpayer verification by tax object number (NOP) and name',
+      'Tax notice details per year, including assessed value, tax due, and payment history',
+      'Late payment penalty calculation',
+      'Print bill summaries and tax notices from the browser',
+      'Tax object registration and updates with cascading region selection',
+      'Parcel map of a tax object based on its NOP',
+      'Admin dashboard: assessed, collected, and outstanding amounts filtered by year and district',
+      'User management by admins',
     ],
   },
   {
     id: 5,
     title: 'Notes App',
     description:
-      'Aplikasi manajemen catatan berbasis REST API Laravel dengan autentikasi, kategori, tag, dan attachment. Dilengkapi frontend SPA Vue.js, dokumentasi Swagger, Docker Compose, serta monitoring cAdvisor, Prometheus, dan Grafana.',
+      'A note management app built on a Laravel REST API with authentication, categories, tags, and attachments. It includes a Vue.js single-page frontend, Swagger documentation, Docker Compose, and monitoring with cAdvisor, Prometheus, and Grafana.',
     image: 'https://res.cloudinary.com/dbhluqpi3/image/upload/v1766818997/notes_app_e1xcrn.png',
     tags: ['Laravel', 'Vue.js', 'MySQL', 'Docker'],
     details: [
-      'REST API menggunakan Laravel 11 (PHP 8.2)',
-      'Database MySQL 8.0 dengan foreign key constraints',
-      'Autentikasi API berbasis Bearer token dengan Laravel Sanctum',
-      'Dokumentasi API interaktif dengan Swagger/OpenAPI (L5-Swagger)',
-      'Frontend Vue.js 3 dengan Pinia dan Vue Router',
-      'UI menggunakan Tailwind CSS dan Flowbite',
-      'Docker Compose dengan 7 layanan, termasuk Nginx dan phpMyAdmin',
-      'Metrik container: cAdvisor, Prometheus, dan Grafana',
-      'GitLab CI/CD dengan stage build, test, dan deploy manual',
+      'REST API built with Laravel 11 (PHP 8.2)',
+      'MySQL 8.0 database with foreign key constraints',
+      'Bearer token API authentication with Laravel Sanctum',
+      'Interactive API documentation with Swagger/OpenAPI (L5-Swagger)',
+      'Vue.js 3 frontend with Pinia and Vue Router',
+      'UI built with Tailwind CSS and Flowbite',
+      'Docker Compose with 7 services, including Nginx and phpMyAdmin',
+      'Container metrics: cAdvisor, Prometheus, and Grafana',
+      'GitLab CI/CD with build, test, and manual deploy stages',
     ],
     features: [
-      'Register, login, dan logout berbasis token',
-      'CRUD catatan dengan banyak attachment per catatan',
-      'Kategori serta tag berwarna dengan relasi many-to-many',
-      'Pencarian tag berdasarkan nama dan filter berdasarkan warna',
-      'Pagination pada daftar tag dan attachment',
-      'Upload attachment maksimal 5 MB dengan whitelist tipe file dan download',
-      'Penanda pin untuk catatan penting (lewat API)',
-      'Migrasi database otomatis saat container dijalankan',
+      'Token-based registration, login, and logout',
+      'Note CRUD with multiple attachments per note',
+      'Categories and colored tags with a many-to-many relation',
+      'Search tags by name and filter them by color',
+      'Pagination for tag and attachment lists',
+      'Attachment upload up to 5 MB with a file type whitelist, and download',
+      'Pinning for important notes (through the API)',
+      'Automatic database migration when the container starts',
     ],
     github: 'https://gitlab.com/bevanyudira/UTSkepl',
   },
@@ -266,51 +277,51 @@ const projects = ref([
     id: 6,
     title: 'Stunting Detection',
     description:
-      'Aplikasi web untuk skrining stunting pada anak. Sistem menghitung Z-score tinggi badan menurut umur secara otomatis berdasarkan data referensi WHO, lalu menyimpan riwayat pengukuran.',
+      'A web app for child stunting screening. It automatically calculates the height-for-age Z-score from WHO reference data and keeps a measurement history.',
     image: 'https://res.cloudinary.com/dbhluqpi3/image/upload/v1766818997/stunting_hsom28.png',
     tags: ['Laravel', 'SQLite', 'Bootstrap', 'Axios'],
     details: [
-      'Dibangun dengan Laravel 11 sebagai backend framework',
-      'Database SQLite yang ringan dan portabel',
-      'Frontend Bootstrap 5 yang responsif',
-      'RESTful API dengan JSON response',
-      'Eloquent ORM untuk manajemen data',
-      'Axios untuk komunikasi asynchronous dengan API',
-      'Form validation untuk menjaga keakuratan data',
+      'Built with Laravel 11 as the backend framework',
+      'Lightweight, portable SQLite database',
+      'Responsive Bootstrap 5 frontend',
+      'RESTful API with JSON responses',
+      'Eloquent ORM for data management',
+      'Axios for asynchronous API calls',
+      'Form validation to keep data accurate',
     ],
     features: [
-      'Input data anak (nama, jenis kelamin, umur, tinggi badan)',
-      'Perhitungan Z-score otomatis (pendekatan dari median dan ±2 SD)',
-      'Deteksi status gizi: Normal, Stunting, Stunting Berat, atau Tinggi',
-      'Tabel referensi WHO untuk usia 0-6, 12, 24, 36, 48, dan 60 bulan',
-      'Riwayat pengukuran yang diperbarui otomatis dengan badge warna status',
-      'Toast notification untuk feedback pengguna',
+      'Child data input (name, sex, age, height)',
+      'Automatic Z-score calculation (approximated from the median and ±2 SD)',
+      'Nutritional status detection: Normal, Stunted, Severely Stunted, or Tall',
+      'WHO reference table for ages 0-6, 12, 24, 36, 48, and 60 months',
+      'Measurement history that updates automatically, with colored status badges',
+      'Toast notifications for user feedback',
     ],
   },
   {
     id: 7,
-    title: 'Katalog Buku Digital',
+    title: 'Digital Book Catalog',
     description:
-      'REST API dan aplikasi web untuk manajemen katalog buku digital. API diamankan dengan Laravel Sanctum, antarmuka web memakai autentikasi sesi, dan setiap pengguna mengelola koleksi bukunya sendiri.',
+      'A REST API and web app for managing a digital book catalog. The API is secured with Laravel Sanctum, the web interface uses session authentication, and each user manages their own book collection.',
     image: 'https://res.cloudinary.com/dbhluqpi3/image/upload/v1766818997/buku_hffwhd.png',
     tags: ['Laravel', 'MySQL', 'Tailwind CSS', 'Docker'],
     details: [
-      'Framework Laravel 11 dengan PHP 8.2+',
-      'Laravel Sanctum untuk autentikasi API berbasis token',
-      'Database MySQL dengan migration dan seeder',
-      'Dua antarmuka: REST API dan aplikasi web',
-      'Blade templating dengan Tailwind CSS',
-      'Docker Compose 3 layanan: PHP 8.2 + Apache, MySQL 8.0, dan phpMyAdmin',
-      'Postman collection untuk pengujian API',
+      'Laravel 11 framework with PHP 8.2+',
+      'Laravel Sanctum for token-based API authentication',
+      'MySQL database with migrations and seeders',
+      'Two interfaces: a REST API and a web app',
+      'Blade templates with Tailwind CSS',
+      'Docker Compose with 3 services: PHP 8.2 + Apache, MySQL 8.0, and phpMyAdmin',
+      'Postman collection for API testing',
     ],
     features: [
-      'Register, login, dan logout',
-      'CRUD data buku',
-      'Pengecekan kepemilikan pada daftar, ubah, dan hapus buku',
-      'Pagination daftar buku di antarmuka web',
-      'Validasi input pada form web',
-      'Opsi "remember me" saat login',
-      'Data contoh buku Indonesia lewat seeder',
+      'Register, log in, and log out',
+      'Book data CRUD',
+      'Ownership checks when listing, editing, and deleting books',
+      'Paginated book list in the web interface',
+      'Input validation on web forms',
+      '"Remember me" option at login',
+      'Sample Indonesian book data through a seeder',
     ],
     github: 'https://gitlab.com/bevanyudira/crudbuku_api',
   },
@@ -318,44 +329,44 @@ const projects = ref([
     id: 8,
     title: 'Movie App',
     description:
-      'Aplikasi web katalog film untuk latihan konsep Laravel: routing, controller, Blade component, middleware, dan Form Request. Data film disimpan sebagai array di aplikasi (tanpa database).',
+      'A movie catalog web app made to practice Laravel concepts: routing, controllers, Blade components, middleware, and Form Requests. Movie data is kept in an array inside the app (no database).',
     image: 'https://res.cloudinary.com/dbhluqpi3/image/upload/v1766825909/movie_edv3qg.png',
     tags: ['Laravel', 'Blade', 'Tailwind CSS'],
     details: [
-      'Dibangun menggunakan Laravel 11 dengan arsitektur MVC',
-      'Blade Template Engine dengan component yang dapat dipakai ulang',
-      'Route group dengan prefix dan named route',
-      'Custom middleware sebagai latihan alur request',
-      'Validasi form dengan Form Request dan pesan berbahasa Indonesia',
-      'Tailwind CSS via CDN untuk styling',
+      'Built with Laravel 11 using the MVC architecture',
+      'Blade template engine with reusable components',
+      'Route groups with prefixes and named routes',
+      'Custom middleware as an exercise in the request flow',
+      'Form validation with Form Requests and Indonesian-language messages',
+      'Tailwind CSS via CDN for styling',
     ],
     features: [
-      'Katalog film dengan poster, deskripsi, tanggal rilis, cast, dan genre',
-      'Alur tambah, lihat, edit, dan hapus film (tanpa penyimpanan permanen)',
-      'Halaman detail film',
-      'Komponen card film, header, dan sidebar',
-      'Tampilan grid katalog yang responsif',
+      'Movie catalog with poster, description, release date, cast, and genre',
+      'Add, view, edit, and delete movie flows (no permanent storage)',
+      'Movie detail page',
+      'Movie card, header, and sidebar components',
+      'Responsive catalog grid',
     ],
   },
   {
     id: 9,
     title: 'ToDo List App',
     description:
-      'Aplikasi ToDo List yang dibangun dengan Vue.js 3 Composition API, dilengkapi pipeline GitLab CI untuk build otomatis. Pengguna dapat menambah, menandai selesai, dan menghapus tugas harian.',
+      'A to-do list app built with the Vue.js 3 Composition API, with a GitLab CI pipeline that builds it automatically. Users can add, complete, and delete daily tasks.',
     image: 'https://res.cloudinary.com/dbhluqpi3/image/upload/v1766825908/TODOlist_hld1ey.png',
     tags: ['Vue.js', 'Vite', 'GitLab CI'],
     details: [
-      'Vue.js 3 dengan Composition API dan script setup',
-      'Vite sebagai build tool',
-      'ESLint dan Prettier untuk kualitas dan konsistensi kode',
-      'Pipeline GitLab CI (Node 20) yang menjalankan build dan menyimpan hasilnya sebagai artifact',
+      'Vue.js 3 with the Composition API and script setup',
+      'Vite as the build tool',
+      'ESLint and Prettier for code quality and consistency',
+      'GitLab CI pipeline (Node 20) that runs the build and stores the output as an artifact',
     ],
     features: [
-      'Tambah tugas lewat tombol atau Enter, dengan validasi input kosong',
-      'Tandai tugas selesai dengan checkbox dan efek coret',
-      'Hapus tugas yang tidak diperlukan',
-      'Update langsung tanpa reload halaman',
-      'Tampilan responsif',
+      'Add tasks with a button or Enter, with empty input validation',
+      'Mark tasks done with a checkbox and strikethrough effect',
+      'Delete tasks you no longer need',
+      'Instant updates without reloading the page',
+      'Responsive layout',
     ],
     github: 'https://gitlab.com/bevanyudira/todolistvue-cicd',
   },
@@ -363,30 +374,49 @@ const projects = ref([
     id: 10,
     title: 'Obesity Prediction System',
     description:
-      'Sistem prediksi level obesitas berbasis machine learning dengan 5 algoritma klasifikasi dan akurasi hingga 95%. Laravel menangani antarmuka dan riwayat prediksi, sedangkan Flask menjalankan model scikit-learn sebagai layanan terpisah.',
+      'A machine learning system that predicts obesity levels with 5 classification algorithms and up to 95% accuracy. Laravel handles the interface and prediction history, while Flask serves the scikit-learn models as a separate service.',
     image: 'https://res.cloudinary.com/dbhluqpi3/image/upload/v1766828902/obesity_aianm0.png',
     tags: ['Laravel', 'Flask', 'scikit-learn', 'MySQL', 'Tailwind CSS', 'Alpine.js'],
     details: [
-      'Arsitektur memisahkan web service (Laravel) dan ML service (Flask)',
-      'Backend Laravel 11 (PHP 8.2+) dengan endpoint REST API',
-      'Komunikasi server-to-server dari Laravel ke Flask lewat HTTP client',
-      'Preprocessing data dengan StandardScaler dan LabelEncoder',
-      'Dataset 2.087 baris (setelah duplikat dihapus) dengan 16 fitur',
-      'Database menyimpan riwayat input, hasil, confidence, dan probabilitas',
-      'Frontend Tailwind CSS dan Alpine.js, dengan Vite sebagai build tool',
+      'Architecture that separates the web service (Laravel) from the ML service (Flask)',
+      'Laravel 11 (PHP 8.2+) backend with REST API endpoints',
+      'Server-to-server communication from Laravel to Flask through an HTTP client',
+      'Data preprocessing with StandardScaler and LabelEncoder',
+      'Dataset of 2,087 rows (after removing duplicates) with 16 features',
+      'Database stores input history, results, confidence, and probabilities',
+      'Tailwind CSS and Alpine.js frontend, with Vite as the build tool',
     ],
     features: [
-      'Prediksi dengan Logistic Regression, KNN, Decision Tree, Random Forest, atau AdaBoost',
-      'Random Forest mencapai akurasi tertinggi 95,22% dengan precision 95,27%',
-      'Klasifikasi ke dalam 7 kategori, dari Insufficient Weight hingga Obesity Type III',
-      'Hasil menampilkan confidence dan probabilitas tiap kelas',
-      'Endpoint prediksi dengan semua model sekaligus dan statistik prediksi',
-      'Riwayat prediksi berpaginasi',
-      'Health check untuk memantau status ML service',
+      'Prediction with Logistic Regression, KNN, Decision Tree, Random Forest, or AdaBoost',
+      'Random Forest reaches the highest accuracy at 95.22% with 95.27% precision',
+      'Classification into 7 categories, from Insufficient Weight to Obesity Type III',
+      'Results show confidence and per-class probabilities',
+      'Endpoint that predicts with all models at once, plus prediction statistics',
+      'Paginated prediction history',
+      'Health check to monitor the ML service status',
     ],
     github: 'https://github.com/bevanyudira/Obesity_Prediction',
   },
 ])
+
+const FEATURED = 4
+const showAll = ref(false)
+const toggle = ref(null)
+
+const groups = computed(() => {
+  const featured = { className: 'featured', items: projects.value.slice(0, FEATURED) }
+  const others = { className: 'others', items: projects.value.slice(FEATURED) }
+  return showAll.value ? [featured, others] : [featured]
+})
+
+const toggleAll = async () => {
+  showAll.value = !showAll.value
+  // Collapsing removes content above the button, so keep it on screen.
+  if (!showAll.value) {
+    await nextTick()
+    toggle.value.scrollIntoView({ block: 'center' })
+  }
+}
 
 const openModal = (project) => {
   selectedProject.value = project
@@ -448,6 +478,37 @@ const closeModal = () => {
   margin-top: 3rem;
 }
 
+.projects-grid.featured {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.projects-grid.others {
+  margin-top: 2.5rem;
+}
+
+.projects-toggle {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+.toggle-button {
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  background: transparent;
+  color: #00ffff;
+  border: 2px solid #00ffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.toggle-button:hover {
+  background: rgba(0, 255, 255, 0.1);
+  transform: translateY(-3px);
+}
+
 .project-card {
   background: rgba(20, 20, 30, 0.6);
   border-radius: 15px;
@@ -466,7 +527,7 @@ const closeModal = () => {
 .project-image {
   position: relative;
   width: 100%;
-  height: 250px;
+  aspect-ratio: 2.1 / 1;
   overflow: hidden;
 }
 
@@ -543,7 +604,8 @@ const closeModal = () => {
 }
 
 @media (max-width: 768px) {
-  .projects-grid {
+  .projects-grid,
+  .projects-grid.featured {
     grid-template-columns: 1fr;
   }
 }
@@ -555,10 +617,6 @@ const closeModal = () => {
 
   .section-title {
     font-size: 2.5rem;
-  }
-
-  .project-image {
-    height: 200px;
   }
 
   .project-content {
@@ -630,7 +688,7 @@ const closeModal = () => {
 
 .modal-image {
   width: 100%;
-  height: 400px;
+  aspect-ratio: 2.1 / 1;
   overflow: hidden;
   border-radius: 20px 20px 0 0;
 }
@@ -774,10 +832,6 @@ const closeModal = () => {
 @media (max-width: 768px) {
   .modal-overlay {
     padding: 1rem;
-  }
-
-  .modal-image {
-    height: 250px;
   }
 
   .modal-info {
