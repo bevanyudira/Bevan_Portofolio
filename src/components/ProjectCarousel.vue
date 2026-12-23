@@ -215,7 +215,6 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .carousel {
-  --card-width: clamp(270px, 82vw, 370px);
   position: relative;
 }
 
@@ -240,7 +239,7 @@ onBeforeUnmount(() => {
 }
 
 .project-card {
-  flex: 0 0 var(--card-width);
+  flex: 0 0 clamp(270px, 82vw, 370px);
   display: flex;
   flex-direction: column;
   background: rgba(20, 20, 30, 0.6);
@@ -354,30 +353,30 @@ onBeforeUnmount(() => {
   font-weight: 500;
 }
 
-/* Float over both edges, level with the middle of the screenshots. */
+/* Float over both edges, level with the middle of the cards. */
 .arrow {
   position: absolute;
-  top: calc(0.75rem + var(--card-width) / 4.2);
+  /* The track has more padding below the cards than above them. */
+  top: calc(50% - 0.375rem);
   transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(10, 10, 15, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(6px);
-  color: #fff;
+  background: rgba(10, 10, 15, 0.3);
+  border: 1px solid rgba(0, 255, 255, 0.35);
+  backdrop-filter: blur(3px);
+  color: #00ffff;
   cursor: pointer;
-  transition:
-    background 0.3s ease,
-    color 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .arrow:hover {
-  background: rgba(10, 10, 15, 0.8);
-  color: #00ffff;
+  background: rgba(10, 10, 15, 0.65);
+  border-color: #00ffff;
+  box-shadow: 0 0 18px rgba(0, 255, 255, 0.4);
 }
 
 .arrow svg {
@@ -396,5 +395,20 @@ onBeforeUnmount(() => {
 
 .next {
   right: 1rem;
+}
+
+@media (max-width: 640px) {
+  .arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .previous {
+    left: 0.5rem;
+  }
+
+  .next {
+    right: 0.5rem;
+  }
 }
 </style>
