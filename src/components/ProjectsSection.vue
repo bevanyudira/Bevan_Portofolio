@@ -12,7 +12,11 @@
           @click="openModal(project)"
         >
           <div class="project-image">
-            <img :src="project.image" :alt="project.title" />
+            <img
+              :src="project.image"
+              :alt="project.title"
+              :style="{ objectPosition: project.imagePosition }"
+            />
             <div class="project-overlay">
               <span class="view-details">View Details</span>
             </div>
@@ -37,7 +41,11 @@
 
             <div class="modal-content">
               <div class="modal-image">
-                <img :src="selectedProject.image" :alt="selectedProject.title" />
+                <img
+                  :src="selectedProject.image"
+                  :alt="selectedProject.title"
+                  :style="{ objectPosition: selectedProject.imagePosition }"
+                />
               </div>
 
               <div class="modal-info">
@@ -110,7 +118,8 @@ const projects = ref([
     title: 'BITS Web Portal',
     description:
       'BITS (BI Tiga Serangkai) adalah portal web yang mengumpulkan dashboard Business Intelligence dari berbagai platform dalam satu tempat, dengan hak akses berdasarkan jabatan.',
-    image: `${assetBase}projects/bits-portal.svg`,
+    image: `${assetBase}projects/bits-portal.webp`,
+    imagePosition: 'left top',
     tags: ['Node.js', 'Express', 'Vue.js', 'PostgreSQL', 'ASP.NET Core', 'Docker'],
     details: [
       'Monorepo berisi REST API, portal pengguna, panel admin, dan server dashboard .NET',
@@ -139,7 +148,8 @@ const projects = ref([
     title: 'POS Tiga Serangkai',
     description:
       'Aplikasi kasir (Point of Sale) untuk operasional toko ritel. Transaksi disimpan di database lokal SQLite, sedangkan data master ditarik dari SQL Server pusat.',
-    image: `${assetBase}projects/pos-tigaserangkai.svg`,
+    image: `${assetBase}projects/pos-tigaserangkai.webp`,
+    imagePosition: 'left top',
     tags: ['Express', 'Vue.js', 'SQLite', 'SQL Server', 'Sequelize'],
     details: [
       'Backend REST API Node.js dan Express 5 yang dipisah menjadi routes, controllers, middleware, helpers, dan models',
