@@ -10,8 +10,9 @@
     "title": "Implementasi Middleware pada Express.js",
     "issuer": "Codepolitan",
     "date": "2026-02-28",
-    "url": "",
-    "image": "certificates/codepolitan.webp"
+    "url": "https://www.codepolitan.com/c/TSR6LAL/",
+    "image": "certificates/codepolitan.webp",
+    "preview": "certificates/preview/codepolitan-implementasi-middleware-pada-express-js.webp"
   },
   {
     "title": "Belajar Dasar Express.js",
@@ -110,26 +111,26 @@
   {
     "title": "Belajar Fundamental Deep Learning",
     "issuer": "Dicoding",
-    "date": "",
-    "url": "",
+    "date": "2026-10-30",
+    "url": "https://www.dicoding.com/certificates/6RPNOY024X2M",
     "image": "certificates/belajar-fundamental-deep-learning.webp",
-    "profileUrl": "https://www.dicoding.com/users/bevanyudira/academies"
+    "preview": "certificates/preview/dicoding-belajar-fundamental-deep-learning.webp"
   },
   {
     "title": "Belajar Machine Learning untuk Pemula",
     "issuer": "Dicoding",
-    "date": "",
-    "url": "",
+    "date": "2026-09-28",
+    "url": "https://www.dicoding.com/certificates/JLX1K22JJP72",
     "image": "certificates/belajar-machine-learning-untuk-pemula.webp",
-    "profileUrl": "https://www.dicoding.com/users/bevanyudira/academies"
+    "preview": "certificates/preview/dicoding-belajar-machine-learning-untuk-pemula.webp"
   },
   {
     "title": "Memulai Pemrograman dengan Python",
     "issuer": "Dicoding",
-    "date": "",
-    "url": "",
+    "date": "2026-09-26",
+    "url": "https://www.dicoding.com/certificates/JLX1K23NGP72",
     "image": "certificates/memulai-pemrograman-dengan-python.webp",
-    "profileUrl": "https://www.dicoding.com/users/bevanyudira/academies"
+    "preview": "certificates/preview/dicoding-memulai-pemrograman-dengan-python.webp"
   },
   {
     "title": "Prompt Engineering untuk Software Developer",
