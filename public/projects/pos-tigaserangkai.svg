@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Ilustrasi aplikasi kasir POS">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c2a20"/>
+      <stop offset="1" stop-color="#0a0a0f"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00ffff"/>
+      <stop offset="1" stop-color="#00ff88"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bg)"/>
+
+  <!-- cashier screen -->
+  <rect x="200" y="70" width="560" height="460" rx="20" fill="#14141e" stroke="#00ff88" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="232" y="122" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800" fill="url(#accent)">POS</text>
+  <rect x="330" y="96" width="398" height="36" rx="18" fill="#1c1c2a" stroke="#00ffff" stroke-opacity="0.25"/>
+  <g stroke="#ffffff" stroke-opacity="0.6">
+    <path stroke-width="3" d="M352 104 V124 M362 104 V124 M376 104 V124 M394 104 V124"/>
+    <path stroke-width="6" d="M369 104 V124 M386 104 V124"/>
+  </g>
+
+  <!-- item rows -->
+  <g fill="#1c1c2a">
+    <rect x="232" y="160" width="496" height="54" rx="10"/>
+    <rect x="232" y="226" width="496" height="54" rx="10"/>
+    <rect x="232" y="292" width="496" height="54" rx="10"/>
+    <rect x="232" y="358" width="496" height="54" rx="10"/>
+  </g>
+  <g fill="#ffffff" fill-opacity="0.35">
+    <rect x="256" y="181" width="190" height="12" rx="6"/>
+    <rect x="256" y="247" width="150" height="12" rx="6"/>
+    <rect x="256" y="313" width="220" height="12" rx="6"/>
+    <rect x="256" y="379" width="170" height="12" rx="6"/>
+  </g>
+  <g fill="#00ff88" fill-opacity="0.8">
+    <rect x="620" y="181" width="84" height="12" rx="6"/>
+    <rect x="636" y="247" width="68" height="12" rx="6"/>
+    <rect x="610" y="313" width="94" height="12" rx="6"/>
+    <rect x="628" y="379" width="76" height="12" rx="6"/>
+  </g>
+
+  <!-- pay button -->
+  <rect x="232" y="444" width="496" height="56" rx="28" fill="url(#accent)"/>
+  <text x="480" y="482" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#0a0a0f">BAYAR</text>
+
+  <!-- receipt -->
+  <path d="M800 110 H1000 V486 l-20 -16 -20 16 -20 -16 -20 16 -20 -16 -20 16 -20 -16 -20 16 -20 -16 -20 16 Z" fill="#f4f7f6"/>
+  <g fill="#0a0a0f" fill-opacity="0.75">
+    <rect x="852" y="140" width="96" height="14" rx="7"/>
+    <rect x="868" y="166" width="64" height="8" rx="4"/>
+    <rect x="824" y="214" width="92" height="9" rx="4"/>
+    <rect x="936" y="214" width="40" height="9" rx="4"/>
+    <rect x="824" y="244" width="72" height="9" rx="4"/>
+    <rect x="936" y="244" width="40" height="9" rx="4"/>
+    <rect x="824" y="274" width="104" height="9" rx="4"/>
+    <rect x="936" y="274" width="40" height="9" rx="4"/>
+    <rect x="824" y="340" width="56" height="14" rx="7"/>
+    <rect x="916" y="340" width="60" height="14" rx="7"/>
+  </g>
+  <line x1="824" y1="314" x2="976" y2="314" stroke="#0a0a0f" stroke-opacity="0.4" stroke-width="3" stroke-dasharray="8 8"/>
+  <g stroke="#0a0a0f">
+    <path stroke-width="3" d="M842 384 V430 M852 384 V430 M868 384 V430 M888 384 V430 M906 384 V430 M926 384 V430 M946 384 V430 M958 384 V430"/>
+    <path stroke-width="7" d="M860 384 V430 M878 384 V430 M897 384 V430 M917 384 V430 M937 384 V430"/>
+  </g>
+</svg>

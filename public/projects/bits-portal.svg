@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Ilustrasi portal dashboard BITS">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2b2e"/>
+      <stop offset="1" stop-color="#0a0a0f"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00ffff"/>
+      <stop offset="1" stop-color="#00ff88"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bg)"/>
+
+  <!-- window -->
+  <rect x="200" y="70" width="800" height="460" rx="20" fill="#14141e" stroke="#00ffff" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="232" cy="100" r="7" fill="#ff5f56"/>
+  <circle cx="256" cy="100" r="7" fill="#ffbd2e"/>
+  <circle cx="280" cy="100" r="7" fill="#27c93f"/>
+  <line x1="200" y1="130" x2="1000" y2="130" stroke="#00ffff" stroke-opacity="0.15" stroke-width="2"/>
+
+  <!-- sidebar: organization tree -->
+  <text x="228" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800" fill="url(#accent)">BITS</text>
+  <g stroke="#00ffff" stroke-opacity="0.35" stroke-width="2" fill="none">
+    <path d="M238 216 V340 M238 252 H260 M238 296 H260 M238 340 H260"/>
+  </g>
+  <g fill="#ffffff" fill-opacity="0.35">
+    <rect x="228" y="204" width="100" height="12" rx="6"/>
+    <rect x="266" y="246" width="70" height="12" rx="6"/>
+    <rect x="266" y="290" width="86" height="12" rx="6"/>
+    <rect x="266" y="334" width="60" height="12" rx="6"/>
+    <rect x="228" y="392" width="110" height="12" rx="6"/>
+    <rect x="228" y="428" width="90" height="12" rx="6"/>
+  </g>
+  <line x1="378" y1="130" x2="378" y2="530" stroke="#00ffff" stroke-opacity="0.15" stroke-width="2"/>
+
+  <!-- chart cards -->
+  <g fill="#1c1c2a" stroke="#00ff88" stroke-opacity="0.2" stroke-width="2">
+    <rect x="406" y="158" width="276" height="170" rx="14"/>
+    <rect x="700" y="158" width="272" height="170" rx="14"/>
+    <rect x="406" y="346" width="566" height="156" rx="14"/>
+  </g>
+
+  <!-- bars -->
+  <g fill="url(#accent)">
+    <rect x="440" y="262" width="30" height="42" rx="4"/>
+    <rect x="486" y="228" width="30" height="76" rx="4"/>
+    <rect x="532" y="248" width="30" height="56" rx="4"/>
+    <rect x="578" y="200" width="30" height="104" rx="4"/>
+    <rect x="624" y="184" width="30" height="120" rx="4"/>
+  </g>
+
+  <!-- donut -->
+  <g fill="none" stroke-width="28" transform="rotate(-90 836 243)">
+    <circle cx="836" cy="243" r="52" stroke="#00ffff" stroke-opacity="0.18"/>
+    <circle cx="836" cy="243" r="52" stroke="url(#accent)" stroke-dasharray="222 327"/>
+  </g>
+
+  <!-- line chart -->
+  <polyline points="436,470 510,436 584,452 658,402 732,424 806,388 880,404 944,370" fill="none" stroke="url(#accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0a0a0f" stroke="#00ffff" stroke-width="4">
+    <circle cx="510" cy="436" r="7"/>
+    <circle cx="658" cy="402" r="7"/>
+    <circle cx="806" cy="388" r="7"/>
+    <circle cx="944" cy="370" r="7"/>
+  </g>
+</svg>
