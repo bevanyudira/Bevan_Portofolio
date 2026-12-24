@@ -370,7 +370,7 @@ const openModal = (project) => {
   /* Leaves room for the title and description on short screens. */
   max-height: 48svh;
   width: 100%;
-  background: #f4f2ed;
+  background: #fff;
 }
 
 .modal-image img {
@@ -385,10 +385,10 @@ const openModal = (project) => {
 }
 
 .modal-info h2 {
-  font-family: var(--display);
   font-size: clamp(1.875rem, 4vw, 2.5rem);
-  font-weight: 400;
-  line-height: 1.15;
+  font-weight: var(--display-weight);
+  line-height: 1.2;
+  letter-spacing: var(--display-spacing);
 }
 
 .modal-tags {
@@ -400,7 +400,7 @@ const openModal = (project) => {
 
 .modal-info h3 {
   margin: 2.25rem 0 0.75rem;
-  color: var(--champagne);
+  color: var(--accent);
   font-size: 1.1875rem;
 }
 
@@ -413,7 +413,7 @@ const openModal = (project) => {
 .modal-info li {
   padding-block: 0.7rem;
   border-bottom: 1px solid var(--line);
-  color: #cbc7bf;
+  color: #d3dbea;
   font-size: 1rem;
 }
 

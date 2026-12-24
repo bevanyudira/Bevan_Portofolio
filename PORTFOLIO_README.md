@@ -4,7 +4,7 @@ Portfolio website profesional dengan desain minimalis dan responsif untuk Softwa
 
 ## 🎨 Fitur
 
-- ✨ **Desain Minimalis** - Tema gelap netral, aksen warna champagne, dan huruf judul Marcellus
+- ✨ **Desain Minimalis** - Tema grafit gelap bernada dingin, aksen biru, dan huruf Plus Jakarta Sans
 - 📱 **Fully Responsive** - Tampilan optimal di semua ukuran layar
 - 🎯 **Single Page Application** - Semua konten dalam satu halaman dengan smooth scrolling
 - 🧭 **Smooth Navigation** - Navbar dengan animasi smooth scroll ke setiap section
@@ -134,9 +134,10 @@ Edit file [src/assets/base.css](src/assets/base.css) di bagian `:root`:
 
 ```css
 :root {
-  --bg: #0c0c0d; /* Latar utama */
-  --text: #f4f2ed; /* Warna teks */
-  --champagne: #d6c39c; /* Warna aksen */
+  --bg: #0b0d11; /* Latar utama */
+  --text: #f4f7fd; /* Warna teks */
+  --accent: #93b8ff; /* Aksen untuk teks, ikon, dan garis */
+  --primary: #2f62ee; /* Tombol dan tab yang aktif */
 }
 ```
 

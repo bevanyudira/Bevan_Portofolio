@@ -245,8 +245,8 @@ onBeforeUnmount(() => {
   left: 50%;
   padding: 0.55rem 1.3rem;
   border-radius: 99px;
-  background: var(--text);
-  color: #131211;
+  background: var(--primary);
+  color: #fff;
   font-size: 1rem;
   font-weight: 600;
   opacity: 0;
@@ -305,7 +305,7 @@ onBeforeUnmount(() => {
   height: 48px;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: rgb(12 12 13 / 0.4);
+  background: rgb(11 13 17 / 0.45);
   backdrop-filter: blur(4px);
   transform: translateY(-50%);
   transition:
@@ -315,9 +315,9 @@ onBeforeUnmount(() => {
 }
 
 .arrow:hover {
-  background: rgb(12 12 13 / 0.8);
-  border-color: var(--champagne);
-  color: var(--champagne);
+  background: rgb(11 13 17 / 0.85);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .previous {

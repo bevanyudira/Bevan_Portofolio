@@ -81,7 +81,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 }
 
 .navbar.scrolled {
-  background: rgb(12 12 13 / 0.88);
+  background: rgb(11 13 17 / 0.86);
   border-color: var(--line);
   backdrop-filter: blur(14px);
 }
@@ -97,8 +97,9 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 }
 
 .brand {
-  font-family: var(--display);
-  font-size: 1.5rem;
+  font-size: 1.375rem;
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-spacing);
 }
 
 .menu {
@@ -122,7 +123,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
 .menu a[aria-current] {
   color: var(--text);
-  border-color: var(--champagne);
+  border-color: var(--accent);
 }
 
 .menu-button {
@@ -184,7 +185,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   }
 
   .menu a[aria-current] {
-    color: var(--champagne);
+    color: var(--accent);
   }
 }
 </style>

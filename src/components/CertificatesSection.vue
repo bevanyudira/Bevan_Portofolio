@@ -175,8 +175,7 @@ const open = (cert) => {
 }
 
 .badge-letter {
-  color: var(--champagne);
-  font-family: var(--display);
+  color: var(--accent);
   font-size: 4rem;
 }
 
@@ -228,7 +227,7 @@ const open = (cert) => {
 .date {
   margin-top: auto;
   padding-top: 0.35rem;
-  color: var(--champagne);
+  color: var(--accent);
   font-size: 0.9375rem;
 }
 
@@ -259,9 +258,9 @@ const open = (cert) => {
 
 .page-button[aria-current],
 .page-button[aria-current]:hover {
-  border-color: var(--text);
-  background: var(--text);
-  color: #131211;
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
   font-weight: 600;
 }
 

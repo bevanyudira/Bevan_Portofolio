@@ -57,7 +57,7 @@ const links = ['Home', 'About', 'Experience', 'Skills', 'Projects', 'Certificate
 .footer {
   padding: 4.5rem clamp(1.25rem, 4vw, 2rem) 2rem;
   border-top: 1px solid var(--line);
-  background: #080809;
+  background: var(--bg-deep);
 }
 
 .footer-content {
@@ -67,15 +67,15 @@ const links = ['Home', 'About', 'Experience', 'Skills', 'Projects', 'Certificate
 }
 
 h2 {
-  font-family: var(--display);
   font-size: clamp(2rem, 3.4vw, 2.5rem);
-  font-weight: 400;
-  line-height: 1.1;
+  font-weight: var(--display-weight);
+  line-height: 1.15;
+  letter-spacing: var(--display-spacing);
 }
 
 .tagline {
   margin-top: 0.6rem;
-  color: var(--champagne);
+  color: var(--accent);
 }
 
 h3 {

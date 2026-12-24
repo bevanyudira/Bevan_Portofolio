@@ -72,7 +72,7 @@ onUnmounted(release)
   align-items: center;
   justify-content: center;
   padding: clamp(0.75rem, 3vw, 2.5rem);
-  background: rgb(0 0 0 / 0.78);
+  background: rgb(5 6 9 / 0.8);
   backdrop-filter: blur(6px);
 }
 
@@ -83,7 +83,7 @@ onUnmounted(release)
   max-height: 100%;
   display: flex;
   overflow: hidden;
-  background: #151516;
+  background: var(--panel);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   outline: none;
@@ -107,15 +107,15 @@ onUnmounted(release)
   height: 44px;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: rgb(12 12 13 / 0.82);
+  background: rgb(11 13 17 / 0.82);
   transition:
     color 0.25s ease,
     border-color 0.25s ease;
 }
 
 .modal-close:hover {
-  border-color: var(--champagne);
-  color: var(--champagne);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .modal-enter-active,

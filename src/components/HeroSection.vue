@@ -54,8 +54,8 @@ const cvUrl = Object.values(
   justify-content: center;
   min-height: 100svh;
   padding: 8rem clamp(1.25rem, 4vw, 2rem) 6rem;
-  /* One soft light falling on the code window */
-  background: radial-gradient(48rem 34rem at 76% 42%, rgb(214 195 156 / 0.09), transparent 70%);
+  /* One cool light behind the code window */
+  background: radial-gradient(52rem 38rem at 78% 40%, rgb(47 98 238 / 0.24), transparent 72%);
 }
 
 .hero-content {
@@ -74,17 +74,17 @@ const cvUrl = Object.values(
 
 .name {
   margin-top: 0.4rem;
-  font-family: var(--display);
   font-size: clamp(2.9rem, 6vw, 5rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  font-weight: var(--display-weight);
+  line-height: 1.08;
+  letter-spacing: var(--display-spacing);
 }
 
 .role {
   margin-top: 0.75rem;
-  color: var(--champagne);
+  color: var(--accent);
   font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+  font-weight: 600;
   line-height: 1.3;
 }
 
@@ -123,13 +123,13 @@ const cvUrl = Object.values(
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: #3b3a38;
+  background: #434a58;
 }
 
 pre {
   overflow-x: auto;
   padding: 1.75rem 2rem 2rem;
-  color: #8f8b84;
+  color: #9aa3b2;
   font-family: var(--mono);
   font-size: 1rem;
   line-height: 1.85;
@@ -147,7 +147,7 @@ pre em {
 }
 
 pre b {
-  color: #b9b4aa;
+  color: var(--accent);
 }
 
 pre i {
@@ -155,7 +155,7 @@ pre i {
 }
 
 pre em {
-  color: var(--champagne);
+  color: var(--string);
 }
 
 .scroll-indicator {
@@ -183,7 +183,7 @@ pre em {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--champagne);
+  background: var(--accent);
   animation: fall 2.6s var(--ease) infinite;
 }
 

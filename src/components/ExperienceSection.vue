@@ -11,7 +11,7 @@
           <div>
             <h3>{{ job.role }}</h3>
             <p>{{ job.company }}</p>
-            <p class="period" :class="{ current: job.current }">{{ job.period }}</p>
+            <p class="period">{{ job.period }}</p>
           </div>
         </article>
       </div>
@@ -37,7 +37,6 @@ const jobs = [
     company: 'PT Pertamina EP Cepu',
     period: 'Sep 2026 - Present',
     logo: 'pertamina-ep-cepu.webp',
-    current: true,
   },
   {
     role: 'Web Developer Intern',
@@ -80,7 +79,7 @@ const organizations = [
   height: 100px;
   padding: 0.75rem;
   border-radius: 8px;
-  background: #f4f2ed;
+  background: #fff;
 }
 
 .badge img {
@@ -94,16 +93,13 @@ const organizations = [
 }
 
 .period {
-  color: var(--soft);
+  color: var(--accent);
   font-size: 1rem;
+  font-weight: 500;
 }
 
 .work-card .period {
   margin-top: 0.5rem;
-}
-
-.period.current {
-  color: var(--champagne);
 }
 
 .subsection-title {
@@ -131,6 +127,7 @@ const organizations = [
 }
 
 .org-card p {
+  color: var(--soft);
   font-size: 1rem;
   line-height: 1.45;
 }
@@ -138,6 +135,8 @@ const organizations = [
 .org-card .period {
   margin-top: auto;
   padding-top: 0.75rem;
+  color: var(--accent);
+  font-size: 0.9375rem;
 }
 
 @media (max-width: 968px) {

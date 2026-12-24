@@ -171,9 +171,9 @@ const moveTab = (step) => {
 }
 
 .tab[aria-selected='true'] {
-  border-color: var(--text);
-  background: var(--text);
-  color: #131211;
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
 }
 
 .tab-panel {
@@ -205,14 +205,14 @@ const moveTab = (step) => {
   padding: 1.6rem 0.5rem 1.3rem;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: rgb(255 255 255 / 0.025);
+  background: rgb(190 205 235 / 0.05);
   font-size: 1rem;
   text-align: center;
   transition: background 0.3s ease;
 }
 
 .tools li:hover {
-  background: rgb(255 255 255 / 0.06);
+  background: rgb(190 205 235 / 0.11);
 }
 
 .tools img {
@@ -240,9 +240,9 @@ const moveTab = (step) => {
 
 .core li {
   padding: 0.5rem 1.15rem;
-  border: 1px solid rgb(214 195 156 / 0.3);
   border-radius: 99px;
-  color: var(--champagne);
+  background: var(--accent-tint);
+  color: #c9d9fb;
   font-size: 1rem;
 }
 

@@ -15,20 +15,21 @@
 }
 
 .section-title {
-  font-family: var(--display);
   font-size: clamp(2.25rem, 4.6vw, 3.25rem);
-  font-weight: 400;
-  line-height: 1.12;
+  font-weight: var(--display-weight);
+  line-height: 1.15;
+  letter-spacing: var(--display-spacing);
   text-align: center;
 }
 
 .section-title::after {
   content: '';
   display: block;
-  width: 56px;
-  height: 1px;
-  margin: 1.25rem auto 0;
-  background: var(--champagne);
+  width: 44px;
+  height: 3px;
+  margin: 1.1rem auto 0;
+  border-radius: 3px;
+  background: var(--primary);
 }
 
 .section-subtitle {
@@ -49,17 +50,16 @@
 
 @media (hover: hover) {
   .card:hover {
-    border-color: rgb(214 195 156 / 0.45);
+    border-color: rgb(147 184 255 / 0.5);
   }
 }
 
 .pill {
   display: inline-block;
   padding: 0.28rem 0.75rem;
-  border: 1px solid var(--line);
   border-radius: 99px;
-  background: rgb(255 255 255 / 0.035);
-  color: var(--soft);
+  background: var(--accent-tint);
+  color: #c9d9fb;
   font-size: 0.875rem;
   line-height: 1.4;
 }
@@ -70,10 +70,10 @@
   justify-content: center;
   gap: 0.6rem;
   padding: 0.9rem 2rem;
-  border: 1px solid var(--text);
+  border: 1px solid var(--primary);
   border-radius: 99px;
-  background: var(--text);
-  color: #131211;
+  background: var(--primary);
+  color: #fff;
   font-weight: 600;
   transition:
     background 0.3s ease,
@@ -82,8 +82,8 @@
 }
 
 .button:hover {
-  background: var(--champagne);
-  border-color: var(--champagne);
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 
 .button.outline {
@@ -93,6 +93,6 @@
 }
 
 .button.outline:hover {
-  border-color: var(--champagne);
-  color: var(--champagne);
+  border-color: var(--accent);
+  color: var(--accent);
 }

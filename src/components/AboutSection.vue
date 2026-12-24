@@ -7,10 +7,13 @@
         <div>
           <p class="description">
             I am a Software Engineering Technology student at Universitas Gadjah Mada with
-            experience building web applications, business systems, and BI dashboards. My focus is
-            the backend: REST APIs with Node.js, Express, Laravel, and FastAPI, relational database
-            design, authentication and access control, and deployment with Docker. I also prepare
-            data and build dashboards with Power BI and Power Query.
+            experience building
+            <strong>web applications, business systems, and BI dashboards</strong>. My focus is the
+            backend: <strong>REST APIs</strong> with Node.js, Express, Laravel, and FastAPI,
+            <strong>relational database design</strong>,
+            <strong>authentication and access control</strong>, and deployment with
+            <strong>Docker</strong>. I also prepare data and build dashboards with
+            <strong>Power BI and Power Query</strong>.
           </p>
 
           <div class="info-grid">
@@ -77,7 +80,13 @@ const schools = [
 
 .description {
   font-size: 1.125rem;
-  line-height: 1.8;
+  line-height: 1.85;
+  color: var(--soft);
+}
+
+.description strong {
+  color: var(--text);
+  font-weight: 600;
 }
 
 .info-grid {
@@ -93,12 +102,15 @@ const schools = [
 
 .info-card .icon,
 .subsection-title .icon {
-  color: var(--champagne);
+  color: var(--accent);
 }
 
 .info-card .icon {
-  width: 28px;
-  height: 28px;
+  width: 46px;
+  height: 46px;
+  padding: 11px;
+  border-radius: 12px;
+  background: var(--accent-tint);
 }
 
 .info-card h3 {
@@ -113,7 +125,7 @@ const schools = [
 }
 
 .info-card a:hover {
-  color: var(--champagne);
+  color: var(--accent);
 }
 
 .subsection-title {
@@ -143,7 +155,7 @@ const schools = [
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--champagne);
+  background: var(--accent);
   box-shadow: 0 0 0 6px var(--bg-raised);
 }
 
@@ -160,8 +172,9 @@ const schools = [
 }
 
 .year {
-  color: var(--champagne);
+  color: var(--accent);
   font-size: 1rem;
+  font-weight: 500;
 }
 
 .note {
