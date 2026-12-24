@@ -4,7 +4,7 @@ Portfolio website profesional dengan desain minimalis dan responsif untuk Softwa
 
 ## 🎨 Fitur
 
-- ✨ **Desain Minimalis** - Latar putih, satu warna merah anggur, dan huruf judul Marcellus
+- ✨ **Desain Minimalis** - Tema gelap netral, aksen warna champagne, dan huruf judul Marcellus
 - 📱 **Fully Responsive** - Tampilan optimal di semua ukuran layar
 - 🎯 **Single Page Application** - Semua konten dalam satu halaman dengan smooth scrolling
 - 🧭 **Smooth Navigation** - Navbar dengan animasi smooth scroll ke setiap section
@@ -16,9 +16,9 @@ Portfolio website profesional dengan desain minimalis dan responsif untuk Softwa
 ### 1. **Home / Hero Section**
 
 - Tampilan nama dan role (Software Engineer)
-- Screenshot BITS Web Portal
+- Kotak kode
 - Tombol View My Work dan Contact Me
-- Tautan Download CV muncul kalau `src/assets/cv.pdf` ada
+- Tombol Download CV muncul kalau `src/assets/cv.pdf` ada
 
 ### 2. **About Me**
 
@@ -53,9 +53,9 @@ Portfolio website profesional dengan desain minimalis dan responsif untuk Softwa
 
 ## 🎨 Color Scheme
 
-- **Latar**: `#ffffff`, dan `#f4f2f1` untuk bagian Skills
-- **Teks**: `#17110f`
-- **Merah anggur**: `#4a0f1b`, dan `#350a13` untuk footer
+- **Latar**: `#0c0c0d`, dan `#111112` untuk bagian selang-seling
+- **Teks**: `#f4f2ed`, dan `#aaa69e` untuk teks sekunder
+- **Champagne**: `#d6c39c`
 
 ## 🛠️ Teknologi
 
@@ -134,9 +134,9 @@ Edit file [src/assets/base.css](src/assets/base.css) di bagian `:root`:
 
 ```css
 :root {
-  --paper: #ffffff; /* Latar utama */
-  --ink: #17110f; /* Warna teks */
-  --wine: #4a0f1b; /* Warna aksen */
+  --bg: #0c0c0d; /* Latar utama */
+  --text: #f4f2ed; /* Warna teks */
+  --champagne: #d6c39c; /* Warna aksen */
 }
 ```
 

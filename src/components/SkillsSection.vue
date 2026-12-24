@@ -1,47 +1,43 @@
 <template>
-  <section id="skills" class="section skills">
-    <div class="wrap">
+  <section id="skills" class="section raised">
+    <div class="container">
       <h2 class="section-title">Skills &amp; Technologies</h2>
       <p class="section-subtitle">Tools and frameworks I work with</p>
 
-      <div class="browser">
-        <div class="tab-list" role="tablist" aria-label="Skill categories">
-          <button
-            v-for="(group, index) in skillGroups"
-            :id="`skill-tab-${index}`"
-            :key="group.title"
-            ref="tabButtons"
-            type="button"
-            role="tab"
-            class="tab"
-            :aria-selected="index === activeIndex"
-            aria-controls="skill-panel"
-            :tabindex="index === activeIndex ? 0 : -1"
-            @click="activeIndex = index"
-            @keydown.left.prevent="moveTab(-1)"
-            @keydown.up.prevent="moveTab(-1)"
-            @keydown.right.prevent="moveTab(1)"
-            @keydown.down.prevent="moveTab(1)"
-          >
-            {{ group.title }}
-          </button>
-        </div>
-
-        <div
-          id="skill-panel"
-          class="tab-panel"
-          role="tabpanel"
-          :aria-labelledby="`skill-tab-${activeIndex}`"
+      <div class="tab-list" role="tablist" aria-label="Skill categories">
+        <button
+          v-for="(group, index) in skillGroups"
+          :id="`skill-tab-${index}`"
+          :key="group.title"
+          ref="tabButtons"
+          type="button"
+          role="tab"
+          class="tab"
+          :aria-selected="index === activeIndex"
+          aria-controls="skill-panel"
+          :tabindex="index === activeIndex ? 0 : -1"
+          @click="activeIndex = index"
+          @keydown.left.prevent="moveTab(-1)"
+          @keydown.right.prevent="moveTab(1)"
         >
-          <Transition name="fade" mode="out-in">
-            <ul class="tools" :key="activeIndex">
-              <li v-for="skill in skillGroups[activeIndex].items" :key="skill.name">
-                <img :src="iconUrl(skill.icon)" alt="" />
-                {{ skill.name }}
-              </li>
-            </ul>
-          </Transition>
-        </div>
+          {{ group.title }}
+        </button>
+      </div>
+
+      <div
+        id="skill-panel"
+        class="card tab-panel"
+        role="tabpanel"
+        :aria-labelledby="`skill-tab-${activeIndex}`"
+      >
+        <Transition name="fade" mode="out-in">
+          <ul class="tools" :key="activeIndex">
+            <li v-for="skill in skillGroups[activeIndex].items" :key="skill.name">
+              <img :src="iconUrl(skill.icon)" alt="" :class="{ invert: skill.invert }" />
+              {{ skill.name }}
+            </li>
+          </ul>
+        </Transition>
       </div>
 
       <h3 class="subsection-title">Core Skills</h3>
@@ -61,7 +57,8 @@ const iconUrl = (icon) =>
     ? `${import.meta.env.BASE_URL}logos/${icon}`
     : `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${icon}.svg`
 
-const skill = (name, icon) => ({ name, icon })
+// `invert` is for logos that are drawn in black
+const skill = (name, icon, invert = false) => ({ name, icon, invert })
 
 const skillGroups = [
   {
@@ -78,10 +75,10 @@ const skillGroups = [
     title: 'Backend',
     items: [
       skill('Node.js', 'nodejs/nodejs-original'),
-      skill('Express.js', 'express/express-original'),
+      skill('Express.js', 'express/express-original', true),
       skill('Laravel', 'laravel/laravel-original'),
       skill('FastAPI', 'fastapi/fastapi-original'),
-      skill('Flask', 'flask/flask-original'),
+      skill('Flask', 'flask/flask-original', true),
       skill('Sequelize', 'sequelize/sequelize-original'),
       skill('SQLModel', 'sqlmodel.svg'),
     ],
@@ -90,7 +87,7 @@ const skillGroups = [
     title: 'Frontend',
     items: [
       skill('Vue.js', 'vuejs/vuejs-original'),
-      skill('Next.js', 'nextjs/nextjs-original'),
+      skill('Next.js', 'nextjs/nextjs-original', true),
       skill('Tailwind CSS', 'tailwindcss/tailwindcss-original'),
       skill('Bootstrap', 'bootstrap/bootstrap-original'),
       skill('HTML5', 'html5/html5-original'),
@@ -112,7 +109,7 @@ const skillGroups = [
       skill('Docker', 'docker/docker-original'),
       skill('Portainer', 'portainer/portainer-original'),
       skill('Git', 'git/git-original'),
-      skill('GitHub', 'github/github-original'),
+      skill('GitHub', 'github/github-original', true),
       skill('GitLab CI', 'gitlab/gitlab-original'),
       skill('Postman', 'postman/postman-original'),
       skill('Swagger', 'swagger/swagger-original'),
@@ -146,82 +143,112 @@ const moveTab = (step) => {
 </script>
 
 <style scoped>
-.skills {
-  background: var(--mat);
-}
-
-.browser {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 2rem clamp(2rem, 5vw, 5rem);
-  margin-block: clamp(2.5rem, 5vw, 4rem) clamp(3.5rem, 6vw, 5rem);
-}
-
 .tab-list {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 2.75rem;
 }
 
 .tab {
-  padding-block: 0.45rem;
-  color: #756a65;
-  font-family: var(--display);
-  font-size: clamp(1.5rem, 2.3vw, 1.875rem);
-  line-height: 1.2;
-  white-space: nowrap;
-  transition: color 0.2s ease;
+  min-height: 44px;
+  padding: 0.55rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--soft);
+  font-size: 1rem;
+  font-weight: 500;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .tab:hover {
-  color: var(--ink);
+  border-color: var(--line-strong);
+  color: var(--text);
 }
 
 .tab[aria-selected='true'] {
-  color: var(--wine);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
+  border-color: var(--text);
+  background: var(--text);
+  color: #131211;
 }
 
-/* Tall enough for the largest group, so switching does not move the page. */
 .tab-panel {
-  min-height: 19rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  margin-top: 1.75rem;
+  padding: 2.5rem 1.5rem;
+}
+
+.tab-panel:hover {
+  border-color: var(--line);
 }
 
 .tools {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 3rem 1.5rem;
-  padding-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
 }
 
 .tools li {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 1rem;
+  width: 138px;
+  padding: 1.6rem 0.5rem 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.025);
+  font-size: 1rem;
+  text-align: center;
+  transition: background 0.3s ease;
+}
+
+.tools li:hover {
+  background: rgb(255 255 255 / 0.06);
 }
 
 .tools img {
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   object-fit: contain;
 }
 
+.tools img.invert {
+  filter: invert(1);
+}
+
+.subsection-title {
+  margin: 3.25rem 0 1.25rem;
+  font-size: 1.375rem;
+  text-align: center;
+}
+
 .core {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
 }
 
 .core li {
-  padding-top: 1rem;
-  border-top: 1px solid var(--ink);
+  padding: 0.5rem 1.15rem;
+  border: 1px solid rgb(214 195 156 / 0.3);
+  border-radius: 99px;
+  color: var(--champagne);
+  font-size: 1rem;
 }
 
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.15s ease;
+  transition: opacity 0.16s ease;
 }
 
 .fade-enter-from,
@@ -229,46 +256,30 @@ const moveTab = (step) => {
   opacity: 0;
 }
 
-@media (max-width: 860px) {
-  .browser {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .tab-panel {
-    min-height: 23rem;
-  }
-
-  .tab-list {
-    flex-flow: row wrap;
-    gap: 0.25rem 1.5rem;
-  }
-
+@media (max-width: 640px) {
   .tab {
-    min-height: 44px;
-    font-size: 1.375rem;
+    padding-inline: 1rem;
+  }
+
+  /* Tall enough for the largest group, so switching does not move the page. */
+  .tab-panel {
+    min-height: 480px;
+    padding: 1.1rem 0.9rem;
   }
 
   .tools {
-    grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
-    gap: 2rem 0.75rem;
-    font-size: 1rem;
+    gap: 0.75rem;
   }
 
-  .core {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .core {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+  .tools li {
+    width: calc(50% - 0.375rem);
+    gap: 0.6rem;
+    padding: 0.9rem 0.5rem 0.75rem;
   }
 
-  .core li {
-    padding-block: 0.8rem;
-    border-color: #d3cbc8;
+  .tools img {
+    width: 36px;
+    height: 36px;
   }
 }
 </style>

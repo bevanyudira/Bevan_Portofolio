@@ -14,7 +14,7 @@
         <article
           v-for="project in items"
           :key="`${copy}-${project.id}`"
-          class="project-card"
+          class="card project-card"
           role="button"
           :tabindex="copy === 2 ? 0 : -1"
           :aria-hidden="copy === 2 ? undefined : true"
@@ -29,26 +29,31 @@
               :style="{ objectPosition: project.imagePosition }"
               draggable="false"
             />
+            <span class="view-details">View Details</span>
           </div>
-          <h3>{{ project.title }}</h3>
-          <p class="summary">{{ project.description }}</p>
-          <p class="tags">{{ project.tags.join(', ') }}</p>
-          <span class="text-link">View Details</span>
+          <div class="project-content">
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.description }}</p>
+            <div class="project-tags">
+              <span v-for="tag in project.tags" :key="tag" class="pill">{{ tag }}</span>
+            </div>
+          </div>
         </article>
       </template>
     </div>
 
     <button type="button" class="arrow previous" aria-label="Previous project" @click="step(-1)">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      <AppIcon name="previous" />
     </button>
     <button type="button" class="arrow next" aria-label="Next project" @click="step(1)">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      <AppIcon name="next" />
     </button>
   </div>
 </template>
 
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import AppIcon from './AppIcon.vue'
 
 const props = defineProps({
   items: { type: Array, required: true },
@@ -166,8 +171,8 @@ const onCardClick = (project) => {
 }
 
 onMounted(() => {
-  // Start with the first card in line with the heading.
-  position = loopWidth() - parseFloat(getComputedStyle(track.value).scrollPaddingLeft)
+  // Start with the first card just clear of the faded edge.
+  position = loopWidth() - track.value.clientWidth * 0.06
   track.value.scrollLeft = position
   // Move only while on screen, so visitors arrive at the first project.
   observer = new IntersectionObserver(([entry]) => (inView = entry.isIntersecting), {
@@ -187,17 +192,17 @@ onBeforeUnmount(() => {
 <style scoped>
 .carousel {
   position: relative;
-  container-type: inline-size;
 }
 
 .track {
   display: flex;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  gap: 1.25rem;
   overflow: hidden;
-  scroll-padding-left: var(--inset);
+  padding-block: 0.5rem;
   /* Sideways swipes are handled above; vertical ones still scroll the page. */
   touch-action: pan-y;
   cursor: grab;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
 }
 
 .track.dragging,
@@ -206,101 +211,113 @@ onBeforeUnmount(() => {
 }
 
 .project-card {
-  flex: 0 0 clamp(270px, 80vw, 420px);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex: 0 0 clamp(270px, 82vw, 380px);
+  overflow: hidden;
   cursor: pointer;
   user-select: none;
 }
 
 .project-card:focus-visible {
-  outline-color: var(--on-wine);
   outline-offset: -2px;
 }
 
 .project-image {
-  width: 100%;
+  position: relative;
   aspect-ratio: 2.1 / 1;
   overflow: hidden;
-  background: var(--mat);
+  border-bottom: 1px solid var(--line);
 }
 
+/* Most screenshots are white; slightly dimmed they sit better on the dark page. */
 .project-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  filter: brightness(0.88);
+  transition:
+    transform 0.6s var(--ease),
+    filter 0.4s ease;
+}
+
+.view-details {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 0.55rem 1.3rem;
+  border-radius: 99px;
+  background: var(--text);
+  color: #131211;
+  font-size: 1rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translate(-50%, -40%);
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s var(--ease);
 }
 
 @media (hover: hover) {
   .project-card:hover img {
     transform: scale(1.03);
+    filter: brightness(0.45);
+  }
+
+  .project-card:hover .view-details {
+    opacity: 1;
+    transform: translate(-50%, -50%);
   }
 }
 
-h3 {
-  margin-top: 1.5rem;
-  font-size: 1.5rem;
+.project-content {
+  padding: 1.5rem;
+}
+
+.project-content h3 {
+  font-size: 1.25rem;
 }
 
 /* A fixed line count keeps the cards level; the full text is in the popup. */
-.summary {
+.project-content p {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
   line-clamp: 4;
   height: 6.4em;
-  margin-top: 0.75rem;
+  margin: 0.6rem 0 1.25rem;
   overflow: hidden;
-  color: var(--on-wine-soft);
+  color: var(--soft);
   font-size: 1rem;
 }
 
-.tags {
-  margin-block: 1rem 1.25rem;
-  font-size: 0.9375rem;
-}
-
-.project-card .text-link {
-  margin-top: auto;
-  padding-bottom: 0.5rem;
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 
 /* Float over both edges, level with the middle of the cards. */
 .arrow {
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
-  width: 52px;
-  height: 52px;
   display: grid;
   place-items: center;
-  border: 1px solid rgb(255 255 255 / 0.35);
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: rgb(53 10 19 / 0.35);
-  backdrop-filter: blur(3px);
-  color: var(--on-wine);
+  background: rgb(12 12 13 / 0.4);
+  backdrop-filter: blur(4px);
+  transform: translateY(-50%);
   transition:
-    background 0.25s ease,
-    border-color 0.25s ease;
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .arrow:hover {
-  background: rgb(53 10 19 / 0.8);
-  border-color: var(--on-wine);
-}
-
-.arrow:focus-visible {
-  outline-color: var(--on-wine);
-}
-
-.arrow svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
+  background: rgb(12 12 13 / 0.8);
+  border-color: var(--champagne);
+  color: var(--champagne);
 }
 
 .previous {
@@ -314,7 +331,7 @@ h3 {
 @media (max-width: 640px) {
   /* Level with the screenshots here, so they never cover the text. */
   .arrow {
-    top: calc(80vw / 4.2);
+    top: calc(0.5rem + 82vw / 4.2);
     width: 44px;
     height: 44px;
   }

@@ -1,34 +1,46 @@
 <template>
   <section id="home" class="hero">
-    <div class="intro">
-      <p class="greeting">Hi, I'm</p>
-      <h1 class="name">Aurelius Bevan</h1>
-      <p class="role">Software Engineer</p>
-      <p class="tagline">
-        Building reliable backend systems, business applications, and BI dashboards
-      </p>
-      <div class="actions">
-        <a href="#projects" class="button">View My Work</a>
-        <a href="#contact" class="text-link">Contact Me</a>
-        <a v-if="cvUrl" :href="cvUrl" download="Aurelius-Bevan-CV.pdf" class="text-link">
-          Download CV
-        </a>
+    <div class="hero-content">
+      <div class="text-content">
+        <p class="greeting">Hi, I'm</p>
+        <h1 class="name">Aurelius Bevan</h1>
+        <p class="role">Software Engineer</p>
+        <p class="tagline">
+          Building reliable backend systems, business applications, and BI dashboards
+        </p>
+        <div class="cta-buttons">
+          <a href="#projects" class="button">View My Work</a>
+          <a href="#contact" class="button outline">Contact Me</a>
+          <a v-if="cvUrl" :href="cvUrl" download="Aurelius-Bevan-CV.pdf" class="button outline">
+            Download CV
+          </a>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header"><span></span><span></span><span></span></div>
+        <pre><code><b>class</b> <i>SoftwareEngineer</i> {
+  <b>constructor</b>() {
+    <b>this</b>.name = <em>"Bevan"</em>;
+    <b>this</b>.role = <em>"Backend Dev"</em>;
+  }
+
+  <i>build</i>() {
+    <b>return</b> <em>"APIs &amp; Dashboards"</em>;
+  }
+}</code></pre>
       </div>
     </div>
 
-    <a class="showcase" href="#projects">
-      <span class="screen">
-        <img :src="showcase" alt="Home page of the BITS Web Portal" width="1600" height="800" />
-      </span>
-      <span class="caption">BITS Web Portal</span>
-    </a>
+    <div class="scroll-indicator">
+      <span>Scroll Down</span>
+      <span class="scroll-line"></span>
+    </div>
   </section>
 </template>
 
 <script setup>
-const showcase = `${import.meta.env.BASE_URL}projects/bits-portal.webp`
-
-// The "Download CV" link appears once src/assets/cv.pdf exists.
+// The "Download CV" button appears once src/assets/cv.pdf exists.
 const cvUrl = Object.values(
   import.meta.glob('../assets/cv.pdf', { eager: true, query: '?url', import: 'default' }),
 )[0]
@@ -36,101 +48,181 @@ const cvUrl = Object.values(
 
 <style scoped>
 .hero {
-  display: grid;
-  container-type: inline-size;
-  grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
-  min-height: min(calc(100svh - var(--nav-height)), 860px);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 8rem clamp(1.25rem, 4vw, 2rem) 6rem;
+  /* One soft light falling on the code window */
+  background: radial-gradient(48rem 34rem at 76% 42%, rgb(214 195 156 / 0.09), transparent 70%);
 }
 
-.intro {
-  align-self: center;
-  padding: 3rem clamp(2rem, 4vw, 4rem) 3rem var(--inset);
+.hero-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 4rem;
+  width: 100%;
+  max-width: 1200px;
 }
 
 .greeting {
   color: var(--soft);
-  font-size: 1.25rem;
+  font-size: 1.375rem;
 }
 
 .name {
-  margin-top: 0.5rem;
-  font-size: clamp(3.25rem, 7.2vw, 6.75rem);
-  line-height: 0.98;
-  letter-spacing: -0.015em;
+  margin-top: 0.4rem;
+  font-family: var(--display);
+  font-size: clamp(2.9rem, 6vw, 5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
 }
 
 .role {
-  margin-top: 1.5rem;
-  color: var(--wine);
-  font-family: var(--display);
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
-  line-height: 1.2;
+  margin-top: 0.75rem;
+  color: var(--champagne);
+  font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+  line-height: 1.3;
 }
 
 .tagline {
-  max-width: 34ch;
-  margin-top: 1rem;
+  max-width: 44ch;
+  margin-top: 1.25rem;
   color: var(--soft);
   font-size: 1.1875rem;
 }
 
-.actions {
+.cta-buttons {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 1.25rem 2rem;
+  gap: 1rem;
   margin-top: 2.5rem;
 }
 
-/* The screenshot runs off the right edge of the window. */
-.showcase {
+.code-block {
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 40px 80px -20px rgb(0 0 0 / 0.7);
+}
+
+.code-header {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.code-header span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #3b3a38;
+}
+
+pre {
+  overflow-x: auto;
+  padding: 1.75rem 2rem 2rem;
+  color: #8f8b84;
+  font-family: var(--mono);
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+code {
+  font: inherit;
+}
+
+pre b,
+pre i,
+pre em {
+  font-style: normal;
+  font-weight: 400;
+}
+
+pre b {
+  color: #b9b4aa;
+}
+
+pre i {
+  color: var(--text);
+}
+
+pre em {
+  color: var(--champagne);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 1.25rem;
+  align-items: center;
+  gap: 0.75rem;
+  transform: translateX(-50%);
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+
+.scroll-line {
+  position: relative;
+  width: 1px;
+  height: 44px;
   overflow: hidden;
-  padding-block: 3rem;
-  padding-left: clamp(2rem, 5vw, 5rem);
-  background: var(--wine);
-  color: var(--on-wine-soft);
-  text-decoration: none;
+  background: var(--line);
 }
 
-.screen {
-  height: clamp(300px, 56svh, 500px);
-  overflow: hidden;
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--champagne);
+  animation: fall 2.6s var(--ease) infinite;
 }
 
-.screen img {
-  width: auto;
-  max-width: none;
-  height: 100%;
-  animation: arrive 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-@keyframes arrive {
+@keyframes fall {
   from {
-    transform: translateX(14%);
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 968px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
+    padding-block: 8rem 4.5rem;
   }
 
-  .intro {
-    padding: 3rem var(--gutter) 3.5rem;
+  .hero-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+}
+
+/* The hint would sit on top of the content when the hero is taller than the screen. */
+@media (max-width: 968px), (max-height: 700px) {
+  .scroll-indicator {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .cta-buttons {
+    flex-direction: column;
   }
 
-  .showcase {
-    padding-block: 2.5rem 2rem;
-    padding-left: var(--gutter);
-  }
-
-  .screen {
-    height: 260px;
+  pre {
+    padding: 1.25rem;
+    font-size: 0.875rem;
   }
 }
 </style>

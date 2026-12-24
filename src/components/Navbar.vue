@@ -1,6 +1,6 @@
 <template>
   <header class="navbar" :class="{ scrolled: isScrolled || isMenuOpen }">
-    <div class="wrap bar">
+    <div class="bar">
       <a class="brand" href="#home" @click="closeMenu">Bevan Portfolio</a>
 
       <button
@@ -8,9 +8,11 @@
         class="menu-button"
         aria-controls="site-menu"
         :aria-expanded="isMenuOpen"
+        :aria-label="isMenuOpen ? 'Close menu' : 'Open menu'"
         @click="isMenuOpen = !isMenuOpen"
       >
-        {{ isMenuOpen ? 'Close' : 'Menu' }}
+        <span></span>
+        <span></span>
       </button>
 
       <nav id="site-menu" class="menu" :class="{ open: isMenuOpen }" aria-label="Main">
@@ -69,65 +71,92 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
 <style scoped>
 .navbar {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 100;
-  background: var(--paper);
   border-bottom: 1px solid transparent;
-  transition: border-color 0.25s ease;
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease;
 }
 
 .navbar.scrolled {
+  background: rgb(12 12 13 / 0.88);
   border-color: var(--line);
+  backdrop-filter: blur(14px);
 }
 
 .bar {
-  height: var(--nav-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  height: var(--nav-height);
+  max-width: calc(1200px + 4rem);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
 }
 
 .brand {
   font-family: var(--display);
-  font-size: 1.375rem;
-  text-decoration: none;
+  font-size: 1.5rem;
 }
 
 .menu {
   display: flex;
-  gap: clamp(1.25rem, 2.4vw, 2.25rem);
+  gap: clamp(1.25rem, 2.6vw, 2.25rem);
 }
 
 .menu a {
-  padding-block: 0.4rem;
+  padding-block: 0.35rem;
+  border-bottom: 1px solid transparent;
   color: var(--soft);
   font-size: 1rem;
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
   transition:
-    color 0.2s ease,
-    border-color 0.2s ease;
+    color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .menu a:hover {
-  color: var(--ink);
+  color: var(--text);
 }
 
 .menu a[aria-current] {
-  color: var(--ink);
-  border-color: var(--wine);
+  color: var(--text);
+  border-color: var(--champagne);
 }
 
 .menu-button {
   display: none;
-  min-height: 44px;
-  font-weight: 500;
 }
 
 @media (max-width: 860px) {
+  .navbar:has(.menu.open) {
+    background: var(--bg);
+    backdrop-filter: none;
+  }
+
   .menu-button {
-    display: block;
+    display: grid;
+    align-content: center;
+    justify-items: end;
+    gap: 8px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .menu-button span {
+    width: 26px;
+    height: 1.5px;
+    background: var(--text);
+    transition: transform 0.3s var(--ease);
+  }
+
+  .menu-button[aria-expanded='true'] span:first-child {
+    transform: translateY(4.75px) rotate(45deg);
+  }
+
+  .menu-button[aria-expanded='true'] span:last-child {
+    transform: translateY(-4.75px) rotate(-45deg);
   }
 
   .menu {
@@ -135,12 +164,12 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
     top: 100%;
     left: 0;
     right: 0;
-    height: calc(100dvh - var(--nav-height));
     display: none;
     flex-direction: column;
     gap: 0;
-    padding: 1.5rem var(--gutter);
-    background: var(--paper);
+    height: calc(100dvh - var(--nav-height));
+    padding: 1rem 1.25rem;
+    background: var(--bg);
   }
 
   .menu.open {
@@ -149,15 +178,13 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
   .menu a,
   .menu a[aria-current] {
-    padding-block: 0.9rem;
+    padding-block: 1rem;
     border-bottom: 1px solid var(--line);
-    font-family: var(--display);
-    font-size: 1.75rem;
-    line-height: 1.2;
+    font-size: 1.25rem;
   }
 
   .menu a[aria-current] {
-    color: var(--wine);
+    color: var(--champagne);
   }
 }
 </style>

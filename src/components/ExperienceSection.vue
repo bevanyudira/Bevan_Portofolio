@@ -1,28 +1,28 @@
 <template>
-  <section id="experience" class="section experience">
-    <div class="wrap split">
+  <section id="experience" class="section">
+    <div class="container">
       <h2 class="section-title">Experience</h2>
 
-      <div>
-        <ul class="jobs">
-          <li v-for="job in jobs" :key="job.company">
+      <div class="work-grid">
+        <article class="card work-card" v-for="job in jobs" :key="job.company">
+          <span class="badge">
             <img :src="`${assetBase}logos/${job.logo}`" :alt="`Logo ${job.company}`" />
-            <div>
-              <h3>{{ job.role }}</h3>
-              <p>{{ job.company }}</p>
-            </div>
+          </span>
+          <div>
+            <h3>{{ job.role }}</h3>
+            <p>{{ job.company }}</p>
             <p class="period" :class="{ current: job.current }">{{ job.period }}</p>
-          </li>
-        </ul>
+          </div>
+        </article>
+      </div>
 
-        <h3 class="subsection-title">Organization</h3>
-        <ul class="organizations">
-          <li v-for="org in organizations" :key="org.name">
-            <h4>{{ org.name }}</h4>
-            <p>{{ org.role }}</p>
-            <p class="period">{{ org.period }}</p>
-          </li>
-        </ul>
+      <h3 class="subsection-title">Organization</h3>
+      <div class="org-grid">
+        <article class="card org-card" v-for="org in organizations" :key="org.name">
+          <h4>{{ org.name }}</h4>
+          <p>{{ org.role }}</p>
+          <p class="period">{{ org.period }}</p>
+        </article>
       </div>
     </div>
   </section>
@@ -60,74 +60,114 @@ const organizations = [
 </script>
 
 <style scoped>
-.experience {
-  padding-top: 0;
-  scroll-margin-top: 3.5rem;
-}
-
-.jobs {
-  margin-bottom: clamp(3.5rem, 6vw, 5rem);
-}
-
-.jobs li,
-.organizations li {
+.work-grid {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.work-card {
+  display: flex;
   align-items: center;
-  border-top: 1px solid var(--line);
+  gap: 1.5rem;
+  padding: 1.5rem;
 }
 
-.jobs li {
-  grid-template-columns: 10rem minmax(0, 1fr) 11rem;
-  gap: 1rem 2.25rem;
-  padding-block: 2rem;
+.badge {
+  flex: none;
+  width: 164px;
+  height: 100px;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: #f4f2ed;
 }
 
-.jobs img {
+.badge img {
   width: 100%;
-  height: 76px;
+  height: 100%;
   object-fit: contain;
-  object-position: left center;
 }
 
-.jobs h3 {
-  margin-bottom: 0.25rem;
-  font-size: 1.625rem;
-}
-
-.organizations li {
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) 11rem;
-  gap: 0.25rem 2rem;
-  padding-block: 1.15rem;
-}
-
-.organizations h4 {
-  font-size: 1.25rem;
+.work-card h3 {
+  font-size: 1.3125rem;
 }
 
 .period {
   color: var(--soft);
-  text-align: right;
-  white-space: nowrap;
+  font-size: 1rem;
+}
+
+.work-card .period {
+  margin-top: 0.5rem;
 }
 
 .period.current {
-  color: var(--wine);
-  font-weight: 500;
+  color: var(--champagne);
 }
 
-@media (max-width: 700px) {
-  .jobs li,
-  .organizations li {
+.subsection-title {
+  margin: clamp(3rem, 6vw, 4.5rem) 0 1.75rem;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.org-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.org-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 1.25rem;
+  text-align: center;
+}
+
+.org-card h4 {
+  margin-bottom: 0.4rem;
+  font-size: 1.125rem;
+}
+
+.org-card p {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.org-card .period {
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+@media (max-width: 968px) {
+  .work-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .period {
-    text-align: left;
+  .org-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .work-card {
+    gap: 1.1rem;
+    padding: 1.1rem;
   }
 
-  .jobs img {
-    width: 9.5rem;
-    height: 64px;
+  .badge {
+    width: 104px;
+    height: 76px;
+    padding: 0.5rem;
+  }
+
+  .work-card h3 {
+    font-size: 1.125rem;
+  }
+
+  .org-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

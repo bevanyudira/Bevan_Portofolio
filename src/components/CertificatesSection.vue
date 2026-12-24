@@ -1,6 +1,6 @@
 <template>
-  <section id="certificates" class="section">
-    <div class="wrap">
+  <section id="certificates" class="section raised">
+    <div class="container">
       <h2 class="section-title">Certificates &amp; Achievements</h2>
       <p class="section-subtitle">Professional certifications and accomplishments</p>
 
@@ -9,17 +9,21 @@
           :is="tagFor(cert)"
           v-for="cert in visible"
           :key="cert.issuer + cert.title"
-          class="certificate-card"
+          class="card certificate-card"
           v-bind="attrsFor(cert)"
         >
           <span class="certificate-image">
             <img v-if="cert.preview" :src="asset(cert.preview)" :alt="cert.title" loading="lazy" />
             <img v-else-if="cert.image" class="badge" :src="asset(cert.image)" alt="" />
             <span v-else class="badge-letter">{{ cert.issuer[0] }}</span>
+            <span v-if="tagFor(cert) !== 'div'" class="zoom">
+              <AppIcon :name="cert.preview ? 'zoom' : 'external'" />
+            </span>
           </span>
-          <span class="title">{{ cert.title }}</span>
-          <span class="meta">
-            {{ cert.issuer }}<template v-if="cert.date">, {{ monthYear(cert.date) }}</template>
+          <span class="certificate-info">
+            <span class="title">{{ cert.title }}</span>
+            <span class="issuer">{{ cert.issuer }}</span>
+            <span v-if="cert.date" class="date">{{ monthYear(cert.date) }}</span>
           </span>
         </component>
       </div>
@@ -32,7 +36,7 @@
           :disabled="page === 1"
           @click="goTo(page - 1)"
         >
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          <AppIcon name="previous" />
         </button>
         <button
           v-for="number in pageCount"
@@ -51,7 +55,7 @@
           :disabled="page === pageCount"
           @click="goTo(page + 1)"
         >
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          <AppIcon name="next" />
         </button>
       </nav>
     </div>
@@ -73,6 +77,7 @@
             class="button"
           >
             {{ shown.url ? `Verify on ${shown.issuer}` : 'Open Image' }}
+            <AppIcon name="external" />
           </a>
         </figcaption>
       </figure>
@@ -82,6 +87,7 @@
 
 <script setup>
 import { computed, ref } from 'vue'
+import AppIcon from './AppIcon.vue'
 import BaseModal from './BaseModal.vue'
 import data from '../data/certificates.json'
 
@@ -132,41 +138,36 @@ const open = (cert) => {
 .certificates-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(2.5rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem);
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-  scroll-margin-top: calc(var(--nav-height) + 2rem);
+  gap: 1.25rem;
+  margin-top: 2.75rem;
+  scroll-margin-top: calc(var(--nav-height) + 1.5rem);
 }
 
 .certificate-card {
   display: flex;
   flex-direction: column;
-  text-align: left;
-  text-decoration: none;
+  overflow: hidden;
+  text-align: center;
 }
 
 .certificate-image {
+  position: relative;
   display: grid;
   place-items: center;
   width: 100%;
   aspect-ratio: 1.43;
-  margin-bottom: 1.1rem;
   overflow: hidden;
-  background: var(--mat);
-  outline: 1px solid var(--line);
-  outline-offset: -1px;
+  border-bottom: 1px solid var(--line);
 }
 
 .certificate-image img:not(.badge) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-@media (hover: hover) {
-  button.certificate-card:hover img:not(.badge) {
-    transform: scale(1.03);
-  }
+  filter: brightness(0.88);
+  transition:
+    transform 0.6s var(--ease),
+    filter 0.4s ease;
 }
 
 .badge {
@@ -174,26 +175,68 @@ const open = (cert) => {
 }
 
 .badge-letter {
+  color: var(--champagne);
   font-family: var(--display);
   font-size: 4rem;
 }
 
-.title {
-  font-weight: 500;
-  line-height: 1.4;
+.zoom {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
-.meta {
-  margin-top: 0.2rem;
+.zoom .icon {
+  width: 38px;
+  height: 38px;
+}
+
+@media (hover: hover) {
+  .certificate-card:hover img:not(.badge) {
+    transform: scale(1.03);
+    filter: brightness(0.4);
+  }
+
+  .certificate-card:hover .zoom {
+    opacity: 1;
+  }
+}
+
+.certificate-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 1.35rem 1.25rem 1.5rem;
+}
+
+.title {
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.issuer {
   color: var(--soft);
   font-size: 1rem;
+}
+
+.date {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  color: var(--champagne);
+  font-size: 0.9375rem;
 }
 
 .pagination {
   display: flex;
   justify-content: center;
-  gap: 0.25rem;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  gap: 0.5rem;
+  margin-top: 2.75rem;
 }
 
 .page-button {
@@ -201,40 +244,42 @@ const open = (cert) => {
   place-items: center;
   width: 44px;
   height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
   color: var(--soft);
-  transition: color 0.2s ease;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .page-button:hover:not(:disabled) {
-  color: var(--ink);
+  border-color: var(--line-strong);
+  color: var(--text);
 }
 
-.page-button[aria-current] {
-  color: var(--wine);
+.page-button[aria-current],
+.page-button[aria-current]:hover {
+  border-color: var(--text);
+  background: var(--text);
+  color: #131211;
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.45em;
 }
 
 .page-button:disabled {
-  opacity: 0.3;
+  opacity: 0.35;
   cursor: default;
 }
 
-.page-button svg {
+.page-button .icon {
   width: 20px;
   height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
 }
 
 .viewer img {
   width: 100%;
-  max-height: 72vh;
+  max-height: 70svh;
   object-fit: contain;
-  background: var(--mat);
+  background: var(--bg);
 }
 
 figcaption {
@@ -243,11 +288,22 @@ figcaption {
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem 2rem;
-  padding: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3vw, 1.75rem);
 }
 
 figcaption h3 {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
+}
+
+.meta {
+  color: var(--soft);
+  font-size: 1rem;
+}
+
+figcaption .icon {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
 }
 
 @media (max-width: 960px) {

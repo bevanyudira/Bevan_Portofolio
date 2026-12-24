@@ -11,7 +11,7 @@
           tabindex="-1"
         >
           <button type="button" class="modal-close" aria-label="Close" @click="emit('close')">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+            <AppIcon name="close" />
           </button>
           <div class="modal-scroll">
             <slot />
@@ -24,6 +24,7 @@
 
 <script setup>
 import { nextTick, onUnmounted, ref, watch } from 'vue'
+import AppIcon from './AppIcon.vue'
 
 const props = defineProps({
   open: { type: Boolean, required: true },
@@ -71,16 +72,20 @@ onUnmounted(release)
   align-items: center;
   justify-content: center;
   padding: clamp(0.75rem, 3vw, 2.5rem);
-  background: rgb(23 17 15 / 0.72);
+  background: rgb(0 0 0 / 0.78);
+  backdrop-filter: blur(6px);
 }
 
 .modal-panel {
   position: relative;
   width: 100%;
-  max-width: 1040px;
+  max-width: 920px;
   max-height: 100%;
   display: flex;
-  background: var(--paper);
+  overflow: hidden;
+  background: #151516;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
   outline: none;
 }
 
@@ -93,27 +98,24 @@ onUnmounted(release)
 
 .modal-close {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: 1rem;
+  right: 1rem;
   z-index: 1;
-  width: 52px;
-  height: 52px;
   display: grid;
   place-items: center;
-  background: var(--ink);
-  color: var(--paper);
-  transition: background 0.25s ease;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: rgb(12 12 13 / 0.82);
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .modal-close:hover {
-  background: var(--wine);
-}
-
-.modal-close svg {
-  width: 20px;
-  height: 20px;
-  stroke: currentColor;
-  stroke-width: 1.75;
+  border-color: var(--champagne);
+  color: var(--champagne);
 }
 
 .modal-enter-active,

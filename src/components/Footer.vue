@@ -1,110 +1,127 @@
 <template>
   <footer id="contact" class="footer">
-    <div class="wrap">
-      <div class="top">
+    <div class="container">
+      <div class="footer-content">
         <div>
           <h2>Aurelius Bevan</h2>
-          <p>Software Engineer</p>
+          <p class="tagline">Software Engineer</p>
         </div>
-        <a class="email" href="mailto:bevanpahlevi@gmail.com">bevanpahlevi@gmail.com</a>
+
+        <nav aria-label="Quick links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li v-for="link in links" :key="link">
+              <a :href="`#${link.toLowerCase()}`">{{ link }}</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div>
+          <h3>Connect</h3>
+          <ul>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/bevan-yudira-b79328297"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <AppIcon name="linkedin" /> LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href="mailto:bevanpahlevi@gmail.com">
+                <AppIcon name="mail" /> bevanpahlevi@gmail.com
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/bevanyudira" target="_blank" rel="noopener noreferrer">
+                <AppIcon name="github" /> GitHub
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
 
-      <div class="bottom">
-        <nav aria-label="Quick links">
-          <a v-for="link in links" :key="link" :href="`#${link.toLowerCase()}`">{{ link }}</a>
-        </nav>
-        <div class="social">
-          <a
-            href="https://www.linkedin.com/in/bevan-yudira-b79328297"
-            target="_blank"
-            rel="noopener noreferrer"
-            >LinkedIn</a
-          >
-          <a href="https://github.com/bevanyudira" target="_blank" rel="noopener noreferrer"
-            >GitHub</a
-          >
-        </div>
-        <p class="copyright">&copy; 2026 Bevan. All rights reserved.</p>
-      </div>
+      <p class="footer-bottom">&copy; 2026 Bevan. All rights reserved.</p>
     </div>
   </footer>
 </template>
 
 <script setup>
+import AppIcon from './AppIcon.vue'
+
 const links = ['Home', 'About', 'Experience', 'Skills', 'Projects', 'Certificates']
 </script>
 
 <style scoped>
 .footer {
-  padding-block: clamp(4.5rem, 9vw, 7.5rem) 2rem;
-  background: var(--wine-dark);
-  color: var(--on-wine);
+  padding: 4.5rem clamp(1.25rem, 4vw, 2rem) 2rem;
+  border-top: 1px solid var(--line);
+  background: #080809;
 }
 
-.footer :focus-visible {
-  outline-color: var(--on-wine);
-}
-
-.top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 2rem 3rem;
+.footer-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
 }
 
 h2 {
-  font-size: clamp(2.5rem, 6vw, 5rem);
-  line-height: 1;
-}
-
-.top p {
-  margin-top: 0.75rem;
-  color: var(--on-wine-soft);
-  font-size: 1.1875rem;
-}
-
-.email {
   font-family: var(--display);
-  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
-  overflow-wrap: anywhere;
-  text-decoration-color: var(--on-wine-line);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.35em;
+  font-size: clamp(2rem, 3.4vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
 }
 
-.email:hover {
-  text-decoration-color: currentColor;
+.tagline {
+  margin-top: 0.6rem;
+  color: var(--champagne);
 }
 
-.bottom {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem 3rem;
-  margin-top: clamp(4rem, 8vw, 7rem);
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--on-wine-line);
-  color: var(--on-wine-soft);
+h3 {
+  margin-bottom: 1rem;
+  font-size: 1.0625rem;
+}
+
+li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.3rem;
+  color: var(--soft);
   font-size: 1rem;
+  overflow-wrap: anywhere;
+  transition: color 0.25s ease;
 }
 
-nav,
-.social {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.75rem;
+li a:hover {
+  color: var(--text);
 }
 
-.bottom a {
-  text-decoration: none;
+li .icon {
+  width: 20px;
+  height: 20px;
 }
 
-.bottom a:hover {
-  color: var(--on-wine);
+li .icon.solid {
+  width: 18px;
+  height: 18px;
+  margin-inline: 1px;
 }
 
-.copyright {
-  flex-basis: 100%;
+.footer-bottom {
+  margin-top: 3.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
 }
 </style>

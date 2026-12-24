@@ -1,6 +1,6 @@
 <template>
   <section id="projects" class="section projects">
-    <div class="wrap">
+    <div class="container">
       <h2 class="section-title">My Projects</h2>
       <p class="section-subtitle">Some of my recent work</p>
     </div>
@@ -19,10 +19,22 @@
 
         <div class="modal-info">
           <h2>{{ shown.title }}</h2>
-          <p class="modal-tags">{{ shown.tags.join(', ') }}</p>
+          <p class="modal-tags">
+            <span v-for="tag in shown.tags" :key="tag" class="pill">{{ tag }}</span>
+          </p>
 
-          <h3 class="visually-hidden">Description</h3>
+          <h3>Description</h3>
           <p class="modal-description">{{ shown.description }}</p>
+
+          <h3>Technical Details</h3>
+          <ul>
+            <li v-for="detail in shown.details" :key="detail">{{ detail }}</li>
+          </ul>
+
+          <h3>Key Features</h3>
+          <ul>
+            <li v-for="feature in shown.features" :key="feature">{{ feature }}</li>
+          </ul>
 
           <p v-if="shown.github || shown.demo" class="modal-links">
             <a
@@ -31,32 +43,19 @@
               target="_blank"
               rel="noopener noreferrer"
               class="button"
-              >View Code</a
             >
+              View Code <AppIcon name="external" />
+            </a>
             <a
               v-if="shown.demo"
               :href="shown.demo"
               target="_blank"
               rel="noopener noreferrer"
-              class="button"
-              >Live Demo</a
+              class="button outline"
             >
+              Live Demo <AppIcon name="external" />
+            </a>
           </p>
-
-          <div class="modal-lists">
-            <section>
-              <h3>Technical Details</h3>
-              <ul>
-                <li v-for="detail in shown.details" :key="detail">{{ detail }}</li>
-              </ul>
-            </section>
-            <section>
-              <h3>Key Features</h3>
-              <ul>
-                <li v-for="feature in shown.features" :key="feature">{{ feature }}</li>
-              </ul>
-            </section>
-          </div>
         </div>
       </article>
     </BaseModal>
@@ -65,6 +64,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import AppIcon from './AppIcon.vue'
 import BaseModal from './BaseModal.vue'
 import ProjectCarousel from './ProjectCarousel.vue'
 
@@ -358,24 +358,19 @@ const openModal = (project) => {
 
 <style scoped>
 .projects {
-  background: var(--wine);
-  color: var(--on-wine);
-}
-
-.projects .section-subtitle {
-  color: var(--on-wine-soft);
+  padding-inline: 0;
 }
 
 .carousel {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  margin-top: 2.5rem;
 }
 
 .modal-image {
-  background: var(--mat);
   aspect-ratio: 2.1 / 1;
   /* Leaves room for the title and description on short screens. */
-  max-height: 46svh;
+  max-height: 48svh;
   width: 100%;
+  background: #f4f2ed;
 }
 
 .modal-image img {
@@ -386,63 +381,56 @@ const openModal = (project) => {
 }
 
 .modal-info {
-  padding: clamp(1.75rem, 5vw, 4rem);
+  padding: clamp(1.5rem, 5vw, 3rem);
 }
 
 .modal-info h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-family: var(--display);
+  font-size: clamp(1.875rem, 4vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.15;
 }
 
 .modal-tags {
-  margin-top: 0.75rem;
-  color: var(--wine);
-  font-weight: 500;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+}
+
+.modal-info h3 {
+  margin: 2.25rem 0 0.75rem;
+  color: var(--champagne);
+  font-size: 1.1875rem;
 }
 
 .modal-description {
-  max-width: 62ch;
-  margin-top: 1.5rem;
-  font-size: 1.1875rem;
+  max-width: 68ch;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.modal-info li {
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--line);
+  color: #cbc7bf;
+  font-size: 1rem;
+}
+
+.modal-info li:last-child {
+  border-bottom: 0;
 }
 
 .modal-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 2rem;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
 }
 
-.modal-lists {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem clamp(2rem, 5vw, 4rem);
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
-}
-
-.modal-lists h3 {
-  margin-bottom: 0.75rem;
-  font-size: 1.5rem;
-}
-
-.modal-lists li {
-  padding-block: 0.7rem;
-  border-top: 1px solid var(--line);
-  color: var(--soft);
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-@media (max-width: 700px) {
-  .modal-lists {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.modal-links .icon {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
 }
 </style>

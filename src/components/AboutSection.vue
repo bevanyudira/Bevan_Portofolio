@@ -1,54 +1,61 @@
 <template>
-  <section id="about" class="section">
-    <div class="wrap split">
+  <section id="about" class="section raised">
+    <div class="container">
       <h2 class="section-title">About Me</h2>
 
-      <div>
-        <p class="description">
-          I am a Software Engineering Technology student at Universitas Gadjah Mada with experience
-          building web applications, business systems, and BI dashboards. My focus is the backend:
-          REST APIs with Node.js, Express, Laravel, and FastAPI, relational database design,
-          authentication and access control, and deployment with Docker. I also prepare data and
-          build dashboards with Power BI and Power Query.
-        </p>
+      <div class="about-content">
+        <div>
+          <p class="description">
+            I am a Software Engineering Technology student at Universitas Gadjah Mada with
+            experience building web applications, business systems, and BI dashboards. My focus is
+            the backend: REST APIs with Node.js, Express, Laravel, and FastAPI, relational database
+            design, authentication and access control, and deployment with Docker. I also prepare
+            data and build dashboards with Power BI and Power Query.
+          </p>
 
-        <dl class="facts">
-          <div>
-            <dt>Contact</dt>
-            <dd><a href="mailto:bevanpahlevi@gmail.com">bevanpahlevi@gmail.com</a></dd>
-            <dd><a href="tel:+6289649185614">+62 896-4918-5614</a></dd>
-          </div>
-          <div>
-            <dt>Location</dt>
-            <dd>Karanganyar, Indonesia</dd>
-            <dd>Undergraduate Student</dd>
-          </div>
-        </dl>
-
-        <h3 class="subsection-title">Education History</h3>
-        <ol class="schools">
-          <li v-for="school in schools" :key="school.name">
-            <p class="years">{{ school.years }}</p>
-            <div>
-              <h4>{{ school.degree }}</h4>
-              <p>{{ school.name }}</p>
-              <p v-if="school.grade" class="grade">{{ school.grade }}</p>
-              <p class="note">{{ school.note }}</p>
+          <div class="info-grid">
+            <div class="card info-card">
+              <AppIcon name="mail" />
+              <h3>Contact</h3>
+              <p><a href="mailto:bevanpahlevi@gmail.com">bevanpahlevi@gmail.com</a></p>
+              <p><a href="tel:+6289649185614">+62 896-4918-5614</a></p>
             </div>
-          </li>
-        </ol>
+
+            <div class="card info-card">
+              <AppIcon name="pin" />
+              <h3>Location</h3>
+              <p>Karanganyar, Indonesia</p>
+              <p>Undergraduate Student</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="subsection-title"><AppIcon name="school" /> Education History</h3>
+          <ol class="timeline">
+            <li v-for="school in schools" :key="school.name">
+              <div class="card school">
+                <h4>{{ school.degree }}</h4>
+                <p class="institution">{{ school.name }}</p>
+                <p class="year">{{ school.years }}</p>
+                <p class="note">{{ school.note }}</p>
+              </div>
+            </li>
+          </ol>
+        </div>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
+import AppIcon from './AppIcon.vue'
+
 const schools = [
   {
     degree: 'D4 Software Engineering Technology',
     name: 'Universitas Gadjah Mada',
-    years: '2023 - Present',
-    grade: 'GPA 3.69 / 4.00',
+    years: '2023 - Present · GPA 3.69 / 4.00',
     note: 'Relevant coursework: Software Engineering, Systems Analysis & Design, Software Testing, Project Management, Database Systems, Data Structures, Object-Oriented Programming, Cloud Computing.',
   },
   {
@@ -61,79 +68,127 @@ const schools = [
 </script>
 
 <style scoped>
-.description {
-  max-width: 62ch;
-  font-size: clamp(1.1875rem, 1.6vw, 1.375rem);
-  line-height: 1.6;
-}
-
-.facts {
+.about-content {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem;
-  margin: 3rem 0 clamp(3.5rem, 6vw, 5rem);
+  gap: 4rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
 }
 
-.facts dt {
-  margin-bottom: 0.35rem;
+.description {
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.info-card {
+  padding: 1.75rem;
+}
+
+.info-card .icon,
+.subsection-title .icon {
+  color: var(--champagne);
+}
+
+.info-card .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.info-card h3 {
+  margin: 1.1rem 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.info-card p {
   color: var(--soft);
-}
-
-.facts dd {
+  font-size: 1rem;
   overflow-wrap: anywhere;
 }
 
-.facts a {
-  text-decoration: none;
+.info-card a:hover {
+  color: var(--champagne);
 }
 
-.facts a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
+.subsection-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+  font-size: 1.5rem;
 }
 
-.schools {
-  list-style: none;
-}
-
-.schools li {
+.timeline {
   display: grid;
-  grid-template-columns: 9.5rem minmax(0, 1fr);
-  gap: 0.5rem 2rem;
-  padding-block: 1.75rem;
-  border-top: 1px solid var(--line);
+  gap: 1.25rem;
+  padding-left: 2.25rem;
+  border-left: 1px solid var(--line-strong);
 }
 
-.schools h4 {
-  margin-bottom: 0.3rem;
-  font-size: 1.375rem;
+.timeline li {
+  position: relative;
 }
 
-.years,
-.note {
-  color: var(--soft);
+.timeline li::before {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  left: calc(-2.25rem - 5px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--champagne);
+  box-shadow: 0 0 0 6px var(--bg-raised);
 }
 
-.years {
-  padding-top: 0.15rem;
+.school {
+  padding: 1.6rem 1.75rem;
 }
 
-.grade {
-  color: var(--wine);
-  font-weight: 500;
+.school h4 {
+  font-size: 1.25rem;
 }
 
-.note {
-  max-width: 60ch;
-  margin-top: 0.75rem;
+.institution {
+  margin-top: 0.25rem;
+}
+
+.year {
+  color: var(--champagne);
   font-size: 1rem;
 }
 
-@media (max-width: 600px) {
-  .facts,
-  .schools li {
+.note {
+  margin-top: 0.75rem;
+  color: var(--soft);
+  font-size: 1rem;
+}
+
+@media (max-width: 968px) {
+  .about-content {
     grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .timeline {
+    margin-left: 5px;
+    padding-left: 1.5rem;
+  }
+
+  .timeline li::before {
+    left: calc(-1.5rem - 5px);
   }
 }
 </style>
