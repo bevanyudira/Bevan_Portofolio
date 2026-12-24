@@ -1,24 +1,24 @@
 # Portfolio Website - Bevan
 
-Portfolio website profesional dengan tema dark yang modern dan responsif untuk Backend Developer.
+Portfolio website profesional dengan desain minimalis dan responsif untuk Software Engineer.
 
 ## 🎨 Fitur
 
-- ✨ **Desain Modern Dark Theme** - Tema gelap dengan gradient cyan-green yang eye-catching
+- ✨ **Desain Minimalis** - Latar putih, satu warna merah anggur, dan huruf judul Marcellus
 - 📱 **Fully Responsive** - Tampilan optimal di semua ukuran layar
 - 🎯 **Single Page Application** - Semua konten dalam satu halaman dengan smooth scrolling
 - 🧭 **Smooth Navigation** - Navbar dengan animasi smooth scroll ke setiap section
-- 💫 **Animasi Interaktif** - Hover effects, transitions, dan animasi yang engaging
+- 💫 **Slider Project** - Berjalan sendiri, bisa digeser, dan bisa diklik untuk melihat detail
 - ⚡ **Performance Optimized** - Build dengan Vite untuk kecepatan maksimal
 
 ## 📋 Sections
 
 ### 1. **Home / Hero Section**
 
-- Tampilan nama dan role (Backend Developer)
-- Code snippet interaktif
-- CTA buttons untuk navigasi cepat
-- Scroll indicator animasi
+- Tampilan nama dan role (Software Engineer)
+- Screenshot BITS Web Portal
+- Tombol View My Work dan Contact Me
+- Tautan Download CV muncul kalau `src/assets/cv.pdf` ada
 
 ### 2. **About Me**
 
@@ -29,22 +29,20 @@ Portfolio website profesional dengan tema dark yang modern dan responsif untuk B
 
 ### 3. **Skills**
 
-- Grid display framework & teknologi
-- Icon/emoji untuk setiap skill
-- Hover effects yang menarik
-- Kategori untuk setiap teknologi
+- Kategori yang bisa dipencet, masing-masing berisi ikon dan nama teknologi
+- Daftar core skills
 
 ### 4. **Projects**
 
-- Gallery project dengan gambar
+- Slider project dengan gambar
 - Deskripsi setiap project
 - Tags teknologi yang digunakan
-- Hover overlay untuk detail
+- Popup detail teknis dan fitur
 
 ### 5. **Certificates**
 
 - Showcase sertifikasi profesional
-- Gambar sertifikat dengan zoom effect
+- Gambar sertifikat, 6 per halaman, dengan tautan verifikasi
 - Detail issuer dan tahun
 
 ### 6. **Footer**
@@ -55,11 +53,9 @@ Portfolio website profesional dengan tema dark yang modern dan responsif untuk B
 
 ## 🎨 Color Scheme
 
-- **Primary Background**: `#0a0a0f` (Hitam gelap)
-- **Secondary Background**: `#14141e` (Dark slate)
-- **Accent Cyan**: `#00ffff`
-- **Accent Green**: `#00ff88`
-- **Gradient**: Linear gradient dari cyan ke green
+- **Latar**: `#ffffff`, dan `#f4f2f1` untuk bagian Skills
+- **Teks**: `#17110f`
+- **Merah anggur**: `#4a0f1b`, dan `#350a13` untuk footer
 
 ## 🛠️ Teknologi
 
@@ -138,17 +134,16 @@ Edit file [src/assets/base.css](src/assets/base.css) di bagian `:root`:
 
 ```css
 :root {
-  --bg-primary: #0a0a0f; /* Background utama */
-  --accent-cyan: #00ffff; /* Warna accent cyan */
-  --accent-green: #00ff88; /* Warna accent green */
+  --paper: #ffffff; /* Latar utama */
+  --ink: #17110f; /* Warna teks */
+  --wine: #4a0f1b; /* Warna aksen */
 }
 ```
 
 ## 📱 Responsive Breakpoints
 
-- **Desktop**: > 968px
-- **Tablet**: 768px - 968px
-- **Mobile**: < 768px
+- **Desktop dan tablet**: > 860px
+- **Mobile**: ≤ 860px
 
 ## 🚀 Deploy
 

@@ -10,27 +10,14 @@ import Footer from './components/Footer.vue'
 </script>
 
 <template>
-  <div class="app">
-    <Navbar />
-    <main>
-      <HeroSection />
-      <AboutSection />
-      <ExperienceSection />
-      <SkillsSection />
-      <ProjectsSection />
-      <CertificatesSection />
-    </main>
-    <Footer />
-  </div>
+  <Navbar />
+  <main>
+    <HeroSection />
+    <AboutSection />
+    <ExperienceSection />
+    <SkillsSection />
+    <ProjectsSection />
+    <CertificatesSection />
+  </main>
+  <Footer />
 </template>
-
-<style scoped>
-.app {
-  width: 100%;
-  min-height: 100vh;
-}
-
-main {
-  width: 100%;
-}
-</style>

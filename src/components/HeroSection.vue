@@ -1,63 +1,34 @@
 <template>
   <section id="home" class="hero">
-    <div class="hero-content">
-      <div class="text-content">
-        <p class="greeting">Hi, I'm</p>
-        <h1 class="name">Aurelius Bevan</h1>
-        <h2 class="role">Software Engineer</h2>
-        <p class="tagline">
-          Building reliable backend systems, business applications, and BI dashboards
-        </p>
-        <div class="cta-buttons">
-          <a href="#projects" class="btn btn-primary">View My Work</a>
-          <a href="#contact" class="btn btn-secondary">Contact Me</a>
-          <a v-if="cvUrl" :href="cvUrl" download="Aurelius-Bevan-CV.pdf" class="btn btn-secondary">
-            Download CV
-          </a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="code-block">
-          <div class="code-header">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-          </div>
-          <div class="code-content">
-            <code>
-              <span class="keyword">class</span>&nbsp;<span class="class-name"
-                >SoftwareEngineer</span
-              >
-              {<br />
-              &nbsp;&nbsp;<span class="keyword">constructor</span>() {<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">this</span>.name =
-              <span class="string">"Bevan"</span>;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">this</span>.role =
-              <span class="string">"Backend Dev"</span>;<br />
-              &nbsp;&nbsp;}<br />
-              <br />
-              &nbsp;&nbsp;<span class="function">build</span>() {<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span>&nbsp;<span class="string"
-                >"APIs & Dashboards"</span
-              >;<br />
-              &nbsp;&nbsp;}<br />
-              }
-            </code>
-          </div>
-        </div>
+    <div class="intro">
+      <p class="greeting">Hi, I'm</p>
+      <h1 class="name">Aurelius Bevan</h1>
+      <p class="role">Software Engineer</p>
+      <p class="tagline">
+        Building reliable backend systems, business applications, and BI dashboards
+      </p>
+      <div class="actions">
+        <a href="#projects" class="button">View My Work</a>
+        <a href="#contact" class="text-link">Contact Me</a>
+        <a v-if="cvUrl" :href="cvUrl" download="Aurelius-Bevan-CV.pdf" class="text-link">
+          Download CV
+        </a>
       </div>
     </div>
-    <div class="scroll-indicator">
-      <span>Scroll Down</span>
-      <div class="mouse">
-        <div class="wheel"></div>
-      </div>
-    </div>
+
+    <a class="showcase" href="#projects">
+      <span class="screen">
+        <img :src="showcase" alt="Home page of the BITS Web Portal" width="1600" height="800" />
+      </span>
+      <span class="caption">BITS Web Portal</span>
+    </a>
   </section>
 </template>
 
 <script setup>
-// The "Download CV" button appears once src/assets/cv.pdf exists.
+const showcase = `${import.meta.env.BASE_URL}projects/bits-portal.webp`
+
+// The "Download CV" link appears once src/assets/cv.pdf exists.
 const cvUrl = Object.values(
   import.meta.glob('../assets/cv.pdf', { eager: true, query: '?url', import: 'default' }),
 )[0]
@@ -65,318 +36,101 @@ const cvUrl = Object.values(
 
 <style scoped>
 .hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  padding: 8rem 2rem 4rem;
-  overflow: hidden;
-}
-
-.hero::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  right: -50%;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle, rgba(0, 255, 255, 0.1) 0%, transparent 70%);
-  animation: pulse 8s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 0.5;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.1);
-  }
-}
-
-.hero-content {
-  max-width: 1200px;
-  width: 100%;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
-  position: relative;
-  z-index: 1;
+  container-type: inline-size;
+  grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+  min-height: min(calc(100svh - var(--nav-height)), 860px);
 }
 
-.text-content {
-  animation: fadeInLeft 1s ease-out;
-}
-
-@keyframes fadeInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.intro {
+  align-self: center;
+  padding: 3rem clamp(2rem, 4vw, 4rem) 3rem var(--inset);
 }
 
 .greeting {
-  font-size: 1.5rem;
-  color: #00ffff;
-  margin-bottom: 0.5rem;
-  font-weight: 500;
+  color: var(--soft);
+  font-size: 1.25rem;
 }
 
 .name {
-  font-size: 4.5rem;
-  font-weight: 800;
-  margin: 0;
-  background: linear-gradient(135deg, #fff, #00ffff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1.2;
+  margin-top: 0.5rem;
+  font-size: clamp(3.25rem, 7.2vw, 6.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
 }
 
 .role {
-  font-size: 2.5rem;
-  color: #00ff88;
-  margin: 0.5rem 0 1.5rem;
-  font-weight: 600;
+  margin-top: 1.5rem;
+  color: var(--wine);
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.2;
 }
 
 .tagline {
-  font-size: 1.2rem;
-  color: rgba(255, 255, 255, 0.7);
-  margin-bottom: 2.5rem;
-  line-height: 1.6;
+  max-width: 34ch;
+  margin-top: 1rem;
+  color: var(--soft);
+  font-size: 1.1875rem;
 }
 
-.cta-buttons {
+.actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  margin-top: 2.5rem;
 }
 
-.btn {
-  padding: 1rem 2.5rem;
-  border-radius: 50px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 1rem;
-  transition: all 0.3s ease;
-  display: inline-block;
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, #00ffff, #00ff88);
-  color: #0a0a0f;
-  box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
-}
-
-.btn-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 30px rgba(0, 255, 255, 0.6);
-}
-
-.btn-secondary {
-  background: transparent;
-  color: #00ffff;
-  border: 2px solid #00ffff;
-}
-
-.btn-secondary:hover {
-  background: rgba(0, 255, 255, 0.1);
-  transform: translateY(-3px);
-}
-
-.hero-visual {
-  animation: fadeInRight 1s ease-out;
-}
-
-@keyframes fadeInRight {
-  from {
-    opacity: 0;
-    transform: translateX(50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.code-block {
-  background: rgba(20, 20, 30, 0.8);
-  border-radius: 15px;
-  overflow: hidden;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(0, 255, 255, 0.2);
-}
-
-.code-header {
-  background: rgba(30, 30, 40, 0.9);
-  padding: 0.8rem 1rem;
-  display: flex;
-  gap: 0.5rem;
-}
-
-.dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-}
-
-.dot.red {
-  background: #ff5f56;
-}
-.dot.yellow {
-  background: #ffbd2e;
-}
-.dot.green {
-  background: #27c93f;
-}
-
-.code-content {
-  padding: 2rem;
-  font-family: 'Courier New', monospace;
-  font-size: 1rem;
-  line-height: 1.8;
-}
-
-.code-content code {
-  color: #fff;
-}
-
-.keyword {
-  color: #ff79c6;
-}
-
-.class-name {
-  color: #50fa7b;
-}
-
-.string {
-  color: #f1fa8c;
-}
-
-.function {
-  color: #8be9fd;
-}
-
-.scroll-indicator {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
+/* The screenshot runs off the right edge of the window. */
+.showcase {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 0.9rem;
-  animation: bounce 2s infinite;
+  justify-content: center;
+  gap: 1.25rem;
+  overflow: hidden;
+  padding-block: 3rem;
+  padding-left: clamp(2rem, 5vw, 5rem);
+  background: var(--wine);
+  color: var(--on-wine-soft);
+  text-decoration: none;
 }
 
-@keyframes bounce {
-  0%,
-  100% {
-    transform: translateX(-50%) translateY(0);
-  }
-  50% {
-    transform: translateX(-50%) translateY(-10px);
-  }
+.screen {
+  height: clamp(300px, 56svh, 500px);
+  overflow: hidden;
 }
 
-.mouse {
-  width: 25px;
-  height: 40px;
-  border: 2px solid rgba(0, 255, 255, 0.5);
-  border-radius: 15px;
-  position: relative;
+.screen img {
+  width: auto;
+  max-width: none;
+  height: 100%;
+  animation: arrive 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.wheel {
-  width: 3px;
-  height: 8px;
-  background: #00ffff;
-  border-radius: 2px;
-  position: absolute;
-  top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  animation: scroll 2s infinite;
-}
-
-@keyframes scroll {
-  0% {
-    top: 8px;
-    opacity: 1;
-  }
-  100% {
-    top: 20px;
-    opacity: 0;
+@keyframes arrive {
+  from {
+    transform: translateX(14%);
   }
 }
 
-@media (max-width: 968px) {
-  .hero-content {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
-
-  .name {
-    font-size: 3.5rem;
-  }
-
-  .role {
-    font-size: 2rem;
-  }
-
-  .code-block {
-    max-width: 500px;
-    margin: 0 auto;
-  }
-}
-
-/* The hint would sit on top of the content when the hero is taller than the screen. */
-@media (max-width: 968px), (max-height: 700px) {
-  .scroll-indicator {
-    display: none;
-  }
-}
-
-@media (max-width: 640px) {
+@media (max-width: 860px) {
   .hero {
-    padding: 6rem 1.5rem 4rem;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
   }
 
-  .name {
-    font-size: 2.5rem;
+  .intro {
+    padding: 3rem var(--gutter) 3.5rem;
   }
 
-  .role {
-    font-size: 1.5rem;
+  .showcase {
+    padding-block: 2.5rem 2rem;
+    padding-left: var(--gutter);
   }
 
-  .tagline {
-    font-size: 1rem;
-  }
-
-  .cta-buttons {
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .btn {
-    text-align: center;
-  }
-
-  .code-content {
-    font-size: 0.85rem;
-    padding: 1.5rem;
+  .screen {
+    height: 260px;
   }
 }
 </style>

@@ -1,90 +1,76 @@
 <template>
-  <section id="projects" class="projects">
-    <div class="container">
+  <section id="projects" class="section projects">
+    <div class="wrap">
       <h2 class="section-title">My Projects</h2>
       <p class="section-subtitle">Some of my recent work</p>
     </div>
 
     <ProjectCarousel :items="projects" :paused="!!selectedProject" @select="openModal" />
 
-    <!-- Modal Detail -->
-    <Teleport to="body">
-      <Transition name="modal">
-        <div v-if="selectedProject" class="modal-overlay" @click="closeModal">
-          <div class="modal-container" @click.stop>
-            <button class="modal-close" @click="closeModal">✕</button>
+    <BaseModal :open="!!selectedProject" :label="shown?.title" @close="selectedProject = null">
+      <article v-if="shown">
+        <div class="modal-image">
+          <img
+            :src="shown.image"
+            :alt="shown.title"
+            :style="{ objectPosition: shown.imagePosition }"
+          />
+        </div>
 
-            <div class="modal-content">
-              <div class="modal-image">
-                <img
-                  :src="selectedProject.image"
-                  :alt="selectedProject.title"
-                  :style="{ objectPosition: selectedProject.imagePosition }"
-                />
-              </div>
+        <div class="modal-info">
+          <h2>{{ shown.title }}</h2>
+          <p class="modal-tags">{{ shown.tags.join(', ') }}</p>
 
-              <div class="modal-info">
-                <h2>{{ selectedProject.title }}</h2>
+          <h3 class="visually-hidden">Description</h3>
+          <p class="modal-description">{{ shown.description }}</p>
 
-                <div class="modal-tags">
-                  <span v-for="tag in selectedProject.tags" :key="tag" class="tag">{{ tag }}</span>
-                </div>
+          <p v-if="shown.github || shown.demo" class="modal-links">
+            <a
+              v-if="shown.github"
+              :href="shown.github"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="button"
+              >View Code</a
+            >
+            <a
+              v-if="shown.demo"
+              :href="shown.demo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="button"
+              >Live Demo</a
+            >
+          </p>
 
-                <div class="modal-description">
-                  <h3>📋 Description</h3>
-                  <p>{{ selectedProject.description }}</p>
-                </div>
-
-                <div class="modal-details">
-                  <h3>🔧 Technical Details</h3>
-                  <ul>
-                    <li v-for="detail in selectedProject.details" :key="detail">{{ detail }}</li>
-                  </ul>
-                </div>
-
-                <div class="modal-features">
-                  <h3>✨ Key Features</h3>
-                  <ul>
-                    <li v-for="feature in selectedProject.features" :key="feature">
-                      {{ feature }}
-                    </li>
-                  </ul>
-                </div>
-
-                <div class="modal-links" v-if="selectedProject.github || selectedProject.demo">
-                  <a
-                    v-if="selectedProject.github"
-                    :href="selectedProject.github"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-link"
-                  >
-                    💻 View Code
-                  </a>
-                  <a
-                    v-if="selectedProject.demo"
-                    :href="selectedProject.demo"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-link"
-                  >
-                    🚀 Live Demo
-                  </a>
-                </div>
-              </div>
-            </div>
+          <div class="modal-lists">
+            <section>
+              <h3>Technical Details</h3>
+              <ul>
+                <li v-for="detail in shown.details" :key="detail">{{ detail }}</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Key Features</h3>
+              <ul>
+                <li v-for="feature in shown.features" :key="feature">{{ feature }}</li>
+              </ul>
+            </section>
           </div>
         </div>
-      </Transition>
-    </Teleport>
+      </article>
+    </BaseModal>
   </section>
 </template>
 
 <script setup>
 import { ref } from 'vue'
+import BaseModal from './BaseModal.vue'
 import ProjectCarousel from './ProjectCarousel.vue'
 
 const selectedProject = ref(null)
+// Stays filled while the popup fades out.
+const shown = ref(null)
 
 const assetBase = import.meta.env.BASE_URL
 
@@ -365,307 +351,98 @@ const projects = ref([
 ])
 
 const openModal = (project) => {
+  shown.value = project
   selectedProject.value = project
-  document.body.style.overflow = 'hidden'
-}
-
-const closeModal = () => {
-  selectedProject.value = null
-  document.body.style.overflow = 'auto'
 }
 </script>
 
 <style scoped>
 .projects {
-  padding: 6rem 2rem;
-  background: rgba(15, 15, 20, 0.5);
+  background: var(--wine);
+  color: var(--on-wine);
 }
 
-/* The carousel runs edge to edge. */
-.projects > .carousel {
-  margin: 0 -2rem;
+.projects .section-subtitle {
+  color: var(--on-wine-soft);
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.section-title {
-  font-size: 3rem;
-  font-weight: 800;
-  text-align: center;
-  margin-bottom: 1rem;
-  background: linear-gradient(135deg, #fff, #00ffff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  position: relative;
-}
-
-.section-title::after {
-  content: '';
-  position: absolute;
-  bottom: -15px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100px;
-  height: 4px;
-  background: linear-gradient(135deg, #00ffff, #00ff88);
-  border-radius: 2px;
-}
-
-.section-subtitle {
-  text-align: center;
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 1.1rem;
-  margin-bottom: 2.5rem;
-}
-
-.tag {
-  background: rgba(0, 255, 255, 0.1);
-  color: #00ffff;
-  padding: 0.4rem 1rem;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  border: 1px solid rgba(0, 255, 255, 0.3);
-  font-weight: 500;
-}
-
-@media (max-width: 640px) {
-  .projects {
-    padding: 4rem 1.5rem;
-  }
-
-  .section-title {
-    font-size: 2.5rem;
-  }
-
-  .projects > .carousel {
-    margin: 0 -1.5rem;
-  }
-}
-
-/* Modal Styles */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(10px);
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-  overflow-y: auto;
-}
-
-.modal-container {
-  background: rgba(20, 20, 30, 0.95);
-  border-radius: 20px;
-  max-width: 900px;
-  width: 100%;
-  max-height: 90vh;
-  overflow-y: auto;
-  position: relative;
-  border: 1px solid rgba(0, 255, 255, 0.3);
-  box-shadow: 0 20px 60px rgba(0, 255, 255, 0.3);
-}
-
-.modal-close {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  background: rgba(255, 255, 255, 0.1);
-  border: none;
-  color: #fff;
-  font-size: 1.5rem;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-  z-index: 10;
-}
-
-.modal-close:hover {
-  background: rgba(0, 255, 255, 0.2);
-  transform: rotate(90deg);
-}
-
-.modal-content {
-  display: flex;
-  flex-direction: column;
+.carousel {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
 .modal-image {
-  width: 100%;
+  background: var(--mat);
   aspect-ratio: 2.1 / 1;
-  overflow: hidden;
-  border-radius: 20px 20px 0 0;
+  /* Leaves room for the title and description on short screens. */
+  max-height: 46svh;
+  width: 100%;
 }
 
 .modal-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top;
 }
 
 .modal-info {
-  padding: 3rem;
+  padding: clamp(1.75rem, 5vw, 4rem);
 }
 
 .modal-info h2 {
-  font-size: 2.5rem;
-  background: linear-gradient(135deg, #fff, #00ffff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin-bottom: 1.5rem;
+  font-size: clamp(2rem, 4vw, 3rem);
 }
 
 .modal-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-  margin-bottom: 2rem;
+  margin-top: 0.75rem;
+  color: var(--wine);
+  font-weight: 500;
 }
 
-.modal-tags .tag {
-  background: rgba(0, 255, 255, 0.15);
-  color: #00ffff;
-  padding: 0.6rem 1.2rem;
-  border-radius: 25px;
-  font-size: 0.9rem;
-  border: 1px solid rgba(0, 255, 255, 0.4);
-  font-weight: 600;
-}
-
-.modal-description,
-.modal-details,
-.modal-features {
-  margin-bottom: 2rem;
-}
-
-.modal-info h3 {
-  color: #00ff88;
-  font-size: 1.3rem;
-  margin-bottom: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.modal-description p {
-  color: rgba(255, 255, 255, 0.8);
-  line-height: 1.8;
-  font-size: 1.05rem;
-}
-
-.modal-details ul,
-.modal-features ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.modal-details li,
-.modal-features li {
-  color: rgba(255, 255, 255, 0.8);
-  padding: 0.8rem 0;
-  padding-left: 2rem;
-  position: relative;
-  line-height: 1.6;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.modal-details li:last-child,
-.modal-features li:last-child {
-  border-bottom: none;
-}
-
-.modal-details li::before,
-.modal-features li::before {
-  content: '▹';
-  position: absolute;
-  left: 0;
-  color: #00ffff;
-  font-size: 1.2rem;
+.modal-description {
+  max-width: 62ch;
+  margin-top: 1.5rem;
+  font-size: 1.1875rem;
 }
 
 .modal-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   margin-top: 2rem;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.btn-link {
-  flex: 1;
-  padding: 1rem 2rem;
-  background: linear-gradient(135deg, #00ffff, #00ff88);
-  color: #0a0a0f;
-  text-decoration: none;
-  border-radius: 50px;
-  font-weight: 700;
-  text-align: center;
-  transition: all 0.3s ease;
-  box-shadow: 0 5px 20px rgba(0, 255, 255, 0.3);
+.modal-lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem clamp(2rem, 5vw, 4rem);
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
 }
 
-.btn-link:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 30px rgba(0, 255, 255, 0.5);
+.modal-lists h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
 }
 
-/* Modal Transitions */
-.modal-enter-active,
-.modal-leave-active {
-  transition: opacity 0.3s ease;
+.modal-lists li {
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
-.modal-enter-from,
-.modal-leave-to {
-  opacity: 0;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
-.modal-enter-active .modal-container,
-.modal-leave-active .modal-container {
-  transition: transform 0.3s ease;
-}
-
-.modal-enter-from .modal-container,
-.modal-leave-to .modal-container {
-  transform: scale(0.9);
-}
-
-/* Responsive Modal */
-@media (max-width: 768px) {
-  .modal-overlay {
-    padding: 1rem;
-  }
-
-  .modal-info {
-    padding: 2rem 1.5rem;
-  }
-
-  .modal-info h2 {
-    font-size: 2rem;
-  }
-
-  .modal-info h3 {
-    font-size: 1.1rem;
-  }
-
-  .modal-links {
-    flex-direction: column;
+@media (max-width: 700px) {
+  .modal-lists {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

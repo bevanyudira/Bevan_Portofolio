@@ -29,17 +29,11 @@
               :style="{ objectPosition: project.imagePosition }"
               draggable="false"
             />
-            <div class="project-overlay">
-              <span class="view-details">View Details</span>
-            </div>
           </div>
-          <div class="project-content">
-            <h3>{{ project.title }}</h3>
-            <p>{{ project.description }}</p>
-            <div class="project-tags">
-              <span v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</span>
-            </div>
-          </div>
+          <h3>{{ project.title }}</h3>
+          <p class="summary">{{ project.description }}</p>
+          <p class="tags">{{ project.tags.join(', ') }}</p>
+          <span class="text-link">View Details</span>
         </article>
       </template>
     </div>
@@ -172,8 +166,8 @@ const onCardClick = (project) => {
 }
 
 onMounted(() => {
-  // Start with the first card just clear of the faded edge.
-  position = loopWidth() - track.value.clientWidth * 0.06
+  // Start with the first card in line with the heading.
+  position = loopWidth() - parseFloat(getComputedStyle(track.value).scrollPaddingLeft)
   track.value.scrollLeft = position
   // Move only while on screen, so visitors arrive at the first project.
   observer = new IntersectionObserver(([entry]) => (inView = entry.isIntersecting), {
@@ -193,17 +187,17 @@ onBeforeUnmount(() => {
 <style scoped>
 .carousel {
   position: relative;
+  container-type: inline-size;
 }
 
 .track {
   display: flex;
-  gap: 1.5rem;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
   overflow: hidden;
-  padding: 0.75rem 0 1.5rem;
+  scroll-padding-left: var(--inset);
   /* Sideways swipes are handled above; vertical ones still scroll the page. */
   touch-action: pan-y;
   cursor: grab;
-  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
 }
 
 .track.dragging,
@@ -212,144 +206,93 @@ onBeforeUnmount(() => {
 }
 
 .project-card {
-  flex: 0 0 clamp(270px, 82vw, 370px);
+  flex: 0 0 clamp(270px, 80vw, 420px);
   display: flex;
   flex-direction: column;
-  background: rgba(20, 20, 30, 0.6);
-  border-radius: 15px;
-  overflow: hidden;
-  border: 1px solid rgba(0, 255, 255, 0.1);
-  transition: all 0.3s ease;
+  align-items: flex-start;
   cursor: pointer;
   user-select: none;
 }
 
 .project-card:focus-visible {
-  outline: 2px solid #00ffff;
+  outline-color: var(--on-wine);
   outline-offset: -2px;
 }
 
 .project-image {
-  position: relative;
   width: 100%;
   aspect-ratio: 2.1 / 1;
   overflow: hidden;
+  background: var(--mat);
 }
 
 .project-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.project-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(10, 10, 15, 0.6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.view-details {
-  color: #0a0a0f;
-  font-weight: 700;
-  padding: 0.7rem 1.6rem;
-  background: #00ffff;
-  border-radius: 50px;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @media (hover: hover) {
-  .project-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(0, 255, 255, 0.4);
-    box-shadow: 0 10px 24px rgba(0, 255, 255, 0.15);
-  }
-
-  .project-card:hover .project-image img {
-    transform: scale(1.05);
-  }
-
-  .project-card:hover .project-overlay {
-    opacity: 1;
+  .project-card:hover img {
+    transform: scale(1.03);
   }
 }
 
-.project-content {
-  padding: 1.5rem;
+h3 {
+  margin-top: 1.5rem;
+  font-size: 1.5rem;
 }
 
-/* Fixed line counts keep every card the same shape; the full text is in the popup. */
-.project-content h3,
-.project-content p {
+/* A fixed line count keeps the cards level; the full text is in the popup. */
+.summary {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.project-content h3 {
-  color: #fff;
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.35;
-  margin-bottom: 0.75rem;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-}
-
-.project-content p {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 0.95rem;
-  line-height: 1.6;
-  height: 6.4em;
-  margin-bottom: 1.25rem;
   -webkit-line-clamp: 4;
   line-clamp: 4;
+  height: 6.4em;
+  margin-top: 0.75rem;
+  overflow: hidden;
+  color: var(--on-wine-soft);
+  font-size: 1rem;
 }
 
-.project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+.tags {
+  margin-block: 1rem 1.25rem;
+  font-size: 0.9375rem;
 }
 
-.tag {
-  background: rgba(0, 255, 255, 0.1);
-  color: #00ffff;
-  padding: 0.3rem 0.8rem;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  border: 1px solid rgba(0, 255, 255, 0.3);
-  font-weight: 500;
+.project-card .text-link {
+  margin-top: auto;
+  padding-bottom: 0.5rem;
 }
 
 /* Float over both edges, level with the middle of the cards. */
 .arrow {
   position: absolute;
-  /* The track has more padding below the cards than above them. */
-  top: calc(50% - 0.375rem);
+  top: 50%;
   transform: translateY(-50%);
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.35);
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(10, 10, 15, 0.3);
-  border: 1px solid rgba(0, 255, 255, 0.35);
+  background: rgb(53 10 19 / 0.35);
   backdrop-filter: blur(3px);
-  color: #00ffff;
-  cursor: pointer;
-  transition: all 0.3s ease;
+  color: var(--on-wine);
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .arrow:hover {
-  background: rgba(10, 10, 15, 0.65);
-  border-color: #00ffff;
-  box-shadow: 0 0 18px rgba(0, 255, 255, 0.4);
+  background: rgb(53 10 19 / 0.8);
+  border-color: var(--on-wine);
+}
+
+.arrow:focus-visible {
+  outline-color: var(--on-wine);
 }
 
 .arrow svg {
@@ -357,23 +300,23 @@ onBeforeUnmount(() => {
   height: 22px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke-width: 1.5;
 }
 
 .previous {
-  left: 1rem;
+  left: 1.25rem;
 }
 
 .next {
-  right: 1rem;
+  right: 1.25rem;
 }
 
 @media (max-width: 640px) {
+  /* Level with the screenshots here, so they never cover the text. */
   .arrow {
-    width: 40px;
-    height: 40px;
+    top: calc(80vw / 4.2);
+    width: 44px;
+    height: 44px;
   }
 
   .previous {

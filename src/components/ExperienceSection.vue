@@ -1,28 +1,28 @@
 <template>
-  <section id="experience" class="experience">
-    <div class="container">
+  <section id="experience" class="section experience">
+    <div class="wrap split">
       <h2 class="section-title">Experience</h2>
 
-      <div class="work-grid">
-        <article class="work-card" v-for="job in jobs" :key="job.company">
-          <span class="badge">
+      <div>
+        <ul class="jobs">
+          <li v-for="job in jobs" :key="job.company">
             <img :src="`${assetBase}logos/${job.logo}`" :alt="`Logo ${job.company}`" />
-          </span>
-          <div class="work-info">
-            <h3>{{ job.role }}</h3>
-            <p class="company">{{ job.company }}</p>
+            <div>
+              <h3>{{ job.role }}</h3>
+              <p>{{ job.company }}</p>
+            </div>
             <p class="period" :class="{ current: job.current }">{{ job.period }}</p>
-          </div>
-        </article>
-      </div>
+          </li>
+        </ul>
 
-      <h3 class="subsection-title">Organization</h3>
-      <div class="org-grid">
-        <article class="org-card" v-for="org in organizations" :key="org.name">
-          <h4>{{ org.name }}</h4>
-          <p class="org-role">{{ org.role }}</p>
-          <p class="org-period">{{ org.period }}</p>
-        </article>
+        <h3 class="subsection-title">Organization</h3>
+        <ul class="organizations">
+          <li v-for="org in organizations" :key="org.name">
+            <h4>{{ org.name }}</h4>
+            <p>{{ org.role }}</p>
+            <p class="period">{{ org.period }}</p>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
@@ -61,191 +61,73 @@ const organizations = [
 
 <style scoped>
 .experience {
-  padding: 6rem 2rem;
-  background: rgba(10, 10, 15, 0.6);
+  padding-top: 0;
+  scroll-margin-top: 3.5rem;
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
+.jobs {
+  margin-bottom: clamp(3.5rem, 6vw, 5rem);
 }
 
-.section-title {
-  font-size: 3rem;
-  font-weight: 800;
-  text-align: center;
-  margin-bottom: 4rem;
-  background: linear-gradient(135deg, #fff, #00ffff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  position: relative;
-}
-
-.section-title::after {
-  content: '';
-  position: absolute;
-  bottom: -15px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100px;
-  height: 4px;
-  background: linear-gradient(135deg, #00ffff, #00ff88);
-  border-radius: 2px;
-}
-
-.work-grid {
+.jobs li,
+.organizations li {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-}
-
-.work-card,
-.org-card {
-  background: rgba(20, 20, 30, 0.6);
-  border-radius: 15px;
-  border: 1px solid rgba(0, 255, 255, 0.2);
-  transition: all 0.3s ease;
-}
-
-.work-card {
-  display: flex;
   align-items: center;
-  gap: 1.25rem;
-  padding: 1.75rem;
+  border-top: 1px solid var(--line);
 }
 
-.work-card:hover,
-.org-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(0, 255, 255, 0.5);
-  box-shadow: 0 10px 30px rgba(0, 255, 255, 0.15);
+.jobs li {
+  grid-template-columns: 10rem minmax(0, 1fr) 11rem;
+  gap: 1rem 2.25rem;
+  padding-block: 2rem;
 }
 
-.badge {
-  flex-shrink: 0;
-  width: 170px;
-  height: 96px;
-  padding: 0.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 16px;
-  background: #fff;
-}
-
-.badge img {
+.jobs img {
   width: 100%;
-  height: 100%;
-  min-height: 0;
+  height: 76px;
   object-fit: contain;
+  object-position: left center;
 }
 
-.work-info h3 {
-  color: #00ff88;
-  font-size: 1.3rem;
-  margin: 0 0 0.25rem;
+.jobs h3 {
+  margin-bottom: 0.25rem;
+  font-size: 1.625rem;
 }
 
-.company {
-  color: #fff;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
+.organizations li {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) 11rem;
+  gap: 0.25rem 2rem;
+  padding-block: 1.15rem;
+}
+
+.organizations h4 {
+  font-size: 1.25rem;
 }
 
 .period {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.25rem 0.85rem;
-  border-radius: 50px;
-  background: rgba(0, 255, 255, 0.08);
-  color: #00ffff;
-  font-size: 0.85rem;
-  font-weight: 600;
+  color: var(--soft);
+  text-align: right;
+  white-space: nowrap;
 }
 
-.period.current::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #00ff88;
-  box-shadow: 0 0 8px #00ff88;
+.period.current {
+  color: var(--wine);
+  font-weight: 500;
 }
 
-.subsection-title {
-  font-size: 1.8rem;
-  color: #fff;
-  margin: 4rem 0 2rem;
-  text-align: center;
-}
-
-.org-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-}
-
-.org-card {
-  padding: 1.5rem 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  border-top: 3px solid #00ffff;
-}
-
-.org-card h4 {
-  color: #00ff88;
-  font-size: 1.15rem;
-  margin: 0 0 0.4rem;
-}
-
-.org-role {
-  color: #fff;
-  font-size: 0.95rem;
-  margin-bottom: 0.75rem;
-}
-
-.org-period {
-  color: #00ffff;
-  font-size: 0.85rem;
-  margin-top: auto;
-}
-
-@media (max-width: 968px) {
-  .work-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 700px) {
+  .jobs li,
+  .organizations li {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .org-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .experience {
-    padding: 4rem 1.5rem;
+  .period {
+    text-align: left;
   }
 
-  .section-title {
-    font-size: 2.5rem;
-  }
-
-  .work-card {
-    padding: 1.25rem;
-    gap: 1rem;
-  }
-
-  .badge {
-    width: 108px;
-    height: 72px;
-    padding: 0.35rem;
-  }
-
-  .org-grid {
-    grid-template-columns: 1fr;
+  .jobs img {
+    width: 9.5rem;
+    height: 64px;
   }
 }
 </style>

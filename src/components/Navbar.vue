@@ -1,189 +1,163 @@
 <template>
-  <nav class="navbar" :class="{ scrolled: isScrolled }">
-    <div class="container">
-      <div class="nav-brand">
-        <h2>Bevan Portfolio</h2>
-      </div>
-      <ul class="nav-menu" :class="{ active: isMenuOpen }">
-        <li><a href="#home" @click="closeMenu">Home</a></li>
-        <li><a href="#about" @click="closeMenu">About Me</a></li>
-        <li><a href="#experience" @click="closeMenu">Experience</a></li>
-        <li><a href="#skills" @click="closeMenu">Skills</a></li>
-        <li><a href="#projects" @click="closeMenu">Projects</a></li>
-        <li><a href="#certificates" @click="closeMenu">Certificates</a></li>
-      </ul>
-      <div class="hamburger" @click="toggleMenu" :class="{ active: isMenuOpen }">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
+  <header class="navbar" :class="{ scrolled: isScrolled || isMenuOpen }">
+    <div class="wrap bar">
+      <a class="brand" href="#home" @click="closeMenu">Bevan Portfolio</a>
+
+      <button
+        type="button"
+        class="menu-button"
+        aria-controls="site-menu"
+        :aria-expanded="isMenuOpen"
+        @click="isMenuOpen = !isMenuOpen"
+      >
+        {{ isMenuOpen ? 'Close' : 'Menu' }}
+      </button>
+
+      <nav id="site-menu" class="menu" :class="{ open: isMenuOpen }" aria-label="Main">
+        <a
+          v-for="link in links"
+          :key="link.id"
+          :href="`#${link.id}`"
+          :aria-current="link.id === current ? 'true' : undefined"
+          @click="closeMenu"
+        >
+          {{ link.label }}
+        </a>
+      </nav>
     </div>
-  </nav>
+  </header>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
+
+const links = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About Me' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'certificates', label: 'Certificates' },
+]
 
 const isScrolled = ref(false)
 const isMenuOpen = ref(false)
-
-const handleScroll = () => {
-  isScrolled.value = window.scrollY > 50
-}
-
-const toggleMenu = () => {
-  isMenuOpen.value = !isMenuOpen.value
-}
+const current = ref('home')
 
 const closeMenu = () => {
   isMenuOpen.value = false
 }
 
-onMounted(() => {
-  window.addEventListener('scroll', handleScroll)
-
-  // Smooth scroll for anchor links
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault()
-      const target = document.querySelector(this.getAttribute('href'))
-      if (target) {
-        target.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        })
-      }
-    })
+const onScroll = () => {
+  isScrolled.value = window.scrollY > 8
+  // The section crossing the upper third of the window is the current one.
+  const line = window.innerHeight / 3
+  const passed = links.filter(({ id }) => {
+    const section = document.getElementById(id)
+    return section && section.getBoundingClientRect().top <= line
   })
+  current.value = passed.at(-1)?.id ?? 'home'
+}
+
+onMounted(() => {
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
 })
 
-onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll)
-})
+onUnmounted(() => window.removeEventListener('scroll', onScroll))
 </script>
 
 <style scoped>
 .navbar {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  padding: 1.5rem 0;
-  transition: all 0.3s ease;
-  background: rgba(10, 10, 15, 0.8);
-  backdrop-filter: blur(10px);
+  z-index: 100;
+  background: var(--paper);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease;
 }
 
 .navbar.scrolled {
-  padding: 1rem 0;
-  background: rgba(10, 10, 15, 0.95);
-  box-shadow: 0 2px 20px rgba(0, 255, 255, 0.1);
+  border-color: var(--line);
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
+.bar {
+  height: var(--nav-height);
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
 }
 
-.nav-brand h2 {
-  font-size: 1.8rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, #00ffff, #00ff88);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin: 0;
-}
-
-.nav-menu {
-  display: flex;
-  list-style: none;
-  gap: 2.5rem;
-  margin: 0;
-  padding: 0;
-}
-
-.nav-menu li a {
-  color: #fff;
+.brand {
+  font-family: var(--display);
+  font-size: 1.375rem;
   text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: clamp(1.25rem, 2.4vw, 2.25rem);
+}
+
+.menu a {
+  padding-block: 0.4rem;
+  color: var(--soft);
   font-size: 1rem;
-  font-weight: 500;
-  transition: all 0.3s ease;
-  position: relative;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.nav-menu li a::after {
-  content: '';
-  position: absolute;
-  bottom: -5px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(135deg, #00ffff, #00ff88);
-  transition: width 0.3s ease;
+.menu a:hover {
+  color: var(--ink);
 }
 
-.nav-menu li a:hover::after {
-  width: 100%;
+.menu a[aria-current] {
+  color: var(--ink);
+  border-color: var(--wine);
 }
 
-.nav-menu li a:hover {
-  color: #00ffff;
-}
-
-.hamburger {
+.menu-button {
   display: none;
-  flex-direction: column;
-  cursor: pointer;
-  gap: 5px;
+  min-height: 44px;
+  font-weight: 500;
 }
 
-.hamburger span {
-  width: 25px;
-  height: 3px;
-  background: #00ffff;
-  transition: all 0.3s ease;
-  border-radius: 3px;
-}
+@media (max-width: 860px) {
+  .menu-button {
+    display: block;
+  }
 
-.hamburger.active span:nth-child(1) {
-  transform: rotate(45deg) translate(8px, 8px);
-}
+  .menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(100dvh - var(--nav-height));
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 1.5rem var(--gutter);
+    background: var(--paper);
+  }
 
-.hamburger.active span:nth-child(2) {
-  opacity: 0;
-}
-
-.hamburger.active span:nth-child(3) {
-  transform: rotate(-45deg) translate(7px, -7px);
-}
-
-@media (max-width: 968px) {
-  .hamburger {
+  .menu.open {
     display: flex;
   }
 
-  .nav-menu {
-    position: fixed;
-    left: -100%;
-    top: 70px;
-    flex-direction: column;
-    background: rgba(10, 10, 15, 0.98);
-    width: 100%;
-    text-align: center;
-    transition: left 0.3s ease;
-    padding: 2rem 0;
-    gap: 1.5rem;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  .menu a,
+  .menu a[aria-current] {
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--display);
+    font-size: 1.75rem;
+    line-height: 1.2;
   }
 
-  .nav-menu.active {
-    left: 0;
+  .menu a[aria-current] {
+    color: var(--wine);
   }
 }
 </style>
