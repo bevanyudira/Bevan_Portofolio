@@ -21,7 +21,7 @@
           <ul>
             <li>
               <a
-                href="https://www.linkedin.com/in/bevan-yudira-b79328297"
+                href="https://www.linkedin.com/in/bevanyudira/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
