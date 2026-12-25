@@ -34,14 +34,16 @@
       </div>
     </div>
 
-    <div class="scroll-indicator">
-      <span>Scroll Down</span>
-      <span class="scroll-line"></span>
-    </div>
+    <a href="#about" class="scroll-indicator">
+      Scroll Down
+      <span class="scroll-arrow"><AppIcon name="down" /></span>
+    </a>
   </section>
 </template>
 
 <script setup>
+import AppIcon from './AppIcon.vue'
+
 // The "Download CV" button appears once src/assets/cv.pdf exists.
 const cvUrl = Object.values(
   import.meta.glob('../assets/cv.pdf', { eager: true, query: '?url', import: 'default' }),
@@ -164,39 +166,46 @@ pre em {
 
 .scroll-indicator {
   position: absolute;
-  bottom: 0;
+  bottom: 1.5rem;
   left: 50%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
   transform: translateX(-50%);
   color: var(--soft);
   font-size: 0.875rem;
+  transition: color 0.3s ease;
 }
 
-.scroll-line {
-  position: relative;
-  width: 1px;
-  height: 44px;
-  overflow: hidden;
-  background: var(--line);
+.scroll-indicator:hover {
+  color: var(--text);
 }
 
-.scroll-line::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--accent);
-  animation: fall 2.6s var(--ease) infinite;
+.scroll-arrow {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--accent);
+  transition: border-color 0.3s ease;
 }
 
-@keyframes fall {
-  from {
-    transform: translateY(-100%);
-  }
-  to {
-    transform: translateY(100%);
+.scroll-indicator:hover .scroll-arrow {
+  border-color: var(--accent);
+}
+
+.scroll-arrow .icon {
+  width: 20px;
+  height: 20px;
+  animation: nudge 1.8s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateY(4px);
   }
 }
 
@@ -213,7 +222,7 @@ pre em {
 }
 
 /* The hint would sit on top of the content when the hero is taller than the screen. */
-@media (max-width: 968px), (max-height: 700px) {
+@media (max-width: 968px), (max-height: 740px) {
   .scroll-indicator {
     display: none;
   }
