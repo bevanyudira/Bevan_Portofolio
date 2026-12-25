@@ -8,8 +8,9 @@
           <p class="description">
             I am a Software Engineering Technology student at Universitas Gadjah Mada with
             experience building
-            <strong>web applications, business systems, and BI dashboards</strong>. My focus is the
-            backend: <strong>REST APIs</strong> with Node.js, Express, Laravel, and FastAPI,
+            <strong>web applications, business systems, and BI dashboards</strong>. I work across
+            the stack: <strong>responsive interfaces</strong> with Vue.js, Next.js, and Tailwind
+            CSS, <strong>REST APIs</strong> with Node.js, Express, Laravel, and FastAPI,
             <strong>relational database design</strong>,
             <strong>authentication and access control</strong>, and deployment with
             <strong>Docker</strong>. I also prepare data and build dashboards with

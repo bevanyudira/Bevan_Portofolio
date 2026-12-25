@@ -6,7 +6,7 @@
         <h1 class="name">Aurelius Bevan</h1>
         <p class="role">Software Engineer</p>
         <p class="tagline">
-          Building reliable backend systems, business applications, and BI dashboards
+          Building full-stack web applications, business systems, and BI dashboards
         </p>
         <div class="cta-buttons">
           <a href="#projects" class="button">View My Work</a>
@@ -22,11 +22,13 @@
         <pre><code><b>class</b> <i>SoftwareEngineer</i> {
   <b>constructor</b>() {
     <b>this</b>.name = <em>"Bevan"</em>;
-    <b>this</b>.role = <em>"Backend Dev"</em>;
+    <b>this</b>.frontend = <em>"Vue, Next.js"</em>;
+    <b>this</b>.backend = <em>"Node, Laravel"</em>;
+    <b>this</b>.data = <em>"Power BI, SQL"</em>;
   }
 
   <i>build</i>() {
-    <b>return</b> <em>"APIs &amp; Dashboards"</em>;
+    <b>return</b> <em>"Web Apps &amp; Dashboards"</em>;
   }
 }</code></pre>
       </div>
@@ -93,6 +95,7 @@ const cvUrl = Object.values(
   margin-top: 1.25rem;
   color: var(--soft);
   font-size: 1.1875rem;
+  text-wrap: balance;
 }
 
 .cta-buttons {
@@ -133,6 +136,7 @@ pre {
   font-family: var(--mono);
   font-size: 1rem;
   line-height: 1.85;
+  word-spacing: 0;
 }
 
 code {
@@ -221,8 +225,8 @@ pre em {
   }
 
   pre {
-    padding: 1.25rem;
-    font-size: 0.875rem;
+    padding: 1.25rem 1.1rem;
+    font-size: 0.8125rem;
   }
 }
 </style>
