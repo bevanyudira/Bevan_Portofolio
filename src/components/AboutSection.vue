@@ -59,7 +59,7 @@ const schools = [
   {
     degree: 'D4 Software Engineering Technology',
     name: 'Universitas Gadjah Mada',
-    years: '2023 - Present · GPA 3.69 / 4.00',
+    years: '2023 - Present · GPA 3.76 / 4.00',
     note: 'Relevant coursework: Software Engineering, Systems Analysis & Design, Software Testing, Project Management, Database Systems, Data Structures, Object-Oriented Programming, Cloud Computing.',
   },
   {
